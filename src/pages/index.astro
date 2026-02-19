@@ -1,0 +1,958 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
+import WhatsAppSticky from '../components/WhatsAppSticky.astro';
+import EventTypesCarousel from '../components/EventTypesCarousel.astro';
+import VideoHero from '../components/VideoHero.astro';
+import GoogleReviewsCarousel from '../components/GoogleReviewsCarousel.astro';
+import EventsCarousel from '../components/EventsCarousel.astro';
+import SocialMediaButtons from '../components/SocialMediaButtons.astro';
+import FAQ from '../components/FAQ.astro';
+import { generateSiteLinksSchema, generateServiceSchema, generateOfferSchema, generateFAQSchema, generateReviewSchema } from '../utils/schema';
+import { getIconImageDimensions } from '../utils/image';
+import googleReviewsData from '../data/google-reviews.json';
+
+const iconDims = getIconImageDimensions();
+
+const siteLinksSchema = generateSiteLinksSchema();
+
+const services = [
+  {
+    name: 'Organizare Nuntă',
+    description: 'Organizare completă de nunți cu capacitate până la 330 persoane, ring de dans 100mp, personalizare completă și meniu premium.',
+    areaServed: 'Sibiu',
+    serviceType: 'Wedding Planning'
+  },
+  {
+    name: 'Organizare Botez',
+    description: 'Petrecere elegantă pentru botezuri cu spațiu dedicat pentru copii și meniuri speciale.',
+    areaServed: 'Sibiu',
+    serviceType: 'Baptism Planning'
+  },
+  {
+    name: 'Evenimente Corporate',
+    description: 'Conferințe, teambuilding, prezentări produse, Christmas party. Spațiu flexibil și profesional.',
+    areaServed: 'Sibiu',
+    serviceType: 'Corporate Events'
+  },
+  {
+    name: 'Petreceri',
+    description: 'Organizăm petreceri de aniversare, majorate, nuntă de argint, banchete, baluri, reuniuni de liceu și orice alt tip de petrecere tematică sau specială.',
+    areaServed: 'Sibiu',
+    serviceType: 'Party Planning'
+  },
+  {
+    name: 'Odissea Club Edition',
+    description: 'Experiență unică de club premium cu canapele proprii integrate, mese joase, mese de cocktail, design special și lumini ambientale.',
+    areaServed: 'Sibiu',
+    serviceType: 'Club Event Planning'
+  },
+  {
+    name: 'Evenimente proprii',
+    description: 'Evenimente speciale organizate de echipa Odissea: concerte, reprezentații cu muzică de operă și balerini profesioniști, concept propriu de eveniment cu muzică retro-dance.',
+    areaServed: 'Sibiu',
+    serviceType: 'Cultural Events'
+  },
+  {
+    name: 'Evenimente în aer liber',
+    description: 'Singura sală de evenimente din Sibiu cu grădină exterioară complet amenajată. Cununii civile, petreceri în aer liber cu vedere excelentă către munți.',
+    areaServed: 'Sibiu',
+    serviceType: 'Outdoor Events'
+  },
+  {
+    name: 'Revelion',
+    description: 'Petrecere de Revelion tematică cu meniu special, decor tematic, muzică live sau DJ, petarde la miezul nopții și toate facilitățile sălii.',
+    areaServed: 'Sibiu',
+    serviceType: 'New Year Events'
+  }
+];
+
+const servicesSchema = services.map(service => generateServiceSchema(service));
+
+const offers = [
+  {
+    name: 'Pachet Nuntă Premium',
+    description: 'Pachet complet pentru nunți cu meniu premium, ring de dans, personalizare completă.',
+    price: 'Contactează-ne pentru ofertă personalizată',
+    priceCurrency: 'RON',
+    availability: 'https://schema.org/InStock',
+    url: 'https://odissea-events.ro/pachete-meniuri',
+    category: 'Wedding Package'
+  }
+];
+
+const offersSchema = offers.map(offer => generateOfferSchema(offer));
+
+// FAQs for visual display on homepage (only original ones)
+const homeFAQs = [
+  {
+    question: 'Care este capacitatea minimă pentru zilele de sâmbătă și duminică?',
+    answer: 'Capacitatea minimă variază în funcție de ziua săptămânii. Pentru detalii exacte, vă rugăm să ne contactați direct.'
+  },
+  {
+    question: 'Ce include meniul?',
+    answer: 'Meniul include aperitiv, fel principal, garnitură, salată și desert. Toate preparatele sunt făcute în bucătăria noastră de 220mp, fără catering extern.'
+  },
+  {
+    question: 'Aveți limita de oră?',
+    answer: 'Da, există o limită de oră pentru evenimente, care este stabilită în contract. Pentru detalii specifice, vă rugăm să ne contactați.'
+  },
+  {
+    question: 'Aveți meniuri de copii/tehnice?',
+    answer: 'Da, oferim meniuri de copii sau meniuri tehnice, cu un număr mai redus de preparate, ceea ce presupune implicit și un cost mai redus al meniului.'
+  },
+  {
+    question: 'Faceți meniuri vegetariene/vegane?',
+    answer: 'Da, și nu doar atât! Realizăm meniuri vegane, vegetariene, lacto-ovo vegetariene sau adaptate pentru diverse intoleranțe, astfel încât fiecare invitat să se poată bucura de un meniu complet. Datorită faptului că toate preparatele sunt realizate in-house, meniurile speciale trebuie anunțate înainte de eveniment.'
+  },
+  {
+    question: 'Putem veni să exersăm dansul la voi?',
+    answer: 'Cu siguranță! Încurajăm mirii să facă ultima repetiție a dansului în sală, pentru a diminua emoțiile unui moment atât de important. Având un ring de dans generos, de 100 mp, repetiția ajută și la stabilirea încadrării corecte pe ring înainte de eveniment.'
+  },
+  {
+    question: 'Putem aduce noi băutura pentru eveniment?',
+    answer: 'Depinde de tipul băuturilor. Băuturile de bază (apă, sucuri, bere) nu pot fi aduse din exterior. În cazul cocktail barului, dacă optați pentru barul mobil Odissea, băuturile alcoolice sunt incluse în ofertă și nu pot fi aduse de beneficiari; însă baza de alcool poate fi schimbată, la cerere, cu o altă gamă. Dacă alegeți un alt prestator de cocktail bar, este permis ca beneficiarii să vină cu propriile băuturi alcoolice.'
+  },
+  {
+    question: 'Se poate să personalizăm meniul de mâncare?',
+    answer: 'Da, oferim posibilitatea de personalizare a meniului în funcție de preferințele și cerințele dumneavoastră.'
+  },
+  {
+    question: 'De ce am face nunta duminica?',
+    answer: 'Nunțile organizate duminica beneficiază de avantaje financiare suplimentare, o disponibilitate mai mare și un număr minim de invitați mai redus. În final, nu ziua din calendar contează cel mai mult, ci energia invitaților și vibe-ul vostru, care fac ringul plin atât sâmbăta, cât și duminica.'
+  },
+  {
+    question: 'Cum și când se plătesc serviciile oferite?',
+    answer: 'Pentru fiecare eveniment se percepe un avans, stabilit contractual. Restul aspectelor financiare se finalizează ulterior evenimentului, într-o întâlnire dedicată, în care realizăm împreună calculele finale și emitem factura finală. Plățile se efectuează exclusiv prin virament bancar.'
+  }
+];
+
+// All FAQs from all pages - for schema only (not displayed on page)
+const allFAQsForSchema = [
+  // Original homepage FAQs
+  ...homeFAQs,
+  // Nuntă FAQs
+  {
+    question: 'Care este capacitatea minimă pentru zilele de sâmbătă și duminică la nuntă?',
+    answer: 'Pentru zilele de sâmbătă, capacitatea minimă este de 150 persoane. Pentru duminică, oferim condiții speciale și flexibilitate mai mare.'
+  },
+  {
+    question: 'Ce include meniul pentru nuntă?',
+    answer: 'Meniul include aperitiv rece, aperitiv cald, ciorbă/supă, fel principal, garnitură, salată, desert și cafea. Toate preparatele sunt făcute în bucătăria noastră.'
+  },
+  {
+    question: 'Aveți limită de oră pentru nuntă?',
+    answer: 'Nu avem limită strictă de oră. Evenimentele se pot desfășura până la ora 02:00, cu posibilitate de prelungire în funcție de acord.'
+  },
+  {
+    question: 'Putem veni să exersăm dansul la voi pentru nuntă?',
+    answer: 'Da, oferim posibilitatea de a exersa dansul înainte de eveniment, în funcție de disponibilitatea sălii.'
+  },
+  {
+    question: 'Putem aduce noi băutură pentru nuntă?',
+    answer: 'Da, puteți aduce băutură proprie. Vă rugăm să ne anunțați în prealabil pentru a coordona servirea.'
+  },
+  {
+    question: 'Cât de mare e parcarea pentru nuntă?',
+    answer: 'Avem parcare proprie supravegheată video cu capacitate pentru peste 80 de mașini.'
+  },
+  {
+    question: 'Vom putea degusta meniul de mâncare pentru nuntă?',
+    answer: 'Da. În fiecare an organizăm o degustare a meniului sub formă de eveniment dedicat, la care sunt invitați toți mirii din anul în curs. Pe lângă degustarea preparatelor, are loc și personalizarea meniului, realizată cu sfatul bucătarului, pentru a ne asigura că totul este exact așa cum trebuie.'
+  },
+  {
+    question: 'Când achităm factura finală pentru nuntă?',
+    answer: 'Factura finală nu se achită în seara evenimentului. Ulterior evenimentului ne întâlnim în locația noastră pentru a face împreună calculele necesare. Această factură se achită prin virament bancar.'
+  },
+  // Botez FAQs
+  {
+    question: 'Aveți meniuri speciale pentru copii la botez?',
+    answer: 'Da, oferim meniuri speciale adaptate pentru copii de toate vârstele, create cu atenție pentru a fi atractive și nutritive. Toate preparatele sunt făcute în bucătăria noastră, garantând calitate și siguranță alimentară.'
+  },
+  {
+    question: 'Cât de mare este capacitatea pentru botez?',
+    answer: 'Capacitatea variază în funcție de configurarea aleasă, de la evenimente cu minim 100 persoane până la petreceri mari cu până la 330 persoane. Sala noastră de 600 mp oferă flexibilitate maximă.'
+  },
+  {
+    question: 'Oferiți spațiu pentru copii la botez?',
+    answer: 'Da, în sezonul cald oferim un spațiu de joacă exterior dedicat pentru copii, asigurând confortul și siguranța tuturor invitaților, inclusiv celor mici. Putem pune la dispoziție atât spațiul interior, cât și cel exterior, astfel încât copiii să aibă zone dedicate pentru joacă și activități.'
+  },
+  {
+    question: 'Ce include un pachet pentru botez?',
+    answer: 'Pachetul include sala, meniu personalizat, servire, lumini RGB, sistem de sunet, spațiu pentru copii (în sezon) și toate facilitățile sălii. Detaliile exacte se stabilesc în funcție de nevoile tale. Pachetul include meniul de mâncare format din aperitiv, ciorbă și fel principal de carne, precum și băuturi non-alcoolice de bază. Suplimentar, pot fi alese diferite pachete de băuturi, de la variante clasice până la cocktail bar cu o gamă largă de opțiuni.'
+  },
+  {
+    question: 'Cât timp înainte trebuie să rezervăm pentru botez?',
+    answer: 'Recomandăm rezervarea cu cel puțin 2-3 luni înainte, mai ales pentru weekend-uri sau perioade aglomerate, pentru a ne asigura disponibilitatea și a planifica perfect evenimentul. Rezervările depind de disponibilitatea datelor. Recomandăm rezervarea din timp, pentru a vă asigura o organizare completă și fără grabă a evenimentului.'
+  },
+  {
+    question: 'Putem aduce decor propriu pentru botez?',
+    answer: 'Cu siguranță. Puteți personaliza decorul în întregime cu orice firmă specializată sau puteți colabora cu partenerii noștri pentru un decor profesionist. Alegerea vă aparține. Oferim suport complet în planificarea decorului.'
+  },
+  {
+    question: 'Se pot organiza activități speciale pentru copii la botez?',
+    answer: 'Da, putem coordona activități speciale pentru copii, de la animatori la activități tematice, pentru a face din botez o experiență memorabilă pentru toți invitații.'
+  },
+  // Corporate FAQs
+  {
+    question: 'Ce tipuri de evenimente corporate organizați?',
+    answer: 'Organizăm conferințe, teambuilding-uri, petreceri de Crăciun, lansări de produse, prezentări corporate, training-uri și orice alt tip de eveniment profesional.'
+  },
+  {
+    question: 'Aveți posibilitate de reconfigurare a sălii în timpul pauzei pentru evenimente corporate?',
+    answer: 'Da, oferim posibilitate de reconfigurare a sălii în timpul pauzei, permițând trecerea de la configurație de conferință la configurație de networking, petrecere sau bufet.'
+  },
+  {
+    question: 'Ce include un coffee break pentru evenimente corporate?',
+    answer: 'Coffee break-ul include un bufet de cafea, ceai, apă, suc natural, patiserii dulci, patiserii sărate și alte gustări, adaptate preferințelor voastre. Toate preparatele sunt realizate în bucătăria noastră și servite profesional.'
+  },
+  {
+    question: 'Aveți sistem audio-video pentru prezentări la evenimente corporate?',
+    answer: 'Da, vă putem pune la dispoziție sistem audio-video profesional pentru prezentări, cu ecran mare, proiector și sistem de sunet adaptat pentru conferințe.'
+  },
+  {
+    question: 'Ce include un bufet pentru evenimente corporate?',
+    answer: 'Bufetul include o varietate de preparate calde și reci, adaptate nevoilor evenimentului, toate făcute în bucătăria noastră de 220mp.'
+  },
+  {
+    question: 'Pot organiza teambuilding în grădina exterioară pentru evenimente corporate?',
+    answer: 'Da, în sezonul cald oferim posibilitatea de a organiza activități de teambuilding în grădina noastră exterioară unică, cu pergole și spații amenajate.'
+  },
+  {
+    question: 'Aveți WiFi pentru evenimente corporate?',
+    answer: 'Da, oferim WiFi de mare viteză pentru toate evenimentele corporate, asigurând conectivitate perfectă pentru prezentări și networking.'
+  },
+  {
+    question: 'Cât timp înainte trebuie să rezervăm pentru un eveniment corporate?',
+    answer: 'Recomandăm rezervarea cu cel puțin 1-2 luni înainte, mai ales pentru evenimente mari sau în perioade aglomerate, pentru a ne asigura disponibilitatea și planificarea perfectă.'
+  },
+  {
+    question: 'Oferiți servicii de catering pentru evenimente corporate?',
+    answer: 'Da, toate preparatele sunt realizate în bucătăria noastră proprie, de 220 mp, fără catering extern. Oferim coffee break-uri, bufete și meniuri complete, adaptate nevoilor evenimentului, iar servirea poate fi realizată atât individual, la farfurie, cât și sub formă de bufet, în funcție de preferințele voastre.'
+  },
+  {
+    question: 'Aveți spațiu pentru standuri sau expoziții pentru evenimente corporate?',
+    answer: 'Da, sala noastră de 600 mp oferă flexibilitate maximă pentru configurarea standurilor și expozițiilor, adaptându-se perfect nevoilor evenimentului tău corporate.'
+  },
+  // Petreceri FAQs
+  {
+    question: 'Ce tipuri de petreceri organizați?',
+    answer: 'Organizăm petreceri de aniversare, majorate, nuntă de argint, banchete, baluri, reuniuni de liceu și orice alt tip de petrecere tematică sau specială.'
+  },
+  {
+    question: 'Care este capacitatea pentru petreceri?',
+    answer: 'Capacitatea variază în funcție de tipul petrecerii și configurarea aleasă, de la evenimente intime până la 330 persoane pentru petreceri mari, sau 500 de persoane pentru petreceri Club Edition.'
+  },
+  {
+    question: 'Putem personaliza decorul pentru petrecere?',
+    answer: 'Cu siguranță. Puteți personaliza decorul în întregime cu orice firmă specializată sau puteți colabora cu partenerii noștri pentru un decor profesionist. Alegerea vă aparține. Oferim personalizare completă a decorului, tematicii și atmosferei în funcție de stilul petrecerii tale.'
+  },
+  {
+    question: 'Ce include un pachet pentru petrecere?',
+    answer: 'Pachetul include sala, meniu personalizat, servire, lumini RGB, sistem de sunet și toate facilitățile sălii. Detaliile exacte se stabilesc în funcție de tipul petrecerii. Pachetul diferă în funcție de tipul petrecerii pe care doriți să o organizați. Contactați-ne pentru mai multe detalii.'
+  },
+  {
+    question: 'Aveți meniuri speciale pentru petreceri tematice?',
+    answer: 'Da, creăm meniuri speciale adaptate tematicii petrecerii. Totul se prepară în bucătăria noastră de 220mp.'
+  },
+  {
+    question: 'Cât timp înainte trebuie să rezervăm pentru petrecere?',
+    answer: 'Recomandăm rezervarea cu cel puțin 2-3 luni înainte, mai ales pentru petreceri în weekend-uri sau perioade aglomerate. Rezervarea depinde de disponibilitatea datelor, încă recomandăm rezervarea din timp pentru a vă asigura o organizare completă și fără grabă a evenimentului.'
+  },
+  {
+    question: 'Se pot organiza petreceri în grădina exterioară?',
+    answer: 'Da, în sezonul cald oferim posibilitatea de a organiza petreceri în grădina noastră exterioară unică, cu pergole și spații amenajate.'
+  },
+  // Club Edition FAQs
+  {
+    question: 'Ce este Odissea Club Edition?',
+    answer: 'Odissea Club Edition este o experiență cu totul unică, care îmbină eleganța unei săli de evenimente premium cu atmosfera unui club modern, completată de canapele, mese joase, mese de cocktail, design special, bufete și lumini ambientale.'
+  },
+  {
+    question: 'Ce face Odissea Club Edition diferit?',
+    answer: 'Odissea Club Edition este singura sală din Sibiu cu canapele proprii integrate în design, creând o atmosferă unică de club premium. Designul special și configurația sunt create pentru a oferi o experiență diferită de evenimentele tradiționale.'
+  },
+  {
+    question: 'Pentru ce tipuri de evenimente este potrivit Club Edition?',
+    answer: 'Club Edition este perfect pentru petreceri moderne, evenimente corporate cu atmosferă relaxată, lansări de produse, petreceri private și orice eveniment care beneficiază de atmosfera de club premium.'
+  },
+  {
+    question: 'Care este capacitatea pentru Club Edition?',
+    answer: 'Capacitatea variază în funcție de configurarea aleasă, adaptându-se perfect pentru evenimente intime sau petreceri mai mari, până la capacitatea maximă a sălii.'
+  },
+  {
+    question: 'Ce include configurația Club Edition?',
+    answer: 'Configurația include canapele proprii integrate, mese joase, mese de cocktail, design special, bufete, lumini ambientale și toate facilitățile sălii adaptate pentru atmosfera de club.'
+  },
+  {
+    question: 'Pot personaliza configurația Club Edition?',
+    answer: 'Da, oferim flexibilitate în personalizarea configurației Club Edition pentru a se potrivi perfect stilului și nevoilor evenimentului tău.'
+  },
+  {
+    question: 'Ce costuri suplimentare sunt pentru Club Edition?',
+    answer: 'Costurile variază în funcție de tipul evenimentului și serviciile suplimentare. Contactează-ne pentru o ofertă personalizată pentru configurația Club Edition.'
+  },
+  {
+    question: 'Cât timp înainte trebuie să rezerv pentru Club Edition?',
+    answer: 'Recomandăm rezervarea cu cel puțin 2-3 luni înainte, mai ales pentru weekend-uri sau perioade aglomerate, pentru a ne asigura disponibilitatea configurației Club Edition.'
+  },
+  {
+    question: 'Ce avantaje are Odissea Club Edition?',
+    answer: 'Oferă evenimentului tău un vibe mai relaxat, mai select, mai deschis comunicării și distracției. Dacă îți dorești un eveniment cu adevărat deosebit sau vrei să încurajezi party-ul și interacțiunea dintre invitați la maximum, Odissea Club Edition este alegerea perfectă.'
+  },
+  // Evenimente proprii FAQs
+  {
+    question: 'Ce sunt evenimentele proprii Odissea?',
+    answer: 'Evenimentele proprii sunt evenimente speciale organizate de echipa Odissea Events Hall, precum concerte, degustări, petreceri tematice și alte evenimente culturale și de divertisment.'
+  },
+  {
+    question: 'Când se organizează evenimentele proprii?',
+    answer: 'Organizăm evenimente proprii pe tot parcursul anului, inclusiv evenimente speciale precum Anca Arnau, 1 Martie, Copii din Decembrie, Revelion și degustări periodice. Organizăm evenimente proprii în diferite momente ale anului, în funcție de tematica acestora. Dacă dorești să afli când vor avea loc următoarele evenimente organizate de noi, te invităm să ne urmărești pe rețelele de socializare pentru a fi la curent cu toate noutățile.'
+  },
+  {
+    question: 'Trebuie să rezerv înainte pentru evenimentele proprii?',
+    answer: 'Da, recomandăm rezervarea cu timp pentru evenimentele proprii, deoarece au locuri limitate și sunt foarte populare.'
+  },
+  {
+    question: 'Ce include un bilet pentru eveniment propriu?',
+    answer: 'Biletele pentru evenimentele proprii includ accesul la eveniment, meniu special (dacă este cazul), băuturi (conform tipului de eveniment) și toate facilitățile sălii. Biletele diferă de la un eveniment la altul și pot include accesul la eveniment, un meniu special (dacă este cazul), băuturi (în funcție de tipul evenimentului) și alte surprize.'
+  },
+  {
+    question: 'Ce tipuri de evenimente proprii organizați?',
+    answer: 'Organizăm concerte (precum Anca Arnau), evenimente tematice (1 Martie), petreceri speciale (Copii din Decembrie), Revelion și degustări periodice cu meniuri speciale. Organizăm diferite tipuri de evenimente, de la concerte de operă și petreceri retro, până la petreceri de Revelion. Ne dorim să diversificăm constant experiențele, îmbinând zona culturală cu o atmosferă vibrantă de party.'
+  },
+  {
+    question: 'Cum pot fi anunțat despre noile evenimente proprii?',
+    answer: 'Urmărește-ne pe rețelele de socializare (Instagram, Facebook, TikTok) sau abonează-te la newsletter pentru a fi la curent cu toate evenimentele proprii. Urmărește-ne pe rețelele de socializare și cu siguranță vei fi printre primii care vor afla de noile noastre surprize.'
+  },
+  // Evenimente în aer liber FAQs
+  {
+    question: 'Ce tipuri de evenimente puteți organiza în aer liber?',
+    answer: 'Organizăm cununii civile, petreceri de aniversare, petreceri tematice și orice alt tip de eveniment care beneficiază de spațiul nostru exterior unic.'
+  },
+  {
+    question: 'Când se pot organiza evenimente în aer liber?',
+    answer: 'Evenimentele în aer liber se pot organiza de la primăvară până la toamnă, în funcție de condițiile meteorologice. Avem pergole și spații acoperite pentru protecție.'
+  },
+  {
+    question: 'Ce include grădina exterioară?',
+    answer: 'Grădina noastră include pergole elegante, locuri de stat confortabile, spațiu pentru cununii civile în aer liber, zone de socializare și acces direct la sală pentru evenimente combinate.'
+  },
+  {
+    question: 'Ce se întâmplă dacă plouă la evenimente în aer liber?',
+    answer: 'Avem planuri de rezervă pentru cazul în care vremea nu permite evenimentul în aer liber. Putem muta evenimentul în sală sau folosim spațiile acoperite din grădină.'
+  },
+  {
+    question: 'Putem combina evenimentul în aer liber cu cel din sală?',
+    answer: 'Da, mulți clienți aleg să organizeze cununia în grădină și petrecerea în sală, sau invers. Oferim flexibilitate completă pentru a combina cele două spații.'
+  },
+  {
+    question: 'Aveți sistem de sunet pentru evenimente exterioare?',
+    answer: 'Da, putem oferi sistem de sunet profesional adaptat pentru spații exterioare, cu acoperire completă a zonei de grădină.'
+  },
+  {
+    question: 'Cât de mare este grădina exterioară?',
+    answer: 'Grădina noastră exterioară este generoasă și bine amenajată, oferind spațiu confortabil pentru evenimente de până la 200 persoane în configurație exterioară.'
+  },
+  {
+    question: 'Aveți iluminat pentru evenimente seara în aer liber?',
+    answer: 'Da, grădina este complet iluminată cu sisteme profesionale care creează atmosferă magică pentru evenimente de seară.'
+  },
+  {
+    question: 'Se pot organiza cununii civile în grădină?',
+    answer: 'Absolut! Grădina noastră este perfectă pentru cununii civile, cu spațiu dedicat, decor natural și atmosferă romantică.'
+  },
+  {
+    question: 'Ce costuri suplimentare sunt pentru evenimente în aer liber?',
+    answer: 'Costurile variază în funcție de tipul evenimentului și serviciile suplimentare. Vă rugăm să ne contactați pentru o ofertă personalizată.'
+  },
+  // Revelion FAQs
+  {
+    question: 'Ce include petrecerea de Revelion?',
+    answer: 'Petrecerea de Revelion include meniu special creat pentru ocazie, băuturi incluse, decor tematic, muzică live sau DJ, petarde la miezul nopții și toate facilitățile sălii.'
+  },
+  {
+    question: 'Cât timp înainte trebuie să rezervăm pentru Revelion?',
+    answer: 'Recomandăm rezervarea cu mult timp înainte, de obicei cu 3-6 luni, deoarece Revelion este o perioadă foarte aglomerată și locurile sunt limitate.'
+  },
+  {
+    question: 'Care este capacitatea pentru petrecerea de Revelion?',
+    answer: 'Capacitatea pentru petrecerea de Revelion este de până la 330 persoane, în funcție de configurarea aleasă și stilul petrecerii.'
+  },
+  {
+    question: 'Aveți meniu special pentru Revelion?',
+    answer: 'Da, creăm meniu special pentru fiecare ediție de Revelion, adaptat tematicii anului. Totul se prepară în bucătăria noastră de 220mp.'
+  },
+  {
+    question: 'Ce se întâmplă la miezul nopții la Revelion?',
+    answer: 'La miezul nopții organizăm petarde și spectacol de artificii (în funcție de autorizații), creând un moment memorabil pentru toți participanții.'
+  },
+  {
+    question: 'Aveți muzică live sau DJ pentru Revelion?',
+    answer: 'Da, oferim atât opțiunea de muzică live cu artiști, cât și DJ profesional, în funcție de ediția de Revelion și tematica aleasă.'
+  },
+  {
+    question: 'Pot rezerva masa pentru Revelion?',
+    answer: 'Da, oferim posibilitatea de rezervare a mesei pentru Revelion, cu locuri garantate și servire la masă pentru o experiență premium.'
+  },
+  {
+    question: 'Ce costuri sunt pentru petrecerea de Revelion?',
+    answer: 'Costurile variază în funcție de ediția de Revelion și pachetul ales. Contactează-ne pentru o ofertă personalizată și detalii despre prețuri.'
+  },
+  {
+    question: 'Aveți decor tematic pentru Revelion?',
+    answer: 'Da, fiecare ediție de Revelion are decor tematic special creat pentru ocazie, transformând sala într-un spațiu magic și festiv.'
+  },
+  {
+    question: 'Cum pot fi anunțat despre edițiile viitoare de Revelion?',
+    answer: 'Urmărește-ne pe rețelele de socializare (Instagram, Facebook, TikTok) sau contactează-ne direct pentru a fi anunțat despre edițiile viitoare de Revelion și pentru rezervări prioritare.'
+  },
+  // Pachete și meniuri FAQs
+  {
+    question: 'Ce include un meniu complet?',
+    answer: 'Un meniu complet include aperitiv rece, aperitiv cald, ciorbă sau supă, fel principal, garnitură, salată, desert și cafea. Toate preparatele sunt făcute în bucătăria noastră de 220mp, fără catering extern.'
+  },
+  {
+    question: 'Putem personaliza meniul?',
+    answer: 'Absolut! Oferim personalizare completă a meniului în funcție de preferințele și restricțiile alimentare ale invitaților. Putem adapta orice fel de mâncare la cerințele tale.'
+  },
+  {
+    question: 'Aveți opțiuni vegetariene și vegane pentru meniuri?',
+    answer: 'Da, oferim meniuri vegetariene, vegane, pentru copii și tehnice (pentru restricții alimentare). Putem adapta preparatele pentru orice cerință alimentară. Vă rugăm să ne menționați cerințele alimentare la momentul rezervării.'
+  },
+  {
+    question: 'Faceți meniuri pentru copii?',
+    answer: 'Da, oferim meniuri speciale adaptate pentru copii de toate vârstele, create cu atenție pentru a fi atractive și nutritive. Toate preparatele sunt făcute în bucătăria noastră, garantând calitate și siguranță alimentară. Acestea sunt incluse în pachet și pot fi personalizate.'
+  },
+  {
+    question: 'Ce înseamnă că toate preparatele sunt făcute în bucătăria voastră?',
+    answer: 'Nu folosim catering extern. Totul se prepară în bucătăria noastră proprie, de 220mp, fără catering extern, asigurând calitate, igienă și consistență. Colaborăm cu bucătari premiați la nivel internațional. Servirea poate fi realizată atât individual, la farfurie, cât și sub formă de bufet, în funcție de preferințele tale și tipul de eveniment.'
+  },
+  {
+    question: 'Putem degusta meniul înainte de eveniment?',
+    answer: 'Da, oferim posibilitatea de degustare a meniului înainte de eveniment. Vă rugăm să programați o întâlnire pentru a discuta despre opțiunile disponibile.'
+  },
+  {
+    question: 'Aveți meniuri pentru restricții alimentare (alergii, intoleranțe)?',
+    answer: 'Da, oferim meniuri tehnice pentru copii și adulți cu restricții alimentare. Putem adapta meniul pentru orice restricție alimentară: alergii, intoleranțe la lactoză, gluten-free, etc. Este important să ne anunțați în prealabil pentru a putea organiza totul corespunzător.'
+  },
+  {
+    question: 'Cum se servesc preparatele?',
+    answer: 'Preparatele se servesc la masă de către echipa noastră de servire profesională. Oferim servire clasică (individual, la farfurie) sau buffet, în funcție de preferințele tale și tipul de eveniment.'
+  },
+  {
+    question: 'Ce include un coffee break pentru evenimente corporate?',
+    answer: 'Coffee break-ul include un bufet de cafea, ceai, apă, suc natural, patiserii dulci, patiserii sărate și alte gustări, adaptate preferințelor voastre. Toate preparatele sunt realizate în bucătăria noastră și servite profesional.'
+  },
+  {
+    question: 'Aveți meniuri halal sau kosher?',
+    answer: 'Putem adapta meniul pentru cerințe halal sau kosher. Vă rugăm să ne contactați cu cel puțin 2 săptămâni înainte pentru a putea organiza totul corespunzător.'
+  }
+];
+
+// Generate FAQ Schema with all FAQs (for SEO only, not displayed)
+const allFAQsSchema = generateFAQSchema(allFAQsForSchema);
+
+// Generate Review Schemas from Google Reviews (limit to top 10 for performance)
+const reviewsSchema = googleReviewsData.five_star_reviews
+  .slice(0, 10)
+  .map(review => generateReviewSchema({
+    name: 'Odissea Events Hall',
+    rating: review.rating,
+    author: review.author_name,
+    reviewBody: review.text,
+    datePublished: review.time ? new Date(review.time * 1000).toISOString() : undefined
+  }));
+
+// Note: LocalBusiness schema is generated in BaseLayout to avoid duplicates
+// We don't generate it here since BaseLayout already includes it
+---
+
+<BaseLayout
+  title="Odissea Events Hall | Sală premium pentru evenimente în Sibiu"
+  description="Sală premium pentru nunți și evenimente în Sibiu, cu spațiu adaptabil pentru 100–330 de invitați, ring de dans de 100 mp și grădină exterioară unică. Organizare completă și bucătărie proprie pentru experiențe memorabile."
+  canonical="/"
+  ogImage="/images/opengraph.webp"
+>
+  <Navbar />
+  <main>
+    <!-- Hero Section -->
+    <VideoHero
+      videoId="UkFtBVBtNxI"
+      title="Odissea Sibiu, locația ideală pentru evenimente deosebite"
+      subtitle="Calitate, Rafinament, Eleganță"
+      ctaText="Programează vizionare"
+      ctaLink="/contact"
+      ctaSecondaryText="Verifică disponibilitatea"
+      ctaSecondaryLink="https://wa.me/40748810637?text=Bună!%20Aș%20dori%20să%20verific%20disponibilitatea."
+    />
+
+    <!-- USP Section -->
+    <section class="section-padding bg-white">
+      <div class="container-custom">
+        <h2 class="text-3xl md:text-4xl font-sans font-bold text-center mb-12 gradient-text">
+          De ce să ne alegi?
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="glass-card p-6 text-center reveal hover-lift">
+            <div class="w-16 h-16 bg-gradient-to-br from-gold/20 to-gold-light/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4 border border-gold/30 hover-glow transition-all duration-300 relative">
+              <div class="icon-gradient-wrapper" style="--icon-url: url('/images/icons/gradina.webp');">
+                <img 
+                  src="/images/icons/gradina.webp" 
+                  alt="Grădină exterioară" 
+                  class="w-10 h-10 object-contain icon-royal-blue"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <h3 class="text-xl font-sans font-semibold mb-2 gradient-text-gold">Grădină Exterioară Unică</h3>
+            <p class="text-gray-700">
+              Singura sală de evenimente din Sibiu cu grădină exterioară complet amenajată. Pergole amenajate cu canapele exterioare, zone de socializare, spațiu pentru cununii și petreceri în aer liber.
+            </p>
+          </div>
+          
+          <div class="glass-card p-6 text-center reveal hover-lift">
+            <div class="w-16 h-16 bg-gradient-to-br from-gold/20 to-gold-light/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4 border border-gold/30 hover-glow transition-all duration-300 relative">
+              <div class="icon-gradient-wrapper" style="--icon-url: url('/images/icons/bucatarie.webp');">
+                <img 
+                  src="/images/icons/bucatarie.webp" 
+                  alt="Mâncare in-house" 
+                  class="w-10 h-10 object-contain icon-royal-blue"
+                  width={iconDims.width}
+                  height={iconDims.height}
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <h3 class="text-xl font-sans font-semibold mb-2 gradient-text-gold">Mâncare In-House</h3>
+            <p class="text-gray-700">
+              Totul se prepară în bucătăria noastră de 220mp. Bucătari dedicați, echipamente de ultima generație și norme de igienă la cele mai înalte standarde.
+            </p>
+          </div>
+          
+          <div class="glass-card p-6 text-center reveal hover-lift">
+            <div class="w-16 h-16 bg-gradient-to-br from-gold/20 to-gold-light/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4 border border-gold/30 hover-glow transition-all duration-300 relative">
+              <div class="icon-gradient-wrapper" style="--icon-url: url('/images/icons/garantie-ron.webp');">
+                <img 
+                  src="/images/icons/garantie-ron.webp" 
+                  alt="Asumarea prețului contractat" 
+                  class="w-10 h-10 object-contain icon-royal-blue"
+                  width={iconDims.width}
+                  height={iconDims.height}
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <h3 class="text-xl font-sans font-semibold mb-2 gradient-text-gold">Asumarea prețului contractat</h3>
+            <p class="text-gray-700">
+              Transparență totală în prețuri. Prețul stabilit în contract rămâne neschimbat, fără surprize neplăcute la finalul evenimentului.
+            </p>
+          </div>
+        </div>
+        
+        <!-- CTA Button after USP -->
+        <div class="text-center mt-12 reveal">
+          <a 
+            href="/contact/"
+            class="btn-primary inline-flex items-center justify-center gap-2 group relative overflow-hidden"
+          >
+            <span class="relative z-10 flex items-center justify-center gap-2">
+              <span>Programează vizionare</span>
+              <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Reviews Carousel -->
+    <GoogleReviewsCarousel />
+
+    <!-- Events Carousel -->
+    <EventsCarousel />
+    
+    <!-- View All Events Button -->
+    <div class="pt-4 pb-16 bg-white">
+      <div class="container-custom">
+        <div class="text-center reveal">
+          <a 
+            href="/evenimente/"
+            class="btn-primary inline-flex items-center justify-center gap-2 group relative overflow-hidden"
+          >
+            <span class="relative z-10 flex items-center justify-center gap-2">
+              <span>Vezi toate evenimentele</span>
+              <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Benefits Section -->
+    <section class="section-padding bg-white">
+      <div class="container-custom">
+        <div class="text-center mb-12 reveal">
+          <h2 class="text-3xl md:text-4xl font-sans font-bold mb-4 gradient-text">
+            Beneficii și facilități
+          </h2>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            Tot ce ai nevoie pentru un eveniment de succes
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- 1. Salon modern -->
+          <div class="glass-card p-6 text-center reveal hover-lift">
+            <div class="w-16 h-16 bg-gradient-to-br from-gold/20 to-gold-light/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4 border border-gold/30 hover-glow transition-all duration-300">
+              <svg class="w-8 h-8 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-sans font-bold mb-2 text-royal-blue">Salon modern</h3>
+            <p class="text-sm text-gray-700">Salon de 600mp fără stâlpi intermediari, cu capacitate de 330 de persoane</p>
+          </div>
+          <!-- 2. Consultanță și suport -->
+          <div class="glass-card p-6 text-center reveal hover-lift">
+            <div class="w-16 h-16 bg-gradient-to-br from-gold/20 to-gold-light/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4 border border-gold/30 hover-glow transition-all duration-300">
+              <svg class="w-8 h-8 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-sans font-bold mb-2 text-royal-blue">Consultanță și suport</h3>
+            <p class="text-sm text-gray-700">Planning, program, recomandări și coordonare completă în ziua evenimentului</p>
+          </div>
+          <!-- 3. Ring de dans -->
+          <div class="glass-card p-6 text-center reveal hover-lift">
+            <div class="w-16 h-16 bg-gradient-to-br from-gold/20 to-gold-light/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4 border border-gold/30 hover-glow transition-all duration-300">
+              <svg class="w-8 h-8 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-sans font-bold mb-2 text-royal-blue">Ring de dans 100mp</h3>
+            <p class="text-sm text-gray-700">Spațiu generos pentru dans, fără înghesuială chiar și la capacitate maximă</p>
+          </div>
+          <!-- 4. Colaborări cu bucătari premiați -->
+          <div class="glass-card p-6 text-center reveal hover-lift">
+            <div class="w-16 h-16 bg-gradient-to-br from-gold/20 to-gold-light/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4 border border-gold/30 hover-glow transition-all duration-300">
+              <svg class="w-8 h-8 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-sans font-bold mb-2 text-royal-blue">Colaborări cu bucătari premiați</h3>
+            <p class="text-sm text-gray-700">Colaborare cu bucătari premiați la nivel internațional pentru mâncare de excepție</p>
+          </div>
+          <!-- 5. Nuntă de probă -->
+          <div class="glass-card p-6 text-center reveal hover-lift">
+            <div class="w-16 h-16 bg-gradient-to-br from-gold/20 to-gold-light/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4 border border-gold/30 hover-glow transition-all duration-300 relative">
+              <div class="icon-gradient-wrapper" style="--icon-url: url('/images/icons/nunta-proba.png');">
+                <img 
+                  src="/images/icons/nunta-proba.png" 
+                  alt="Nuntă de probă" 
+                  class="w-4 h-4 object-contain icon-royal-blue"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <h3 class="text-lg font-sans font-bold mb-2 text-royal-blue">Nuntă de probă</h3>
+            <p class="text-sm text-gray-700">Degustare integrală și personalizare a meniului sub formă de eveniment dedicat mirilor</p>
+          </div>
+          <!-- 6. Personalizare completă -->
+          <div class="glass-card p-6 text-center reveal hover-lift">
+            <div class="w-16 h-16 bg-gradient-to-br from-gold/20 to-gold-light/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4 border border-gold/30 hover-glow transition-all duration-300">
+              <svg class="w-8 h-8 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-sans font-bold mb-2 text-royal-blue">Personalizare completă</h3>
+            <p class="text-sm text-gray-700">Tematică, culori ale scaunelor, meniu și diverse elemente care pot fi personalizate după preferințele tale.</p>
+          </div>
+          <!-- 7. Localizare -->
+          <div class="glass-card p-6 text-center reveal hover-lift">
+            <div class="w-16 h-16 bg-gradient-to-br from-gold/20 to-gold-light/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4 border border-gold/30 hover-glow transition-all duration-300">
+              <svg class="w-8 h-8 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-sans font-bold mb-2 text-royal-blue">Localizare</h3>
+            <p class="text-sm text-gray-700">Locație accesibilă în Cristian, la doar câteva minute de centrul Sibiului</p>
+          </div>
+          <!-- 8. Lumini ambientale RGB -->
+          <div class="glass-card p-6 text-center reveal hover-lift">
+            <div class="w-16 h-16 bg-gradient-to-br from-gold/20 to-gold-light/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4 border border-gold/30 hover-glow transition-all duration-300">
+              <svg class="w-8 h-8 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-sans font-bold mb-2 text-royal-blue">Lumini ambientale RGB</h3>
+            <p class="text-sm text-gray-700">Lumini ambientale RGB pe tavan și schelă centrală cu sistem de coborâre automată</p>
+          </div>
+          <!-- 9. Acustică specială -->
+          <div class="glass-card p-6 text-center reveal hover-lift">
+            <div class="w-16 h-16 bg-gradient-to-br from-gold/20 to-gold-light/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4 border border-gold/30 hover-glow transition-all duration-300">
+              <svg class="w-8 h-8 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-sans font-bold mb-2 text-royal-blue">Acustică specială</h3>
+            <p class="text-sm text-gray-700">Sistem fonic studio de calitate superioară, underlay sub mochetă și riflaje antiecou pentru sunet clar</p>
+          </div>
+          <!-- 10. Acces persoane cu dizabilități -->
+          <div class="glass-card p-6 text-center reveal hover-lift">
+            <div class="w-16 h-16 bg-gradient-to-br from-gold/20 to-gold-light/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4 border border-gold/30 hover-glow transition-all duration-300 relative">
+              <div class="icon-gradient-wrapper" style="--icon-url: url('/images/icons/acces-dizabilitati.png');">
+                <img 
+                  src="/images/icons/acces-dizabilitati.png" 
+                  alt="Acces persoane cu dizabilități" 
+                  class="w-4 h-4 object-contain icon-royal-blue"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <h3 class="text-lg font-sans font-bold mb-2 text-royal-blue">Acces persoane cu dizabilități</h3>
+            <p class="text-sm text-gray-700">Rampă, accesuri și toaletă separată pentru accesibilitate completă</p>
+          </div>
+          <!-- 11. Autorizație ISU integrată -->
+          <div class="glass-card p-6 text-center reveal hover-lift">
+            <div class="w-16 h-16 bg-gradient-to-br from-gold/20 to-gold-light/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4 border border-gold/30 hover-glow transition-all duration-300">
+              <svg class="w-8 h-8 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-sans font-bold mb-2 text-royal-blue">Autorizație ISU integrată</h3>
+            <p class="text-sm text-gray-700">Toate autorizațiile necesare pentru siguranță și conformitate legală</p>
+          </div>
+          <!-- 12. Parcare generoasă -->
+          <div class="glass-card p-6 text-center reveal hover-lift">
+            <div class="w-16 h-16 bg-gradient-to-br from-gold/20 to-gold-light/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-4 border border-gold/30 hover-glow transition-all duration-300">
+              <svg class="w-8 h-8 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" stroke-width="2" />
+                <text x="12" y="17" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor" stroke="none">P</text>
+              </svg>
+            </div>
+            <h3 class="text-lg font-sans font-bold mb-2 text-royal-blue">Parcare generoasă</h3>
+            <p class="text-sm text-gray-700">Peste 80 de locuri de parcare, supravegheată video</p>
+          </div>
+        </div>
+        
+        <!-- CTA Button after Benefits -->
+        <div class="text-center mt-12 reveal">
+          <a 
+            href="/contact/"
+            class="btn-primary inline-flex items-center justify-center gap-2 group relative overflow-hidden"
+          >
+            <span class="relative z-10 flex items-center justify-center gap-2">
+              <span>Contactează-ne</span>
+              <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Media Buttons -->
+    <SocialMediaButtons />
+
+    <!-- CTA Section -->
+    <section class="section-padding bg-royal-blue text-white">
+      <div class="container-custom text-center">
+        <h2 class="text-3xl md:text-4xl font-sans font-normal mb-4 text-white">
+          Gata să transformăm evenimentul tău într-o experiență memorabilă?
+        </h2>
+        <p class="text-xl mb-8 text-gray-200">
+          Contactează-ne astăzi pentru o consultație personalizată
+        </p>
+        <a href="/contact/" class="btn-secondary">
+          Programează vizionare
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <FAQ faqs={homeFAQs} category="Întrebări frecvente" skipSchema={true} />
+
+    <!-- Address Section -->
+    <section class="section-padding bg-white relative overflow-hidden">
+      <!-- Subtle background pattern -->
+      <div class="absolute inset-0 opacity-[0.02]">
+        <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, #1e293b 1px, transparent 0); background-size: 40px 40px;"></div>
+      </div>
+      
+      <div class="container-custom relative z-10">
+        <div class="max-w-7xl mx-auto">
+          <!-- Header -->
+          <div class="text-center mb-12 reveal">
+            <div class="inline-flex items-center gap-2 mb-4">
+              <div class="h-px w-8 bg-gradient-to-r from-transparent to-gold"></div>
+              <div class="w-1.5 h-1.5 rounded-full bg-gold"></div>
+              <div class="h-px w-8 bg-gradient-to-l from-transparent to-gold"></div>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-sans font-bold mb-3 gradient-text">
+              Locația noastră
+            </h2>
+            <p class="text-base text-gray-600 max-w-2xl mx-auto font-light">
+              Locația Odissea Events Hall Sibiu este accesibilă din toate punctele de vedere: aproape de ieșirea de pe autostradă, la doar câteva minute de aeroport și ușor de ajuns inclusiv din centrul Sibiului.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            <!-- Left Column - Information -->
+            <div class="space-y-6 lg:order-1">
+              <!-- Address -->
+              <div class="reveal">
+                <div class="flex items-start gap-6 mb-6">
+                  <div class="flex-shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-gold/10 to-gold/5 flex items-center justify-center border border-gold/20">
+                      <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="flex-1 pt-1">
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-1">Odissea Events Hall</h3>
+                    <p class="text-gold text-base font-medium mb-3">Cristian, Sibiu</p>
+                    <div class="space-y-2 text-gray-700">
+                      <p class="text-base">Strada L, Cristian</p>
+                      <p class="text-sm text-gray-600">Sibiu 557085, România</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Contact -->
+              <div class="reveal">
+                <div class="flex items-start gap-6">
+                  <div class="flex-shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-royal-blue/10 to-royal-blue/5 flex items-center justify-center border border-royal-blue/20">
+                      <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="flex-1 pt-1">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-2">Contact</h4>
+                    <a href="tel:+40748810637" class="text-xl text-royal-blue hover:text-gold transition-colors duration-300 font-medium">
+                      +40 748 810 637 <span class="text-sm text-gray-600 font-normal ml-2">- Oana Puia</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Transportation -->
+              <div class="reveal">
+                <h4 class="text-xl font-semibold text-gray-900 mb-4">Cum ajungi la noi?</h4>
+                <div class="space-y-3">
+                  <div class="flex items-start gap-3 p-4 rounded-lg border border-gray-200 hover:border-gold/50 hover:shadow-md transition-all duration-300 bg-white">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-gray-100 to-gray-50 flex items-center justify-center flex-shrink-0 border border-gray-200">
+                      <svg class="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="font-semibold text-gray-900 mb-0.5 text-sm">Cu mașina</p>
+                      <p class="text-sm text-gray-600">Parcare proprie cu peste 80 de locuri, supravegheată video</p>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-start gap-3 p-4 rounded-lg border border-gray-200 hover:border-gold/50 hover:shadow-md transition-all duration-300 bg-white">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-gray-100 to-gray-50 flex items-center justify-center flex-shrink-0 border border-gray-200">
+                      <svg class="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="font-semibold text-gray-900 mb-0.5 text-sm">Cu Bolt/Uber/Taxi</p>
+                      <p class="text-sm text-gray-600">Prețul mediu pentru o cursă din centrul orașului: <span class="text-gold font-semibold">20 lei</span></p>
+                    </div>
+                  </div>
+                  
+                  <div class="flex items-start gap-3 p-4 rounded-lg border border-gray-200 hover:border-gold/50 hover:shadow-md transition-all duration-300 bg-white">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-gray-100 to-gray-50 flex items-center justify-center flex-shrink-0 border border-gray-200">
+                      <svg class="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="font-semibold text-gray-900 mb-0.5 text-sm">Cu autobuzul</p>
+                      <p class="text-sm text-gray-600">Stația Tursib: <span class="text-gold font-semibold">IFM Bilstein</span> (7 minute de mers pe jos)</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Google Maps Button -->
+              <div class="reveal pt-3">
+                <a 
+                  href="https://www.google.com/maps/place/Odissea+Events+Hall/@45.791234,24.0718109,16.88z/data=!4m15!1m8!3m7!1s0x474c42a33f8e6457:0xdc43bcf0fb091d0b!2sStr.+L!3b1!8m2!3d45.7917064!4d24.0743813!16s%2Fg%2F11v9sx31sz!3m5!1s0x474c67f7379e20b1:0x885fe6312c4ee38e!8m2!3d45.7889667!4d24.0751205!16s%2Fg%2F11gcj6_jlf?entry=ttu&g_ep=EgoyMDI1MTExNy4wIKXMDSoASAFQAw%3D%3D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary inline-flex items-center justify-center gap-2 group relative overflow-hidden w-full"
+                >
+                  <span class="relative z-10 flex items-center justify-center gap-2">
+                    <span>Deschide în Google Maps</span>
+                    <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column - Google Maps Embed -->
+            <div class="reveal lg:order-2">
+              <div class="rounded-2xl overflow-hidden shadow-2xl border-2 border-gray-100">
+                <div class="w-full" style="height: 600px;">
+                    <iframe
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2783.5!2d24.0751205!3d45.7889667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x474c67f7379e20b1%3A0x885fe6312c4ee38e!2sOdissea%20Events%20Hall!5e0!3m2!1sro!2sro!4v1234567890123!5m2!1sro!2sro&z=17"
+                      width="100%"
+                      height="100%"
+                      style="border:0;"
+                      allowfullscreen
+                      loading="lazy"
+                      referrerpolicy="no-referrer-when-downgrade"
+                      class="w-full h-full"
+                      title="Locația Odissea Events Hall"
+                    ></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <Footer />
+  <BackToTop />
+  <WhatsAppSticky />
+  <EventTypesCarousel />
+  
+  <!-- Schema.org JSON-LD -->
+  <!-- Note: LocalBusiness schema is included in BaseLayout, so we don't duplicate it here -->
+  <script type="application/ld+json" set:html={JSON.stringify(siteLinksSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(allFAQsSchema)} />
+  {servicesSchema.map((schema, index) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))}
+  {offersSchema.map((schema, index) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))}
+  {reviewsSchema.map((schema, index) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))}
+  
+</BaseLayout>
+
+
+
+
+

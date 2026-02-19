@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
+---
+
+<BaseLayout
+  title="Setări Cookies | Odissea Events Hall"
+  description="Configurează preferințele tale pentru cookie-uri pe site-ul Odissea Events Hall."
+  canonical="/setari-cookies"
+>
+  <Navbar />
+  <main class="pt-20">
+    <section class="section-padding">
+      <div class="container-custom max-w-4xl">
+        <h1 class="text-4xl md:text-5xl font-sans font-normal mb-8 text-royal-blue">
+          Setări Cookies
+        </h1>
+        <div class="card p-8">
+          <p class="text-gray-700 mb-6">
+            Gestionează preferințele tale pentru cookie-uri. Poți activa sau dezactiva diferite tipuri de cookie-uri.
+          </p>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+              <div>
+                <h3 class="font-normal text-gray-900">Cookie-uri Esențiale</h3>
+                <p class="text-sm text-gray-600">Necesare pentru funcționarea site-ului</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" checked disabled class="sr-only peer" />
+                <div class="w-11 h-6 bg-royal-blue rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+              </label>
+            </div>
+            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+              <div>
+                <h3 class="font-normal text-gray-900">Cookie-uri de Preferință</h3>
+                <p class="text-sm text-gray-600">Pentru a-ți aminti setările</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="preference-cookies" class="sr-only peer" />
+                <div class="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:bg-royal-blue peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+              </label>
+            </div>
+          </div>
+          <button class="btn-primary mt-6" onclick="saveCookiePreferences()">
+            Salvează Preferințele
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <BackToTop />
+
+  <script>
+    function saveCookiePreferences() {
+      const preferenceCookies = document.getElementById('preference-cookies') as HTMLInputElement;
+      localStorage.setItem('cookiePreferences', JSON.stringify({
+        essential: true,
+        preference: preferenceCookies.checked
+      }));
+      alert('Preferințele au fost salvate!');
+    }
+
+    // Load saved preferences
+    document.addEventListener('DOMContentLoaded', function() {
+      const saved = localStorage.getItem('cookiePreferences');
+      if (saved) {
+        const prefs = JSON.parse(saved);
+        const checkbox = document.getElementById('preference-cookies') as HTMLInputElement;
+        if (checkbox) checkbox.checked = prefs.preference;
+      }
+    });
+  </script>
+</BaseLayout>
+

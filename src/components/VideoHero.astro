@@ -1,0 +1,287 @@
+---
+interface Props {
+  videoId?: string;
+  posterImage?: string;
+  title: string;
+  subtitle?: string;
+  ctaText?: string;
+  ctaLink?: string;
+  ctaSecondaryText?: string;
+  ctaSecondaryLink?: string;
+}
+
+const {
+  videoId,
+  posterImage = '/images/hero-poster.webp',
+  title,
+  subtitle,
+  ctaText = 'Programează vizionare',
+  ctaLink = '/contact',
+  ctaSecondaryText = 'Verifică disponibilitatea',
+  ctaSecondaryLink = 'https://wa.me/40748810637?text=Bună!%20Aș%20dori%20să%20verific%20disponibilitatea.'
+} = Astro.props;
+---
+
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+  <!-- Video Background -->
+  {videoId && (
+    <div class="absolute inset-0 z-0 w-full h-full overflow-hidden video-hero-container">
+      <!-- Poster image pentru LCP mai bun -->
+      {posterImage && (
+        <img
+          src={posterImage}
+          alt={`${title} - Odissea Events Hall Sibiu`}
+          class="absolute inset-0 w-full h-full object-cover video-poster"
+          loading="eager"
+          fetchpriority="high"
+          width="1920"
+          height="1080"
+          id="hero-poster"
+        />
+      )}
+      <iframe
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 video-hero-iframe"
+        data-src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1`}
+        frameborder="0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen
+        loading="lazy"
+        aria-hidden="true"
+        style="display: none;"
+        id="hero-video-iframe"
+      />
+      <!-- Overlay for readability -->
+      <div class="absolute inset-0 bg-black/50 z-10" />
+    </div>
+  )}
+  
+  {!videoId && posterImage && (
+    <div class="absolute inset-0 z-0">
+      <img
+        src={posterImage}
+        alt={`${title} - Odissea Events Hall Sibiu`}
+        class="w-full h-full object-cover"
+        loading="eager"
+        fetchpriority="high"
+        width="1920"
+        height="1080"
+      />
+      <div class="absolute inset-0 bg-black/50 z-10" />
+    </div>
+  )}
+
+  <!-- Content -->
+  <div class="relative z-20 container-custom text-center text-white hero-content">
+    <h1 class="text-4xl md:text-5xl lg:text-6xl font-sans font-normal mb-4 text-balance hero-title">
+      {title}
+    </h1>
+    {subtitle && (
+      <p class="text-xl md:text-2xl mb-8 text-gray-200 hero-subtitle">
+        {subtitle}
+      </p>
+    )}
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center hero-buttons">
+      <a href={ctaLink} class="btn-primary text-base px-6 py-3 sm:text-base sm:px-6 sm:py-3">
+        {ctaText}
+      </a>
+      <a
+        href={ctaSecondaryLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-secondary text-base px-6 py-3 sm:text-base sm:px-6 sm:py-3"
+      >
+        {ctaSecondaryText}
+      </a>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce">
+    <svg
+      class="w-6 h-6 text-white"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M19 9l-7 7-7-7"
+      />
+    </svg>
+  </div>
+</section>
+
+<style>
+  .video-hero-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .video-hero-iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Desktop: acoperă complet lățimea */
+    width: 100vw;
+    height: 56.25vw; /* Aspect ratio 16:9 */
+    min-height: 100vh;
+    min-width: 177.78vh; /* Pentru când înălțimea este mai mare decât lățimea */
+  }
+
+  /* Mobile: portrait orientation - trebuie să acopere complet înălțimea */
+  @media (max-width: 768px) {
+    .video-hero-iframe {
+      /* Pe mobile portrait, înălțimea este mai mare decât lățimea */
+      /* Trebuie să facem video-ul suficient de lat pentru a acoperi complet înălțimea */
+      width: 177.78vh; /* Aspect ratio inversat pentru portrait */
+      height: 100vh;
+      min-width: 100vw; /* Asigură-te că acoperă cel puțin lățimea */
+      min-height: 56.25vw; /* Asigură-te că acoperă cel puțin înălțimea calculată */
+    }
+  }
+
+  /* Tablet și mai mare: folosim logica normală */
+  @media (min-width: 769px) {
+    .video-hero-iframe {
+      width: 100vw;
+      height: 56.25vw;
+      min-height: 100vh;
+      min-width: 177.78vh;
+    }
+  }
+
+  /* Hero content animation */
+  .hero-content {
+    opacity: 0;
+    animation: heroShow 0.01s ease-out 2s forwards;
+  }
+
+  .hero-title {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1.5s ease-out 2s forwards;
+  }
+
+  .hero-subtitle {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1.5s ease-out 2.2s forwards;
+  }
+
+  .hero-buttons {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1.5s ease-out 2.4s forwards;
+  }
+
+  @keyframes heroShow {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Mobile button styling and positioning */
+  @media (max-width: 640px) {
+    .hero-buttons {
+      margin-top: 3.5rem;
+      gap: 0.625rem;
+    }
+
+    .hero-buttons a {
+      font-size: 0.8125rem;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      width: 100%;
+      max-width: 200px;
+      text-align: center;
+    }
+  }
+
+  .video-poster {
+    transition: opacity 0.5s ease-out;
+  }
+</style>
+
+<!-- Lazy load YouTube video pentru optimizare performanță -->
+{videoId && (
+  <script is:inline>
+    (function() {
+      if (typeof window === 'undefined') return;
+      
+      let videoLoaded = false;
+      
+      function loadVideo() {
+        if (videoLoaded) return;
+        videoLoaded = true;
+        
+        const iframe = document.getElementById('hero-video-iframe');
+        const poster = document.getElementById('hero-poster');
+        if (iframe && iframe.dataset.src) {
+          iframe.src = iframe.dataset.src;
+          iframe.style.display = 'block';
+          // Ascunde poster-ul după ce video-ul s-a încărcat
+          if (poster) {
+            iframe.addEventListener('load', function() {
+              setTimeout(function() {
+                if (poster) {
+                  poster.style.opacity = '0';
+                  setTimeout(function() {
+                    if (poster) poster.style.display = 'none';
+                  }, 500);
+                }
+              }, 500);
+            }, { once: true });
+          }
+        }
+      }
+      
+      // Strategy: Load video when hero is near viewport OR after 3s delay
+      const heroContainer = document.querySelector('.video-hero-container');
+      if (!heroContainer) return;
+      
+      // IntersectionObserver pentru lazy loading când hero-ul este aproape de viewport
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && entry.intersectionRatio > 0.1) {
+              // Hero-ul este vizibil, încarcă video-ul după un mic delay
+              setTimeout(loadVideo, 500);
+              observer.disconnect();
+            }
+          });
+        }, {
+          rootMargin: '50px', // Start loading 50px before entering viewport
+          threshold: 0.1
+        });
+        
+        observer.observe(heroContainer);
+      }
+      
+      // Fallback: Load video after 3 seconds regardless of scroll position
+      setTimeout(function() {
+        if (!videoLoaded) {
+          loadVideo();
+        }
+      }, 3000);
+    })();
+  </script>
+)}
+

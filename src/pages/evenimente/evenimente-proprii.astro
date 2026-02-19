@@ -1,0 +1,360 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import BackToTop from '../../components/BackToTop.astro';
+import WhatsAppSticky from '../../components/WhatsAppSticky.astro';
+import FAQ from '../../components/FAQ.astro';
+import { generateBreadcrumbSchema } from '../../utils/schema';
+
+const breadcrumbSchema = generateBreadcrumbSchema([
+  { name: 'Acasă', url: '/' },
+  { name: 'Evenimente', url: '/evenimente' },
+  { name: 'Evenimente proprii', url: '/evenimente/evenimente-proprii' }
+]);
+
+const faqs = [
+  {
+    question: 'Ce sunt evenimentele proprii Odissea?',
+    answer: 'Evenimentele proprii sunt evenimente speciale organizate de echipa Odissea Events Hall, precum concerte, degustări, petreceri tematice și alte evenimente culturale și de divertisment.'
+  },
+  {
+    question: 'Când se organizează evenimentele proprii?',
+    answer: 'Organizăm evenimente proprii pe tot parcursul anului, inclusiv evenimente speciale precum Anca Arnau, 1 Martie, Copii din Decembrie, Revelion și degustări periodice. Organizăm evenimente proprii în diferite momente ale anului, în funcție de tematica acestora. Dacă dorești să afli când vor avea loc următoarele evenimente organizate de noi, te invităm să ne urmărești pe rețelele de socializare pentru a fi la curent cu toate noutățile.'
+  },
+  {
+    question: 'Trebuie să rezerv înainte pentru evenimentele proprii?',
+    answer: 'Da, recomandăm rezervarea cu timp pentru evenimentele proprii, deoarece au locuri limitate și sunt foarte populare.'
+  },
+  {
+    question: 'Ce include un bilet pentru eveniment propriu?',
+    answer: 'Biletele pentru evenimentele proprii includ accesul la eveniment, meniu special (dacă este cazul), băuturi (conform tipului de eveniment) și toate facilitățile sălii. Biletele diferă de la un eveniment la altul și pot include accesul la eveniment, un meniu special (dacă este cazul), băuturi (în funcție de tipul evenimentului) și alte surprize.'
+  },
+  {
+    question: 'Ce tipuri de evenimente proprii organizați?',
+    answer: 'Organizăm concerte (precum Anca Arnau), evenimente tematice (1 Martie), petreceri speciale (Copii din Decembrie), Revelion și degustări periodice cu meniuri speciale. Organizăm diferite tipuri de evenimente, de la concerte de operă și petreceri retro, până la petreceri de Revelion. Ne dorim să diversificăm constant experiențele, îmbinând zona culturală cu o atmosferă vibrantă de party.'
+  },
+  {
+    question: 'Cum pot fi anunțat despre noile evenimente proprii?',
+    answer: 'Urmărește-ne pe rețelele de socializare (Instagram, Facebook, TikTok) sau abonează-te la newsletter pentru a fi la curent cu toate evenimentele proprii. Urmărește-ne pe rețelele de socializare și cu siguranță vei fi printre primii care vor afla de noile noastre surprize.'
+  }
+];
+---
+
+<BaseLayout
+  title="Evenimente proprii Odissea Events Hall | Concerte, Degustări, Petreceri Speciale"
+  description="Evenimente speciale organizate de Odissea: Anca Arnau, 1 Martie, Copii din Decembrie, Revelion, degustări. Descoperă calendarul evenimentelor noastre proprii."
+  canonical="/evenimente/evenimente-proprii"
+  ogImage="/images/events/evenimente-proprii.webp"
+  ogType="website"
+>
+  <Navbar />
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden text-white" style="min-height: 70vh;">
+      <!-- Cover Image Background -->
+      <div class="absolute inset-0">
+        <img 
+          src="/images/events/evenimente-proprii.webp" 
+          alt="Evenimente proprii Odissea Events Hall"
+          class="w-full h-full object-cover"
+          loading="eager"
+        />
+        <div class="absolute inset-0 bg-gradient-to-br from-royal-blue/90 via-royal-blue-dark/85 to-royal-blue-darker/90"></div>
+      </div>
+      <!-- Breadcrumb positioned below logo in hero -->
+      <div class="container-custom relative z-10">
+        <nav class="pt-12 pb-2 text-[10px] md:text-xs breadcrumb-hero" aria-label="Breadcrumb">
+          <ol class="flex flex-wrap items-center gap-1">
+            <li><a href="/" class="breadcrumb-hero-link">Acasă</a></li>
+            <li class="mx-0.5 breadcrumb-hero-separator">/</li>
+            <li><a href="/evenimente/" class="breadcrumb-hero-link">Evenimente</a></li>
+            <li class="mx-0.5 breadcrumb-hero-separator">/</li>
+            <li class="breadcrumb-hero-current">Evenimente proprii</li>
+          </ol>
+        </nav>
+      </div>
+      <div class="container-custom py-20 md:py-32 lg:py-40 relative z-10">
+        <div class="max-w-4xl mx-auto text-center reveal">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-sans font-normal mb-6 text-white">
+            Evenimente proprii Odissea Events Hall
+          </h1>
+          <p class="text-xl md:text-2xl text-gray-200 max-w-2xl mx-auto">
+            Descoperă evenimentele speciale organizate de echipa Odissea: concerte, degustări, petreceri tematice și multe altele. Oferim experiențe unice și memorabile pentru comunitatea din Sibiu.
+          </p>
+        </div>
+      </div>
+      <!-- Wave Separator -->
+      <div class="absolute bottom-0 left-0 right-0 overflow-hidden" style="line-height: 0;">
+        <svg class="w-full h-12 md:h-20 block" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section-padding bg-white">
+      <div class="container-custom max-w-5xl">
+        <!-- Intro -->
+        <div class="prose prose-lg max-w-none mb-16">
+          <p class="text-lg md:text-xl text-gray-700 leading-relaxed mb-6">
+            La Odissea Events Hall nu organizăm doar evenimente pentru clienți, ci și evenimente proprii speciale care aduc comunitatea din Sibiu împreună. Organizăm concerte cu artiști apreciați, degustări cu meniuri speciale create de bucătarii noștri premiați, petreceri tematice pentru sărbători importante și multe alte evenimente care transformă Odissea într-un hub cultural și de divertisment.
+          </p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Concerte cu artiști apreciați</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Organizăm concerte, reprezentații cu muzică de operă și balerini profesioniști, precum și conceptul nostru propriu de eveniment cu muzică retro-dance. Aceste evenimente oferă experiențe muzicale de calitate într-un cadru premium.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Degustări cu meniuri speciale</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Degustări periodice cu meniuri speciale create de bucătarii noștri premiați. Oportunitate de a descoperi preparate noi și de a experimenta creativitatea culinară.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Petreceri tematice</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Petreceri tematice pentru sărbători importante precum 1 Martie, cu decor, meniu special și atmosferă festivă care sărbătorește tradițiile românești într-un cadru modern și elegant.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Evenimente pentru copii</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Evenimente speciale pentru copii, precum "Copii din Decembrie" și alte evenimente tematice adaptate pentru familii, cu activități, meniuri speciale pentru copii și atmosferă festivă.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <div class="bg-gradient-to-br from-royal-white-light to-white rounded-2xl p-8 md:p-10 mb-16">
+          <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-6">De ce să participi la evenimentele proprii Odissea?</h2>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            Participând la evenimentele proprii Odissea, beneficiezi de experiențe unice, meniuri speciale create de bucătarii noștri premiați și oportunități de a te conecta cu comunitatea din Sibiu.
+          </p>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="text-center">
+              <div class="text-3xl font-bold text-royal-blue mb-1">★</div>
+              <div class="text-sm text-gray-600">Calitate premium</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-gold mb-1">100%</div>
+              <div class="text-sm text-gray-600">Experiențe unice</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-royal-blue mb-1">∞</div>
+              <div class="text-sm text-gray-600">Varietate</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-gold mb-1">🎭</div>
+              <div class="text-sm text-gray-600">Cultură</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Facilities -->
+        <div class="mb-16">
+          <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-8">Tipuri de evenimente proprii</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Concerte</h3>
+                <p class="text-sm text-gray-600">Concerte cu artiști apreciați precum Anca Arnau</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">1 Martie</h3>
+                <p class="text-sm text-gray-600">Petrecere tematică pentru 1 Martie</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Copii din Decembrie</h3>
+                <p class="text-sm text-gray-600">Eveniment special pentru copii născuți în decembrie</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Revelion</h3>
+                <p class="text-sm text-gray-600">Petrecere de Revelion tematică anuală</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Degustări</h3>
+                <p class="text-sm text-gray-600">Degustări periodice cu meniuri speciale</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Parcare generoasă</h3>
+                <p class="text-sm text-gray-600">Peste 80 de locuri, supravegheată video</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="bg-gradient-to-br from-royal-blue to-royal-blue-dark rounded-2xl p-8 md:p-10 text-white text-center">
+          <h2 class="text-2xl md:text-3xl font-semibold mb-4">Vrei să fii la curent cu evenimentele proprii Odissea?</h2>
+          <p class="text-lg text-gray-200 mb-6 max-w-2xl mx-auto">
+            Urmărește-ne pe rețelele de socializare sau contactează-ne direct pentru a fi anunțat despre toate evenimentele proprii și pentru rezervări prioritare.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/contact/" class="btn-secondary inline-flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              Contactează-ne
+            </a>
+            <a 
+              href="https://wa.me/40748810637?text=Bună!%20Aș%20dori%20să%20fiu%20anunțat%20despre%20evenimentele%20proprii%20Odissea."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-6 py-4 rounded-lg font-semibold transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-royal-blue relative overflow-hidden inline-flex items-center justify-center gap-2 group"
+              style="background: linear-gradient(to right, #E5E7EB, #D1D5DB); color: #1E293B; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"
+            >
+              <span class="absolute inset-0 -translate-x-full transition-transform duration-700 group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent"></span>
+              <svg class="w-5 h-5 relative z-10" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+              </svg>
+              <span class="relative z-10">WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FAQ faqs={faqs} category="Întrebări frecvente despre evenimente proprii" />
+  </main>
+  <Footer />
+  <BackToTop />
+  <WhatsAppSticky />
+
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+</BaseLayout>
+
+<style>
+  /* Breadcrumb styles */
+  .breadcrumb-nav {
+    color: white;
+  }
+
+  .breadcrumb-link {
+    color: white !important;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb-link:hover {
+    color: #C9A961 !important;
+  }
+
+  .breadcrumb-separator {
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+
+  .breadcrumb-current {
+    color: white !important;
+    font-weight: 600;
+  }
+
+  /* Breadcrumb styles in hero */
+  .breadcrumb-hero {
+    color: white;
+  }
+
+  .breadcrumb-hero-link {
+    color: white !important;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb-hero-link:hover {
+    color: #C9A961 !important;
+  }
+
+  .breadcrumb-hero-separator {
+    color: white !important;
+  }
+
+  .breadcrumb-hero-current {
+    color: white !important;
+    font-weight: 500;
+  }
+
+  /* Silver button hover effects */
+  a[href*="wa.me"]:hover {
+    background: linear-gradient(to right, #F3F4F6, #E5E7EB) !important;
+    box-shadow: 0 0 20px rgba(229, 231, 235, 0.6), 0 10px 10px -5px rgba(229, 231, 235, 0.3) !important;
+  }
+</style>

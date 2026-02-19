@@ -1,0 +1,404 @@
+---
+import { getEventImageDimensions } from '../utils/image';
+
+interface EventType {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  link: string;
+  icon?: string;
+}
+
+const eventImageDims = getEventImageDimensions();
+
+const eventTypes: EventType[] = [
+  {
+    id: 'nunta',
+    title: 'Nuntă',
+    description: 'Sala perfectă pentru nunta ta de vis. Capacitate până la 330 persoane, ring de dans 100mp, personalizare completă.',
+    image: '/images/events/nunta.webp',
+    link: '/evenimente/nunta-sibiu/',
+    icon: '💍'
+  },
+  {
+    id: 'botez',
+    title: 'Botez',
+    description: 'Petrecere elegantă pentru botezul copilului tău. Spațiu dedicat pentru copii, meniuri speciale.',
+    image: '/images/events/botez.webp',
+    link: '/evenimente/botez-sibiu/',
+    icon: '👶'
+  },
+  {
+    id: 'petreceri',
+    title: 'Petreceri',
+    description: 'Aniversări, majorate, nuntă de argint, banchete, baluri - orice ocazie specială.',
+    image: '/images/events/petreceri.webp',
+    link: '/evenimente/petreceri-sibiu/',
+    icon: '🎉'
+  },
+  {
+    id: 'revelion',
+    title: 'Revelion',
+    description: 'Petrecere de Revelion de neuitat. Revelion Odissea - All Around the World 2026.',
+    image: '/images/events/revelion.webp',
+    link: '/evenimente/revelion-sibiu/',
+    icon: '🎊'
+  },
+  {
+    id: 'corporate',
+    title: 'Corporate',
+    description: 'Conferințe, teambuilding, prezentări produse, Christmas party. Spațiu flexibil și profesional.',
+    image: '/images/events/corporate.webp',
+    link: '/evenimente/evenimente-corporate-sibiu/',
+    icon: '💼'
+  },
+  {
+    id: 'club-edition',
+    title: 'Club Edition',
+    description: 'Canapele proprii, design deosebit. Perfect pentru Christmas party, aniversări, conferințe.',
+    image: '/images/events/club-edition.webp',
+    link: '/evenimente/club-edition-sibiu/',
+    icon: '✨'
+  },
+  {
+    id: 'evenimente-proprii',
+    title: 'Evenimente proprii',
+    description: 'Anca Arnau, 1 Martie, Copii din Decembrie, Revelion, Degustări - evenimente speciale organizate de noi.',
+    image: '/images/events/evenimente-proprii.webp',
+    link: '/evenimente/evenimente-proprii/',
+    icon: '🎭'
+  },
+  {
+    id: 'aer-liber',
+    title: 'Evenimente în aer liber',
+    description: 'Cununii, petreceri aniversare în grădina noastră exterioară unică din Sibiu.',
+    image: '/images/events/aer-liber.webp',
+    link: '/evenimente/evenimente-in-aer-liber-sibiu/',
+    icon: '🌳'
+  }
+];
+---
+
+<!-- Modal Overlay -->
+<div id="event-types-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+  <div class="relative w-full max-w-7xl max-h-[90vh] bg-white rounded-3xl shadow-2xl overflow-hidden transform scale-95 transition-transform duration-300">
+    <!-- Close Button -->
+    <button
+      id="close-event-types-modal"
+      class="absolute top-4 right-4 z-20 w-10 h-10 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 group"
+      aria-label="Închide"
+    >
+      <svg class="w-6 h-6 text-gray-700 group-hover:text-royal-blue transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <!-- Header -->
+    <div class="bg-gradient-to-br from-royal-blue via-royal-blue-dark to-royal-blue-darker text-white p-8 md:p-12 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-gold rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 bg-gold-light rounded-full blur-3xl"></div>
+      </div>
+      <div class="relative z-10 text-center">
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-sans mb-4">Tipuri de Evenimente</h2>
+        <p class="text-lg text-white/90 max-w-2xl mx-auto">
+          Descoperă toate opțiunile disponibile pentru evenimentul tău perfect
+        </p>
+      </div>
+    </div>
+
+    <!-- Carousel Container -->
+    <div class="relative p-8 md:p-12 bg-gray-50">
+      <!-- Carousel Wrapper -->
+      <div class="relative overflow-hidden">
+        <div id="event-carousel-track" class="flex transition-transform duration-500 ease-in-out" style="transform: translateX(0px);">
+          {eventTypes.map((event, index) => (
+            <div class="event-card min-w-full md:min-w-[calc(50%-1rem)] lg:min-w-[calc(33.333%-1.33rem)] px-2" data-index={index}>
+              <a
+                href={event.link}
+                class="group block bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2"
+              >
+                <!-- Image Container -->
+                <div class="relative h-64 md:h-80 overflow-hidden bg-gradient-to-br from-royal-blue via-royal-blue-dark to-royal-blue-darker">
+                  <!-- Fallback Gradient Background (shown by default, hidden when image loads) -->
+                  <div class="absolute inset-0 bg-gradient-to-br from-royal-blue via-royal-blue-dark to-gold/30 flex items-center justify-center event-fallback">
+                    <div class="text-center text-white">
+                      <div class="text-6xl mb-4">{event.icon}</div>
+                      <div class="text-2xl font-sans">{event.title}</div>
+                    </div>
+                  </div>
+                  <img
+                    src={event.image}
+                    alt={event.title}
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 event-image"
+                    loading="lazy"
+                    width={eventImageDims.width}
+                    height={eventImageDims.height}
+                    sizes={eventImageDims.sizes}
+                    onload="this.parentElement.querySelector('.event-fallback').style.display='none'"
+                    onerror="this.style.display='none'; this.parentElement.querySelector('.event-fallback').style.display='flex'"
+                  />
+                  <!-- Overlay Gradient -->
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <!-- Icon Badge -->
+                  <div class="absolute top-4 right-4 w-14 h-14 bg-white/90 backdrop-blur-sm rounded-xl flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform duration-300">
+                    <span class="text-2xl">{event.icon}</span>
+                  </div>
+                </div>
+                
+                <!-- Content -->
+                <div class="p-6">
+                  <h3 class="text-2xl font-sans text-royal-blue mb-3 group-hover:text-gold transition-colors duration-300">
+                    {event.title}
+                  </h3>
+                  <p class="text-gray-600 mb-4 line-clamp-3">
+                    {event.description}
+                  </p>
+                  <div class="flex items-center text-royal-blue group-hover:text-gold transition-colors duration-300">
+                    <span class="font-medium">Află mai multe</span>
+                    <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </div>
+                </div>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button
+        id="carousel-prev"
+        class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-xl flex items-center justify-center hover:bg-royal-blue hover:text-white transition-all duration-300 transform hover:scale-110 z-10"
+        aria-label="Anterior"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <button
+        id="carousel-next"
+        class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-xl flex items-center justify-center hover:bg-royal-blue hover:text-white transition-all duration-300 transform hover:scale-110 z-10"
+        aria-label="Următor"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <!-- Dots Indicator -->
+      <div id="carousel-dots" class="flex justify-center gap-2 mt-8">
+        {eventTypes.map((_, index) => (
+          <button
+            class={`carousel-dot w-2 h-2 rounded-full transition-all duration-300 ${
+              index === 0 ? 'bg-royal-blue w-8' : 'bg-gray-300'
+            }`}
+            data-index={index}
+            aria-label={`Slide ${index + 1}`}
+          ></button>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    if (typeof window === 'undefined') return;
+    
+    const modal = document.getElementById('event-types-modal');
+    const closeBtn = document.getElementById('close-event-types-modal');
+    const prevBtn = document.getElementById('carousel-prev');
+    const nextBtn = document.getElementById('carousel-next');
+    const track = document.getElementById('event-carousel-track');
+    const dots = document.querySelectorAll('.carousel-dot');
+    
+    if (!modal || !closeBtn || !prevBtn || !nextBtn || !track) return;
+    
+    let currentIndex = 0;
+    const cards = track.querySelectorAll('.event-card');
+    const totalCards = cards.length;
+    
+    // Calculate cards per view based on screen size
+    function getCardsPerView() {
+      if (window.innerWidth >= 1024) return 3; // lg
+      if (window.innerWidth >= 768) return 2;  // md
+      return 1; // mobile
+    }
+    
+    // Cache card width to avoid forced reflow
+    let cachedCardWidth = 0;
+    let lastCardWidthUpdate = 0;
+    
+    function updateCarousel() {
+      const cardsPerView = getCardsPerView();
+      
+      // Only recalculate cardWidth every 500ms to avoid forced reflow
+      const now = performance.now();
+      if (cachedCardWidth === 0 || now - lastCardWidthUpdate > 500) {
+        requestAnimationFrame(() => {
+          cachedCardWidth = cards[0]?.offsetWidth || 0;
+          lastCardWidthUpdate = now;
+        });
+      }
+      
+      const cardWidth = cachedCardWidth || 300; // Fallback width
+      const gap = 16; // gap-4 = 1rem = 16px
+      const translateX = -(currentIndex * (cardWidth + gap));
+      
+      // Batch style write
+      requestAnimationFrame(() => {
+        track.style.transform = `translateX(${translateX}px)`;
+      });
+      
+      // Update dots
+      dots.forEach((dot, index) => {
+        if (index === currentIndex) {
+          dot.classList.add('bg-royal-blue', 'w-8');
+          dot.classList.remove('bg-gray-300', 'w-2');
+        } else {
+          dot.classList.remove('bg-royal-blue', 'w-8');
+          dot.classList.add('bg-gray-300', 'w-2');
+        }
+      });
+      
+      // Update button states
+      if (prevBtn) {
+        prevBtn.disabled = currentIndex === 0;
+        prevBtn.style.opacity = currentIndex === 0 ? '0.5' : '1';
+        prevBtn.style.cursor = currentIndex === 0 ? 'not-allowed' : 'pointer';
+      }
+      if (nextBtn) {
+        nextBtn.disabled = currentIndex >= totalCards - cardsPerView;
+        nextBtn.style.opacity = currentIndex >= totalCards - cardsPerView ? '0.5' : '1';
+        nextBtn.style.cursor = currentIndex >= totalCards - cardsPerView ? 'not-allowed' : 'pointer';
+      }
+    }
+    
+    function nextSlide() {
+      const cardsPerView = getCardsPerView();
+      if (currentIndex < totalCards - cardsPerView) {
+        currentIndex++;
+        updateCarousel();
+      }
+    }
+    
+    function prevSlide() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateCarousel();
+      }
+    }
+    
+    function goToSlide(index: number) {
+      const cardsPerView = getCardsPerView();
+      const maxIndex = Math.max(0, totalCards - cardsPerView);
+      currentIndex = Math.min(index, maxIndex);
+      updateCarousel();
+    }
+    
+    // Event listeners
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+    
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => goToSlide(index));
+    });
+    
+    // Close modal
+    function closeModal() {
+      modal.classList.add('opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('opacity-0');
+        const modalContent = modal.querySelector('.relative');
+        if (modalContent) {
+          modalContent.classList.remove('scale-100');
+          modalContent.classList.add('scale-95');
+        }
+      }, 300);
+    }
+    
+    function openModal() {
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        const modalContent = modal.querySelector('.relative');
+        if (modalContent) {
+          modalContent.classList.remove('scale-95');
+          modalContent.classList.add('scale-100');
+        }
+      }, 10);
+    }
+    
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (!modal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeModal();
+        if (e.key === 'ArrowLeft') prevSlide();
+        if (e.key === 'ArrowRight') nextSlide();
+      }
+    });
+    
+    // Expose functions globally
+    if (typeof window !== 'undefined') {
+      (window as any).openEventTypesModal = openModal;
+      (window as any).closeEventTypesModal = closeModal;
+    }
+    
+    // Handle resize
+    let resizeTimeout: NodeJS.Timeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        updateCarousel();
+      }, 250);
+    });
+    
+    // Initialize
+    updateCarousel();
+  })();
+</script>
+
+<style>
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  #event-types-modal {
+    backdrop-filter: blur(8px);
+  }
+  
+  #event-types-modal:not(.hidden) {
+    opacity: 1;
+  }
+  
+  #event-types-modal .relative {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .event-card {
+    transition: opacity 0.3s ease;
+  }
+  
+  .carousel-dot {
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .carousel-dot:hover {
+    background-color: #1E3A8A !important;
+    width: 1.5rem !important;
+  }
+</style>
+

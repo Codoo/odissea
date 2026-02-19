@@ -1,0 +1,261 @@
+---
+import '../styles/global.css';
+import '../styles/animations.css';
+import { generateSEOTags } from '../utils/seo';
+import { generateLocalBusinessSchema } from '../utils/schema';
+import CookieConsent from '../components/CookieConsent.astro';
+// import RevelionStickyBar from '../components/RevelionStickyBar.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: string;
+  noindex?: boolean;
+  children?: any;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage,
+  ogType = 'website',
+  noindex = false
+} = Astro.props;
+
+const seo = generateSEOTags({
+  title,
+  description,
+  canonical,
+  ogImage,
+  ogType,
+  noindex
+});
+
+const localBusinessSchema = generateLocalBusinessSchema({ includeAggregateRating: canonical === '/' });
+const siteUrl = 'https://odissea-events.ro';
+const currentUrl = canonical ? `${siteUrl}${canonical}` : siteUrl;
+---
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- DNS Prefetch for external resources -->
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />
+    <link rel="dns-prefetch" href="https://api.emailjs.com" />
+    <link rel="dns-prefetch" href="https://maps.googleapis.com" />
+    
+    <!-- Consent Default înainte de GTM (Google Consent Mode v2) -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        analytics_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 1500
+      });
+
+      // Persistență: la fiecare page load, restabilim consent-ul salvat (altfel revine "denied" pe paginile următoare)
+      (function() {
+        try {
+          var saved = localStorage.getItem('cookieConsent');
+          if (saved === 'accepted') {
+            gtag('consent', 'update', {
+              ad_storage: 'granted',
+              analytics_storage: 'granted',
+              ad_user_data: 'granted',
+              ad_personalization: 'granted'
+            });
+          } else if (saved === 'rejected') {
+            gtag('consent', 'update', {
+              ad_storage: 'denied',
+              analytics_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied'
+            });
+          } else if (saved === 'custom') {
+            var perf = localStorage.getItem('performanceCookies') === 'true';
+            var mark = localStorage.getItem('marketingCookies') === 'true';
+            gtag('consent', 'update', {
+              ad_storage: mark ? 'granted' : 'denied',
+              analytics_storage: perf ? 'granted' : 'denied',
+              ad_user_data: mark ? 'granted' : 'denied',
+              ad_personalization: mark ? 'granted' : 'denied'
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Google Tag Manager - un singur container: GTM-PM96VHX9 -->
+    <script defer>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.defer=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-PM96VHX9');
+    </script>
+    <!-- End Google Tag Manager -->
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- Critical CSS inline - prevents render blocking -->
+    <style is:inline>
+      /* Critical above-the-fold styles */
+      html{scroll-behavior:smooth}
+      body{font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:400;line-height:1.7;color:#111827;background:#fff;letter-spacing:0.015em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+      h1,h2,h3,h4,h5,h6{font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:0.02em;line-height:1.4;font-weight:400}
+      *:focus-visible{outline:2px solid #1E3A8A;outline-offset:2px}
+      a{transition:color 0.2s}
+      @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+    </style>
+    
+    <!-- Non-blocking CSS loader - converts blocking stylesheets to async -->
+    <script is:inline>
+      (function() {
+        // Convert blocking stylesheets to non-blocking using media="print" trick
+        function makeCSSNonBlocking() {
+          var links = document.querySelectorAll('link[rel="stylesheet"]:not([data-nonblocking])');
+          links.forEach(function(link) {
+            var href = link.href || link.getAttribute('href');
+            // Only process Astro-generated CSS files
+            if (href && (href.includes('/_astro/') || href.includes('.css'))) {
+              link.setAttribute('data-nonblocking', 'true');
+              link.media = 'print';
+              link.onload = function() {
+                this.media = 'all';
+              };
+              // Fallback for browsers that don't support onload on link
+              setTimeout(function() {
+              if (link.media === 'print') {
+                link.media = 'all';
+              }
+              }, 100);
+            }
+          });
+        }
+        
+        // Run immediately - don't wait for DOMContentLoaded
+        makeCSSNonBlocking();
+        
+        // Also run after a short delay to catch dynamically added stylesheets
+        setTimeout(makeCSSNonBlocking, 0);
+      })();
+    </script>
+    
+    <!-- Primary Meta Tags -->
+    <title>{seo.title}</title>
+    <meta name="title" content={seo.title} />
+    <meta name="description" content={seo.description} />
+    <meta name="keywords" content="sala de nunta sibiu, sali de nunti sibiu, sali evenimente sibiu, sali nunti sibiu, sala nunti sibiu, events hall sibiu, nunta sibiu, evenimente in aer liber sibiu, sala evenimente sibiu, events hall, odissea events hall" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href={seo.canonical} />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={seo.ogType} />
+    <meta property="og:url" content={currentUrl} />
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:image" content={seo.ogImage} />
+    <meta property="og:image:secure_url" content={seo.ogImage} />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={seo.title} />
+    <meta property="og:locale" content="ro_RO" />
+    <meta property="og:site_name" content="Odissea Events Hall" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={currentUrl} />
+    <meta name="twitter:title" content={seo.title} />
+    <meta name="twitter:description" content={seo.description} />
+    <meta name="twitter:image" content={seo.ogImage} />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/webp" href="/favicon.webp" />
+    
+    <!-- Preconnect for external resources -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+    <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin />
+    <link rel="preconnect" href="https://api.emailjs.com" crossorigin />
+    <link rel="preconnect" href="https://maps.googleapis.com" crossorigin />
+    
+    <!-- Preload above-the-fold font only; font-display: swap in /fonts/font.css -->
+    <link rel="preload" href="/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+    
+    <!-- Additional head content -->
+    <slot name="head" />
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe 
+        src="https://www.googletagmanager.com/ns.html?id=GTM-PM96VHX9"
+        height="0" 
+        width="0" 
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <!-- <RevelionStickyBar /> -->
+    <slot />
+    <CookieConsent />
+    
+    <!-- Initialize scroll reveal animations - deferred to reduce main-thread work -->
+    <script defer>
+      (function() {
+        if (typeof window === 'undefined') return;
+        
+        // Use requestIdleCallback for non-critical initialization
+        const initScrollReveal = () => {
+          const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+          };
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, observerOptions);
+          
+          document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+          });
+        };
+        
+        // Defer initialization
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(initScrollReveal, { timeout: 2000 });
+        } else {
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+              setTimeout(initScrollReveal, 100);
+            });
+          } else {
+            setTimeout(initScrollReveal, 100);
+          }
+        }
+      })();
+    </script>
+    <slot name="scripts" />
+  </body>
+</html>
+

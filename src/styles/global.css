@@ -1,0 +1,346 @@
+@import './fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply font-sans antialiased text-gray-900 bg-royal-white;
+    font-family: var(--font-primary);
+    letter-spacing: 0.015em;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans;
+    font-family: var(--font-primary);
+    letter-spacing: 0.02em;
+    font-weight: 300;
+    line-height: 1.4;
+  }
+
+  h1 {
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  h2 {
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  h3, h4, h5, h6 {
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-royal-blue ring-2 ring-gold/50;
+  }
+
+  /* Smooth transitions for all interactive elements */
+  a, button, input, select, textarea {
+    @apply transition-all duration-200;
+  }
+
+  /* Link styles */
+  a:not(.btn-primary):not(.btn-secondary):not(.form-label) {
+    @apply text-royal-blue hover:text-gold transition-colors duration-200;
+  }
+
+  /* Input focus styles */
+  input:focus,
+  textarea:focus,
+  select:focus {
+    @apply outline-none;
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-5 py-2.5 text-white rounded-lg font-semibold transition-all duration-300 
+           transform hover:-translate-y-1 hover:scale-105 
+           active:scale-95
+           focus:outline-none focus:ring-2 focus:ring-royal-blue focus:ring-offset-2
+           relative overflow-hidden inline-flex items-center justify-center;
+    background: linear-gradient(to right, #1E3A8A, #1E40AF);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    font-size: 0.9375rem;
+    min-width: 180px;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(to right, #1E40AF, #1E293B);
+    box-shadow: 0 20px 25px -5px rgba(30, 58, 138, 0.4), 0 10px 10px -5px rgba(30, 58, 138, 0.2);
+  }
+
+  .btn-primary::before {
+    content: '';
+    @apply absolute inset-0 -translate-x-full transition-transform duration-700;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+  }
+
+  .btn-primary:hover::before {
+    @apply translate-x-full;
+  }
+
+  .btn-secondary {
+    @apply px-5 py-2.5 rounded-lg font-semibold 
+           transition-all duration-300 
+           transform hover:-translate-y-1 hover:scale-105
+           active:scale-95
+           focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2
+           relative overflow-hidden inline-flex items-center justify-center;
+    background: linear-gradient(to right, #C9A961, #D4AF37);
+    color: #1E293B;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    font-size: 0.9375rem;
+    min-width: 180px;
+  }
+
+  .btn-secondary:hover {
+    background: linear-gradient(to right, #D4AF37, #E5C158);
+    color: #1E293B;
+    box-shadow: 0 0 20px rgba(201, 169, 97, 0.6), 0 10px 10px -5px rgba(201, 169, 97, 0.3);
+  }
+
+  .btn-secondary::before {
+    content: '';
+    @apply absolute inset-0 -translate-x-full transition-transform duration-700;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.3), transparent);
+  }
+
+  .btn-secondary:hover::before {
+    @apply translate-x-full;
+  }
+
+  /* Mobile button sizing - consistent with hero buttons */
+  @media (max-width: 640px) {
+    /* Butoane standard */
+    .btn-primary,
+    .btn-secondary {
+      padding: 0.5rem 1rem !important;
+      font-size: 0.8125rem !important;
+      font-weight: 500;
+    }
+
+    .btn-primary svg,
+    .btn-secondary svg {
+      width: 1rem !important;
+      height: 1rem !important;
+    }
+
+    /* Butoane cu clase Tailwind pentru padding - folosim selector mai general */
+    a[class*="px-6"][class*="py"],
+    a[class*="px-8"][class*="py"],
+    button[class*="px-6"][class*="py"],
+    button[class*="px-8"][class*="py"] {
+      padding: 0.5rem 1rem !important;
+      font-size: 0.8125rem !important;
+    }
+
+    /* SVG-uri în butoane - selector general */
+    a[class*="px-6"] svg,
+    a[class*="px-8"] svg,
+    button[class*="px-6"] svg,
+    button[class*="px-8"] svg,
+    .btn-primary svg,
+    .btn-secondary svg {
+      width: 1rem !important;
+      height: 1rem !important;
+    }
+
+    /* Butoane cu font-semibold și rounded-lg (butoane custom) */
+    a.font-semibold.rounded-lg,
+    button.font-semibold.rounded-lg {
+      padding: 0.5rem 1rem !important;
+      font-size: 0.8125rem !important;
+      min-width: 140px !important;
+    }
+
+    a.font-semibold.rounded-lg svg,
+    button.font-semibold.rounded-lg svg {
+      width: 1rem !important;
+      height: 1rem !important;
+    }
+
+    /* Butoane standard - lățime uniformă pe mobile */
+    .btn-primary,
+    .btn-secondary {
+      min-width: 140px !important;
+    }
+  }
+
+  /* Desktop - butoane cu lățime uniformă pentru aspect elegant */
+  @media (min-width: 641px) {
+    /* Butoane în grupuri - aceeași lățime */
+    .flex.flex-col.sm\\:flex-row a.btn-primary,
+    .flex.flex-col.sm\\:flex-row a.btn-secondary,
+    .flex.flex-row a.btn-primary,
+    .flex.flex-row a.btn-secondary {
+      min-width: 180px;
+    }
+
+    /* Butoane custom gri/albe în grupuri */
+    .flex.flex-col.sm\\:flex-row a[class*="px-5"][class*="py-2.5"],
+    .flex.flex-row a[class*="px-5"][class*="py-2.5"] {
+      min-width: 180px;
+    }
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden
+           transform hover:-translate-y-2 hover:scale-[1.02]
+           border border-gray-100 hover:border-gold/30;
+  }
+
+  .glass-card {
+    @apply rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden
+           transform hover:-translate-y-2 hover:scale-[1.02];
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(201, 169, 97, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+  }
+
+  .glass-card:hover {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(201, 169, 97, 0.4);
+    box-shadow: 0 8px 32px 0 rgba(201, 169, 97, 0.2);
+  }
+
+  /* Icon cu gradient albastru royal */
+  .icon-gradient-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .icon-gradient-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, #1E3A8A, #1E40AF);
+    mask-image: var(--icon-url);
+    -webkit-mask-image: var(--icon-url);
+    mask-size: contain;
+    -webkit-mask-size: contain;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-position: center;
+    z-index: 1;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .icon-royal-blue {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(0) saturate(100%);
+    opacity: 0;
+    transition: transform 0.3s ease;
+  }
+
+  .glass-card:hover .icon-gradient-wrapper::before {
+    transform: scale(1.05);
+  }
+
+  .glass-card:hover .icon-royal-blue {
+    transform: scale(1.05);
+  }
+
+  .card-hover {
+    @apply card cursor-pointer;
+  }
+
+  .card-hover:hover {
+    @apply border-gold/50;
+    box-shadow: 0 0 20px rgba(201, 169, 97, 0.6);
+  }
+
+  .link-hover {
+    @apply transition-all duration-200 relative;
+  }
+
+  .link-hover::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-gold transition-all duration-300;
+  }
+
+  .link-hover:hover::after {
+    @apply w-full;
+  }
+
+  .link-hover:hover {
+    @apply text-gold;
+  }
+
+  .section-padding {
+    @apply py-12 md:py-16 lg:py-20;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(to right, #1E3A8A, #1E40AF, #1E293B);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .gradient-text-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(to right, #C9A961, #D4AF37, #E5C158);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 transform hover:-translate-y-2 hover:shadow-xl;
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300;
+  }
+
+  .hover-glow:hover {
+    box-shadow: 0 0 10px rgba(201, 169, 97, 0.5);
+  }
+
+  .hover-scale {
+    @apply transition-transform duration-300 hover:scale-105;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+

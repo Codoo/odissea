@@ -1,0 +1,1383 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
+import WhatsAppSticky from '../components/WhatsAppSticky.astro';
+import FAQ from '../components/FAQ.astro';
+
+// EmailJS Configuration
+const EMAILJS_PUBLIC_KEY = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY';
+const EMAILJS_SERVICE_ID = import.meta.env.PUBLIC_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID';
+const EMAILJS_TEMPLATE_ID = import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID';
+
+// Google Maps API Configuration
+const GOOGLE_MAPS_API_KEY = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || '';
+---
+
+<BaseLayout
+  title="Contact Odissea Events Hall | Sală de evenimente Sibiu"
+  description="Contactează Odissea Events Hall pentru rezervări și programarea unei vizionări. Sală de evenimente premium în Sibiu, capacitate flexibilă pentru 100–330 de invitați. Telefon: +40 748 810 637, Email: info@odissea-events.ro"
+  canonical="/contact"
+  ogImage="/images/opengraph.webp"
+  ogType="website"
+>
+  <Navbar />
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden text-white" style="min-height: 70vh;">
+      <!-- Cover Image Background -->
+      <div class="absolute inset-0">
+        <img 
+          src="/images/opengraph.webp" 
+          alt="Contact Odissea Events Hall"
+          class="w-full h-full object-cover"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="absolute inset-0 bg-gradient-to-br from-royal-blue/90 via-royal-blue-dark/85 to-royal-blue-darker/90"></div>
+      </div>
+      <div class="container-custom py-20 md:py-32 lg:py-40 relative z-10">
+        <div class="max-w-4xl mx-auto text-center reveal">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-sans font-normal mb-6 text-white">
+            Să discutăm despre<br />
+            <span class="gradient-text-gold">evenimentul tău</span>
+          </h1>
+          <p class="text-xl md:text-2xl text-gray-200 max-w-2xl mx-auto">
+            Transformăm fiecare eveniment într-o experiență memorabilă. Suntem aici să te ajutăm în fiecare pas.
+          </p>
+        </div>
+      </div>
+      <!-- Wave Separator -->
+      <div class="absolute bottom-0 left-0 right-0 overflow-hidden" style="line-height: 0;">
+        <svg class="w-full h-12 md:h-20 block" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-padding bg-gradient-to-b from-royal-white-light to-white">
+      <div class="container-custom">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+          <!-- Contact Form - Left Side -->
+          <div class="reveal">
+            <div class="bg-white rounded-3xl shadow-xl p-8 md:p-10 border border-gray-100 relative overflow-hidden">
+              <!-- Decorative background -->
+              <div class="absolute top-0 right-0 w-72 h-72 bg-gradient-to-br from-gold/5 to-transparent rounded-full blur-3xl"></div>
+              <div class="absolute bottom-0 left-0 w-56 h-56 bg-gradient-to-tr from-royal-blue/5 to-transparent rounded-full blur-3xl"></div>
+              
+              <div class="relative z-10">
+                <div class="mb-8">
+                  <h2 class="text-3xl md:text-4xl font-sans font-bold text-royal-blue mb-2">Trimite un mesaj</h2>
+                  <p class="text-gray-600">Completează formularul și te vom contacta în cel mai scurt timp.</p>
+                </div>
+
+                <form id="contact-form" class="space-y-5">
+                  <!-- Name Field -->
+                  <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Nume complet *</label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      required
+                      class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold transition-all duration-200 outline-none text-gray-900"
+                      placeholder="Introdu numele tău complet"
+                    />
+                  </div>
+
+                  <!-- Email Field -->
+                  <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      required
+                      pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                      class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold transition-all duration-200 outline-none text-gray-900 email-input"
+                      placeholder="nume@email.com"
+                    />
+                    <p class="email-error text-red-500 text-xs mt-1 hidden">Te rugăm să introduci o adresă de email validă</p>
+                  </div>
+
+                  <!-- Phone Field with Country Code -->
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Telefon *</label>
+                    <div class="flex gap-2">
+                      <div class="relative flex-shrink-0 w-32">
+                        <!-- Custom Dropdown -->
+                        <div class="country-select-wrapper">
+                          <input type="hidden" id="country-code" name="country-code" value="+40" />
+                          <button
+                            type="button"
+                            id="country-select-button"
+                            class="w-full px-3 py-3 pl-3 pr-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold transition-all duration-200 outline-none text-gray-900 bg-white cursor-pointer text-sm flex items-center justify-between hover:border-gold/50"
+                          >
+                            <span class="flex items-center gap-2">
+                              <span id="country-flag-display" class="text-lg">🇷🇴</span>
+                              <span id="country-code-display" class="font-medium">+40</span>
+                            </span>
+                            <svg class="w-4 h-4 text-gray-500 transition-transform duration-200 country-select-arrow flex-shrink-0 ml-2" id="country-select-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                          </button>
+                          <div
+                            id="country-select-dropdown"
+                            class="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-300 rounded-xl shadow-xl z-50 max-h-64 overflow-y-auto"
+                            style="display: none;"
+                          >
+                            <div class="p-2">
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+40" data-flag="🇷🇴">
+                                <span class="text-lg flex-shrink-0">🇷🇴</span>
+                                <span class="text-sm font-medium">+40 RO</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+1" data-flag="🇺🇸">
+                                <span class="text-lg flex-shrink-0">🇺🇸</span>
+                                <span class="text-sm font-medium">+1 US</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+1" data-flag="🇨🇦">
+                                <span class="text-lg flex-shrink-0">🇨🇦</span>
+                                <span class="text-sm font-medium">+1 CA</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+44" data-flag="🇬🇧">
+                                <span class="text-lg flex-shrink-0">🇬🇧</span>
+                                <span class="text-sm font-medium">+44 GB</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+49" data-flag="🇩🇪">
+                                <span class="text-lg flex-shrink-0">🇩🇪</span>
+                                <span class="text-sm font-medium">+49 DE</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+33" data-flag="🇫🇷">
+                                <span class="text-lg flex-shrink-0">🇫🇷</span>
+                                <span class="text-sm font-medium">+33 FR</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+39" data-flag="🇮🇹">
+                                <span class="text-lg flex-shrink-0">🇮🇹</span>
+                                <span class="text-sm font-medium">+39 IT</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+34" data-flag="🇪🇸">
+                                <span class="text-lg flex-shrink-0">🇪🇸</span>
+                                <span class="text-sm font-medium">+34 ES</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+36" data-flag="🇭🇺">
+                                <span class="text-lg flex-shrink-0">🇭🇺</span>
+                                <span class="text-sm font-medium">+36 HU</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+32" data-flag="🇧🇪">
+                                <span class="text-lg flex-shrink-0">🇧🇪</span>
+                                <span class="text-sm font-medium">+32 BE</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+31" data-flag="🇳🇱">
+                                <span class="text-lg flex-shrink-0">🇳🇱</span>
+                                <span class="text-sm font-medium">+31 NL</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+43" data-flag="🇦🇹">
+                                <span class="text-lg flex-shrink-0">🇦🇹</span>
+                                <span class="text-sm font-medium">+43 AT</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+41" data-flag="🇨🇭">
+                                <span class="text-lg flex-shrink-0">🇨🇭</span>
+                                <span class="text-sm font-medium">+41 CH</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+30" data-flag="🇬🇷">
+                                <span class="text-lg flex-shrink-0">🇬🇷</span>
+                                <span class="text-sm font-medium">+30 GR</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+351" data-flag="🇵🇹">
+                                <span class="text-lg flex-shrink-0">🇵🇹</span>
+                                <span class="text-sm font-medium">+351 PT</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+46" data-flag="🇸🇪">
+                                <span class="text-lg flex-shrink-0">🇸🇪</span>
+                                <span class="text-sm font-medium">+46 SE</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+45" data-flag="🇩🇰">
+                                <span class="text-lg flex-shrink-0">🇩🇰</span>
+                                <span class="text-sm font-medium">+45 DK</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+358" data-flag="🇫🇮">
+                                <span class="text-lg flex-shrink-0">🇫🇮</span>
+                                <span class="text-sm font-medium">+358 FI</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+48" data-flag="🇵🇱">
+                                <span class="text-lg flex-shrink-0">🇵🇱</span>
+                                <span class="text-sm font-medium">+48 PL</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+420" data-flag="🇨🇿">
+                                <span class="text-lg flex-shrink-0">🇨🇿</span>
+                                <span class="text-sm font-medium">+420 CZ</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+421" data-flag="🇸🇰">
+                                <span class="text-lg flex-shrink-0">🇸🇰</span>
+                                <span class="text-sm font-medium">+421 SK</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+385" data-flag="🇭🇷">
+                                <span class="text-lg flex-shrink-0">🇭🇷</span>
+                                <span class="text-sm font-medium">+385 HR</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+386" data-flag="🇸🇮">
+                                <span class="text-lg flex-shrink-0">🇸🇮</span>
+                                <span class="text-sm font-medium">+386 SI</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+353" data-flag="🇮🇪">
+                                <span class="text-lg flex-shrink-0">🇮🇪</span>
+                                <span class="text-sm font-medium">+353 IE</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+352" data-flag="🇱🇺">
+                                <span class="text-lg flex-shrink-0">🇱🇺</span>
+                                <span class="text-sm font-medium">+352 LU</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+370" data-flag="🇱🇹">
+                                <span class="text-lg flex-shrink-0">🇱🇹</span>
+                                <span class="text-sm font-medium">+370 LT</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+371" data-flag="🇱🇻">
+                                <span class="text-lg flex-shrink-0">🇱🇻</span>
+                                <span class="text-sm font-medium">+371 LV</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+372" data-flag="🇪🇪">
+                                <span class="text-lg flex-shrink-0">🇪🇪</span>
+                                <span class="text-sm font-medium">+372 EE</span>
+                              </div>
+                              <div class="country-option flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="+359" data-flag="🇧🇬">
+                                <span class="text-lg flex-shrink-0">🇧🇬</span>
+                                <span class="text-sm font-medium">+359 BG</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="flex-1">
+                        <input
+                          type="tel"
+                          id="phone"
+                          name="phone"
+                          required
+                          class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold transition-all duration-200 outline-none text-gray-900"
+                          placeholder="712 345 678"
+                          maxlength="9"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Number of Guests Field -->
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-3">
+                      Număr invitați (aproximativ)
+                    </label>
+                    <div class="relative">
+                      <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs text-gray-500">0</span>
+                        <div class="flex items-center gap-2 px-3 py-1 bg-gold/10 rounded-lg border border-gold/30">
+                          <span id="guests-value" class="text-gold font-bold text-base">N/A</span>
+                          <span class="text-gray-600 text-xs">invitați</span>
+                        </div>
+                        <span class="text-xs text-gray-500">330</span>
+                      </div>
+                      <div class="relative py-2">
+                        <div class="slider-container">
+                          <div class="slider-track">
+                            <div class="slider-progress" id="slider-progress"></div>
+                            <div class="slider-snap-points">
+                              <span class="snap-point" style="left: 15.15%;"></span>
+                              <span class="snap-point" style="left: 30.30%;"></span>
+                              <span class="snap-point" style="left: 45.45%;"></span>
+                              <span class="snap-point" style="left: 60.61%;"></span>
+                              <span class="snap-point" style="left: 75.76%;"></span>
+                              <span class="snap-point" style="left: 90.91%;"></span>
+                            </div>
+                          </div>
+                          <input
+                            type="range"
+                            id="guests"
+                            name="guests"
+                            min="0"
+                            max="330"
+                            value="0"
+                            class="slider-new"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Event Type Field -->
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Tip eveniment</label>
+                    <div class="event-type-wrapper relative">
+                      <input type="hidden" id="event-type" name="event-type" value="" />
+                      <button
+                        type="button"
+                        id="event-type-button"
+                        class="w-full px-4 py-3 pr-10 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold transition-all duration-200 outline-none text-gray-900 bg-white cursor-pointer text-left flex items-center justify-between hover:border-gold/50"
+                      >
+                        <span id="event-type-display" class="text-gray-500">Selectează tipul evenimentului</span>
+                        <svg class="w-4 h-4 text-gray-400 transition-transform duration-200 event-type-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </button>
+                      <div
+                        id="event-type-dropdown"
+                        class="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-300 rounded-xl shadow-xl z-50 max-h-64 overflow-y-auto"
+                        style="display: none;"
+                      >
+                        <div class="p-2">
+                          <div class="event-type-option flex items-center px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="" data-label="Selectează tipul evenimentului">
+                            <span class="text-sm font-medium text-gray-500">Selectează tipul evenimentului</span>
+                          </div>
+                          <div class="event-type-option flex items-center px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="nunta" data-label="Nuntă">
+                            <span class="text-sm font-medium">Nuntă</span>
+                          </div>
+                          <div class="event-type-option flex items-center px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="botez" data-label="Botez">
+                            <span class="text-sm font-medium">Botez</span>
+                          </div>
+                          <div class="event-type-option flex items-center px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="corporate" data-label="Corporate">
+                            <span class="text-sm font-medium">Corporate</span>
+                          </div>
+                          <div class="event-type-option flex items-center px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="revelion" data-label="Revelion">
+                            <span class="text-sm font-medium">Revelion</span>
+                          </div>
+                          <div class="event-type-option flex items-center px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="petrecere" data-label="Petrecere">
+                            <span class="text-sm font-medium">Petrecere</span>
+                          </div>
+                          <div class="event-type-option flex items-center px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="club-edition" data-label="Club Edition">
+                            <span class="text-sm font-medium">Club Edition</span>
+                          </div>
+                          <div class="event-type-option flex items-center px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="evenimente-proprii" data-label="Evenimente proprii">
+                            <span class="text-sm font-medium">Evenimente proprii</span>
+                          </div>
+                          <div class="event-type-option flex items-center px-3 py-2 rounded-lg hover:bg-gold/10 cursor-pointer transition-colors whitespace-nowrap" data-value="evenimente-aer-liber" data-label="Evenimente în aer liber">
+                            <span class="text-sm font-medium">Evenimente în aer liber</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Message Field -->
+                  <div>
+                    <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Mesaj</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows="5"
+                      class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gold focus:border-gold transition-all duration-200 outline-none text-gray-900 resize-none"
+                      placeholder="Spune-ne mai multe despre evenimentul tău..."
+                    ></textarea>
+                  </div>
+
+                  <button type="submit" class="btn-primary w-full group relative overflow-hidden mt-6">
+                    <span class="relative z-10 flex items-center justify-center gap-2">
+                      <span>Trimite mesaj</span>
+                      <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                    </span>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Success Modal -->
+          <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm" style="display: none;">
+            <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full mx-4 transform transition-all duration-300 scale-95 opacity-0" id="success-modal-content">
+              <div class="p-8 md:p-10 text-center relative overflow-hidden">
+                <!-- Decorative background -->
+                <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-gold/10 to-transparent rounded-full blur-2xl"></div>
+                <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-royal-blue/10 to-transparent rounded-full blur-2xl"></div>
+                
+                <div class="relative z-10">
+                  <!-- Success Icon -->
+                  <div class="mx-auto w-20 h-20 bg-gradient-to-br from-gold to-gold-light rounded-full flex items-center justify-center mb-6 shadow-lg">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  
+                  <!-- Title -->
+                  <h3 class="text-2xl md:text-3xl font-sans font-normal text-royal-blue mb-3">
+                    Mesaj trimis cu succes!
+                  </h3>
+                  
+                  <!-- Message -->
+                  <p class="text-gray-600 mb-8">
+                    Mulțumim pentru mesaj! Te vom contacta în cel mai scurt timp posibil.
+                  </p>
+                  
+                  <!-- Close Button -->
+                  <button
+                    id="close-success-modal"
+                    class="btn-primary w-full group"
+                  >
+                    <span class="flex items-center justify-center gap-2">
+                      <span>Închide</span>
+                      <svg class="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Info - Right Side -->
+          <div class="space-y-6 reveal">
+            <!-- Unified Contact Card -->
+            <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-10 relative overflow-hidden group border-2 border-gray-100">
+              <!-- Decorative background -->
+              <div class="absolute inset-0 opacity-5">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-gold rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 w-48 h-48 bg-royal-blue rounded-full blur-3xl"></div>
+              </div>
+              
+              <div class="relative z-10">
+                <h3 class="text-2xl md:text-3xl font-sans font-bold mb-8 text-royal-blue">Date de contact</h3>
+                
+                <div class="space-y-6">
+                  <!-- Phone -->
+                  <div>
+                    <div class="text-xs text-gray-400 uppercase tracking-widest mb-4 font-semibold flex items-center gap-2">
+                      <div class="w-8 h-px bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+                      <span>Telefon</span>
+                      <div class="w-8 h-px bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+                    </div>
+                    <div class="space-y-3">
+                      <a href="tel:+40748810637" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-gold/5 to-transparent hover:from-gold/10 hover:to-gold/5 border border-gold/10 hover:border-gold/30 transition-all duration-200 group/item">
+                        <div>
+                          <div class="text-lg font-semibold text-gray-900 group-hover/item:text-gold transition-colors">+40 748 810 637</div>
+                          <div class="text-sm text-gray-500 mt-0.5">Oana Puia</div>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-400 group-hover/item:text-gold opacity-0 group-hover/item:opacity-100 transition-all transform translate-x-2 group-hover/item:translate-x-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </a>
+                      <a href="tel:+40722375321" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-royal-blue/5 to-transparent hover:from-royal-blue/10 hover:to-royal-blue/5 border border-royal-blue/10 hover:border-royal-blue/30 transition-all duration-200 group/item">
+                        <div>
+                          <div class="text-base font-medium text-gray-800 group-hover/item:text-royal-blue transition-colors">+40 722 375 321</div>
+                          <div class="text-sm text-gray-500 mt-0.5">Adrian Coman</div>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-400 group-hover/item:text-royal-blue opacity-0 group-hover/item:opacity-100 transition-all transform translate-x-2 group-hover/item:translate-x-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </a>
+                      <a href="tel:+40744210769" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-royal-blue/5 to-transparent hover:from-royal-blue/10 hover:to-royal-blue/5 border border-royal-blue/10 hover:border-royal-blue/30 transition-all duration-200 group/item">
+                        <div>
+                          <div class="text-base font-medium text-gray-800 group-hover/item:text-royal-blue transition-colors">+40 744 210 769</div>
+                          <div class="text-sm text-gray-500 mt-0.5">Leonid Folea</div>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-400 group-hover/item:text-royal-blue opacity-0 group-hover/item:opacity-100 transition-all transform translate-x-2 group-hover/item:translate-x-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- Email -->
+                  <div>
+                    <div class="text-xs text-gray-400 uppercase tracking-widest mb-4 font-semibold flex items-center gap-2">
+                      <div class="w-8 h-px bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+                      <span>Email</span>
+                      <div class="w-8 h-px bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+                    </div>
+                    <a href="mailto:info@odissea-events.ro" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-gold/5 to-transparent hover:from-gold/10 hover:to-gold/5 border border-gold/10 hover:border-gold/30 transition-all duration-200 group/item">
+                      <div class="text-lg font-semibold text-gray-900 group-hover/item:text-gold transition-colors break-all">info@odissea-events.ro</div>
+                      <svg class="w-5 h-5 text-gray-400 group-hover/item:text-gold opacity-0 group-hover/item:opacity-100 transition-all transform translate-x-2 group-hover/item:translate-x-0 flex-shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Google Maps Card -->
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden relative border border-gray-100">
+              <div class="p-6 pb-4">
+                <h3 class="text-2xl md:text-3xl font-sans font-bold mb-2 text-royal-blue">Locația noastră</h3>
+                <p class="text-gray-600 text-sm mb-4">Strada L, Cristian, Sibiu 557085</p>
+              </div>
+              <div class="relative w-full h-64 md:h-64">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2783.5!2d24.0718109!3d45.791234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x474c67f7379e20b1%3A0x885fe6312c4ee38e!2sOdissea%20Events%20Hall!5e0!3m2!1sro!2sro!4v1234567890123!5m2!1sro!2sro"
+                  width="100%"
+                  height="100%"
+                  style="border:0;"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  class="w-full h-full"
+                  title="Locația Odissea Events Hall"
+                ></iframe>
+              </div>
+              <div class="p-4 pt-2">
+                <a
+                  href="https://www.google.com/maps/place/Odissea+Events+Hall/@45.791234,24.0718109,16.88z/data=!4m15!1m8!3m7!1s0x474c42a33f8e6457:0xdc43bcf0fb091d0b!2sStr.+L!3b1!8m2!3d45.7917064!4d24.0743813!16s%2Fg%2F11v9sx31sz!3m5!1s0x474c67f7379e20b1:0x885fe6312c4ee38e!8m2!3d45.7889667!4d24.0751205!16s%2Fg%2F11gcj6_jlf?entry=ttu&g_ep=EgoyMDI1MTExNy4wIKXMDSoASAFQAw%3D%3D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-gold hover:text-gold-light text-sm font-medium inline-flex items-center gap-1 transition-colors"
+                >
+                  Deschide în Google Maps
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-12 md:py-16 bg-royal-blue text-white">
+      <div class="container-custom text-center">
+        <h2 class="text-2xl md:text-3xl font-sans font-normal mb-3 text-white">
+          Programează vizionare
+        </h2>
+        <p class="text-lg mb-6 text-gray-200">
+          Vino să vezi sala și să discutăm despre evenimentul tău perfect.
+        </p>
+        <a 
+          href="https://wa.me/40748810637?text=Bună!%20Aș%20dori%20să%20programez%20o%20vizionare." 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          class="btn-secondary"
+        >
+          Programează acum
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-padding bg-gradient-to-b from-white to-royal-white-light">
+      <div class="container-custom">
+        <FAQ 
+          faqs={[
+            {
+              question: "Cum pot programa o vizionare?",
+              answer: "Poți programa o vizionare prin formularul de contact de pe această pagină, prin WhatsApp la +40 748 810 637, sau prin email la info@odissea-events.ro. Ne vom coordona pentru a găsi cel mai potrivit moment pentru tine."
+            },
+            {
+              question: "Care este capacitatea maximă a sălii?",
+              answer: "Sala noastră poate găzdui până la 330 de persoane în configurație de banchet. Pentru evenimente cu dans, capacitatea este de aproximativ 200-250 de persoane pentru a asigura un spațiu confortabil."
+            },
+            {
+              question: "Ce include pachetul de bază?",
+              answer: "Pachetul de bază include sala, mobilierul (mese, scaune), sistem audio, iluminat, parcare și echipa noastră de suport. Meniurile și alte servicii suplimentare pot fi personalizate în funcție de nevoile tale."
+            },
+            {
+              question: "Pot aduce propriul catering?",
+              answer: "Nu, oferim servicii de catering in-house cu bucătărie proprie de 220mp și colaborăm cu bucătari premiați la nivel internațional. Astfel garantăm calitatea, igiena și standardele noastre înalte pentru fiecare eveniment."
+            },
+            {
+              question: "Există parcare disponibilă?",
+              answer: "Da, oferim parcare proprie supravegheată video cu peste 80 de locuri disponibile pentru invitați. Parcarea este inclusă în pachet și este gratuită pentru toți participanții."
+            },
+            {
+              question: "Ce opțiuni de transport există?",
+              answer: "Locația noastră este accesibilă cu mașina personală, transport public (Tursib până la stația IFM Bilstein, apoi 7 minute pe jos), sau ride-sharing (Bolt/Uber/Taxi - aproximativ 20 lei din centrul orașului)."
+            },
+            {
+              question: "Pot personaliza decorul și culorile?",
+              answer: "Absolut! Oferim personalizare completă a decorului, inclusiv culorile scaunelor, aranjamente florale, iluminat RGB și multe altele. Echipa noastră te va ajuta să creezi exact atmosfera dorită."
+            },
+            {
+              question: "Care sunt termenii de plată?",
+              answer: "Pentru fiecare eveniment se percepe un avans, stabilit contractual. Restul aspectelor financiare se finalizează ulterior evenimentului, într-o întâlnire dedicată, în care realizăm împreună calculele finale și emitem factura finală. Plățile se efectuează exclusiv prin virament bancar."
+            },
+            {
+              question: "Oferiți servicii pentru evenimente corporate?",
+              answer: "Da, organizăm evenimente corporate, conferințe, prezentări de produse, teambuilding-uri și petreceri de Crăciun. Putem reconfigura sala pentru a se potrivi nevoilor specifice ale evenimentului tău."
+            },
+            {
+              question: "Există acces pentru persoane cu dizabilități?",
+              answer: "Da, sala noastră este complet accesibilă pentru persoanele cu dizabilități de mobilitate, cu acces rampe și facilități adaptate."
+            }
+          ]}
+          category="Întrebări frecvente"
+        />
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <BackToTop />
+  <WhatsAppSticky />
+</BaseLayout>
+
+<!-- EmailJS SDK -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script define:vars={{ EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID }}>
+  // Initialize EmailJS when SDK is loaded
+  (function() {
+    if (typeof window === 'undefined') return;
+    
+    function initEmailJS() {
+      if (typeof emailjs !== 'undefined') {
+        const publicKey = EMAILJS_PUBLIC_KEY;
+        if (publicKey && publicKey !== 'YOUR_PUBLIC_KEY') {
+          emailjs.init(publicKey);
+          console.log('EmailJS initialized with key:', publicKey.substring(0, 10) + '...');
+        } else {
+          console.warn('EmailJS Public Key nu este configurat! Configurează PUBLIC_EMAILJS_PUBLIC_KEY în .env');
+        }
+      } else {
+        // Retry if SDK not loaded yet
+        setTimeout(initEmailJS, 100);
+      }
+    }
+    
+    // Wait for EmailJS SDK to load
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initEmailJS);
+    } else {
+      initEmailJS();
+    }
+  })();
+</script>
+
+<style>
+  /* Form Styles */
+  .form-group {
+    position: relative;
+  }
+
+  .form-input {
+    @apply w-full px-4 pt-6 pb-2 bg-transparent border-0 border-b-2 border-gray-300 
+           text-gray-900 placeholder-transparent
+           focus:outline-none focus:border-gold
+           transition-all duration-300;
+  }
+
+  .form-input:focus,
+  .form-input:not(:placeholder-shown) {
+    @apply border-gold;
+  }
+
+  .form-label {
+    @apply absolute left-4 top-6 text-gray-500 text-sm font-medium
+           transition-all duration-300
+           pointer-events-none;
+  }
+
+  .form-input:focus ~ .form-label,
+  .form-input:not(:placeholder-shown) ~ .form-label {
+    @apply text-gold scale-90 -translate-y-4;
+  }
+
+  .form-underline {
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-gold to-gold-light
+           transition-all duration-300;
+  }
+
+  .form-input:focus ~ .form-underline {
+    @apply w-full;
+  }
+
+  select.form-input {
+    @apply cursor-pointer;
+  }
+
+  select.form-input option {
+    @apply bg-white text-gray-900;
+  }
+
+  #country-code {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1rem;
+  }
+
+  #country-code option {
+    padding: 0.5rem;
+  }
+
+  /* Country Select Dropdown Styles */
+  .country-select-wrapper {
+    position: relative;
+  }
+
+  .country-select-wrapper.open .country-select-arrow {
+    transform: rotate(180deg);
+  }
+
+  .country-option.selected {
+    @apply bg-gold/20;
+  }
+
+  /* Event Type Dropdown Styles */
+  .event-type-wrapper {
+    position: relative;
+  }
+
+  .event-type-wrapper.open .event-type-arrow {
+    transform: rotate(180deg);
+  }
+
+  .event-type-option.selected {
+    @apply bg-gold/20;
+  }
+
+  /* Email Validation Styles */
+  .email-input.border-red-500:focus {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+  }
+
+  /* Slider Styles - New Clean Design */
+  .slider-container {
+    position: relative;
+    width: 100%;
+    height: 6px;
+  }
+
+  .slider-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 3px;
+    pointer-events: none;
+  }
+
+  .slider-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, #C9A961 0%, #D4AF37 100%);
+    pointer-events: none;
+    transition: width 0.1s ease;
+    z-index: 1;
+  }
+
+  .slider-snap-points {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .snap-point {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(201, 169, 97, 0.3);
+    border: 1px solid rgba(201, 169, 97, 0.5);
+  }
+
+  .slider-new {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: transparent;
+    outline: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    margin: 0;
+    padding: 0;
+  }
+
+  .slider-new::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #C9A961;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    margin-top: -6px;
+    transition: all 0.2s ease;
+    position: relative;
+    z-index: 11;
+  }
+
+  .slider-new::-webkit-slider-thumb:hover {
+    background: #D4AF37;
+    box-shadow: 0 3px 6px rgba(201, 169, 97, 0.4);
+    transform: scale(1.1);
+  }
+
+  .slider-new::-webkit-slider-thumb:active {
+    transform: scale(1.15);
+    box-shadow: 0 4px 8px rgba(201, 169, 97, 0.5);
+  }
+
+  .slider-new::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #C9A961;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+  }
+
+  .slider-new::-moz-range-thumb:hover {
+    background: #D4AF37;
+    box-shadow: 0 3px 6px rgba(201, 169, 97, 0.4);
+    transform: scale(1.1);
+  }
+
+  .slider-new::-moz-range-thumb:active {
+    transform: scale(1.15);
+    box-shadow: 0 4px 8px rgba(201, 169, 97, 0.5);
+  }
+
+  .slider-new::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: transparent;
+  }
+
+  .slider-new::-moz-range-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: transparent;
+  }
+
+  /* Animations */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Success Modal Styles */
+  #success-modal {
+    transition: opacity 0.3s ease;
+  }
+
+  #success-modal-content {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  #success-modal.show #success-modal-content {
+    transform: scale(1);
+    opacity: 1;
+  }
+</style>
+
+<script define:vars={{ EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID }}>
+  // Form validation and submission
+  (function() {
+    if (typeof window === 'undefined') return;
+    
+    // Wait for DOM to be ready
+    function initContactForm() {
+      // Debug: Log EmailJS config
+      console.log('EmailJS Config in form script:', {
+        PUBLIC_KEY: EMAILJS_PUBLIC_KEY?.substring(0, 10) + '...',
+        SERVICE_ID: EMAILJS_SERVICE_ID,
+        TEMPLATE_ID: EMAILJS_TEMPLATE_ID
+      });
+      
+      // Make EmailJS config available globally
+      window.EMAILJS_CONFIG = {
+        PUBLIC_KEY: EMAILJS_PUBLIC_KEY,
+        SERVICE_ID: EMAILJS_SERVICE_ID,
+        TEMPLATE_ID: EMAILJS_TEMPLATE_ID
+      };
+      
+      const form = document.getElementById('contact-form');
+      if (!form) {
+        console.error('Contact form not found!');
+        return;
+      }
+
+      // Custom Country Code Dropdown
+    const countrySelectButton = document.getElementById('country-select-button');
+    const countrySelectDropdown = document.getElementById('country-select-dropdown');
+    const countrySelectWrapper = countrySelectButton?.closest('.country-select-wrapper');
+    const countryCodeInput = document.getElementById('country-code');
+    const countryFlagDisplay = document.getElementById('country-flag-display');
+    const countryCodeDisplay = document.getElementById('country-code-display');
+    const countryOptions = document.querySelectorAll('.country-option');
+    
+    if (countrySelectButton && countrySelectDropdown && countrySelectWrapper && countryCodeInput) {
+      // Toggle dropdown
+      countrySelectButton.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const isOpen = countrySelectDropdown.style.display === 'block';
+        if (isOpen) {
+          countrySelectDropdown.style.display = 'none';
+          countrySelectWrapper.classList.remove('open');
+        } else {
+          countrySelectDropdown.style.display = 'block';
+          countrySelectWrapper.classList.add('open');
+        }
+      });
+      
+      // Close dropdown when clicking outside
+      document.addEventListener('click', function(e) {
+        if (countrySelectWrapper && !countrySelectWrapper.contains(e.target)) {
+          countrySelectDropdown.style.display = 'none';
+          countrySelectWrapper.classList.remove('open');
+        }
+      });
+      
+      // Handle option selection
+      countryOptions.forEach(option => {
+        option.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const value = this.getAttribute('data-value');
+          const flag = this.getAttribute('data-flag');
+          
+          if (value && flag) {
+            countryCodeInput.value = value;
+            if (countryFlagDisplay) countryFlagDisplay.textContent = flag;
+            if (countryCodeDisplay) countryCodeDisplay.textContent = value;
+            
+            // Update selected state
+            countryOptions.forEach(opt => opt.classList.remove('selected'));
+            this.classList.add('selected');
+            
+            // Close dropdown
+            countrySelectDropdown.style.display = 'none';
+            countrySelectWrapper.classList.remove('open');
+          }
+        });
+      });
+      
+      // Mark initial selected option
+      const initialOption = Array.from(countryOptions).find(opt => opt.getAttribute('data-value') === '+40');
+      if (initialOption) {
+        initialOption.classList.add('selected');
+      }
+    }
+
+    // Custom Event Type Dropdown
+    const eventTypeButton = document.getElementById('event-type-button');
+    const eventTypeDropdown = document.getElementById('event-type-dropdown');
+    const eventTypeWrapper = eventTypeButton?.closest('.event-type-wrapper');
+    const eventTypeInput = document.getElementById('event-type');
+    const eventTypeDisplay = document.getElementById('event-type-display');
+    const eventTypeOptions = document.querySelectorAll('.event-type-option');
+    
+    if (eventTypeButton && eventTypeDropdown && eventTypeWrapper && eventTypeInput) {
+      // Toggle dropdown
+      eventTypeButton.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const isOpen = eventTypeDropdown.style.display === 'block';
+        if (isOpen) {
+          eventTypeDropdown.style.display = 'none';
+          eventTypeWrapper.classList.remove('open');
+        } else {
+          eventTypeDropdown.style.display = 'block';
+          eventTypeWrapper.classList.add('open');
+        }
+      });
+      
+      // Close dropdown when clicking outside
+      document.addEventListener('click', function(e) {
+        if (eventTypeWrapper && !eventTypeWrapper.contains(e.target)) {
+          eventTypeDropdown.style.display = 'none';
+          eventTypeWrapper.classList.remove('open');
+        }
+      });
+      
+      // Handle option selection
+      eventTypeOptions.forEach(option => {
+        option.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const value = this.getAttribute('data-value');
+          const label = this.getAttribute('data-label');
+          
+          if (value !== null && label !== null) {
+            eventTypeInput.value = value;
+            if (eventTypeDisplay) {
+              if (value === '') {
+                eventTypeDisplay.textContent = label;
+                eventTypeDisplay.classList.add('text-gray-500');
+                eventTypeDisplay.classList.remove('text-gray-900');
+              } else {
+                eventTypeDisplay.textContent = label;
+                eventTypeDisplay.classList.remove('text-gray-500');
+                eventTypeDisplay.classList.add('text-gray-900');
+              }
+            }
+            
+            // Update selected state
+            eventTypeOptions.forEach(opt => opt.classList.remove('selected'));
+            this.classList.add('selected');
+            
+            // Close dropdown
+            eventTypeDropdown.style.display = 'none';
+            eventTypeWrapper.classList.remove('open');
+          }
+        });
+      });
+    }
+
+    // Email Validation
+    const emailInput = document.getElementById('email');
+    const emailError = document.querySelector('.email-error');
+    
+    if (emailInput && emailError) {
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      
+      emailInput.addEventListener('blur', function() {
+        const email = this.value.trim();
+        if (email && !emailPattern.test(email)) {
+          this.classList.add('border-red-500');
+          this.classList.remove('border-gray-300');
+          emailError.classList.remove('hidden');
+        } else {
+          this.classList.remove('border-red-500');
+          this.classList.add('border-gray-300');
+          emailError.classList.add('hidden');
+        }
+      });
+      
+      emailInput.addEventListener('input', function() {
+        const email = this.value.trim();
+        if (email && emailPattern.test(email)) {
+          this.classList.remove('border-red-500');
+          this.classList.add('border-gray-300');
+          emailError.classList.add('hidden');
+        }
+      });
+      
+      // Also validate on form submit
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          const email = emailInput.value.trim();
+          if (!email || !emailPattern.test(email)) {
+            e.preventDefault();
+            emailInput.classList.add('border-red-500');
+            emailInput.classList.remove('border-gray-300');
+            emailError.classList.remove('hidden');
+            emailInput.focus();
+            return false;
+          }
+        });
+      }
+    }
+
+    // Guests slider value update with magnetic snap and gold progress overlay
+    const guestsSlider = document.getElementById('guests');
+    const guestsValue = document.getElementById('guests-value');
+    const sliderProgress = document.getElementById('slider-progress');
+    
+    // Helper functions for slider (needed in form submission too)
+    const updateSliderProgress = () => {
+      if (!guestsSlider || !sliderProgress) return;
+      const min = parseInt(guestsSlider.min);
+      const max = parseInt(guestsSlider.max);
+      const value = parseInt(guestsSlider.value);
+      const progress = value === 0 ? 0 : ((value - min) / (max - min)) * 100;
+      sliderProgress.style.width = `${progress}%`;
+    };
+    
+    const updateDisplayValue = (value) => {
+      if (!guestsValue) return;
+      if (value === 0) {
+        guestsValue.textContent = 'N/A';
+      } else {
+        guestsValue.textContent = value.toString();
+      }
+    };
+    
+    if (guestsSlider && guestsValue && sliderProgress) {
+      const snapValues = [50, 100, 150, 200, 250, 300];
+      const snapThreshold = 8; // threshold for magnetic snap
+      
+      const snapToValue = (value) => {
+        if (value === 0) return 0;
+        for (const snapValue of snapValues) {
+          if (Math.abs(value - snapValue) <= snapThreshold) {
+            return snapValue;
+          }
+        }
+        return value;
+      };
+      
+      guestsSlider.addEventListener('input', function() {
+        const currentValue = parseInt(this.value);
+        updateDisplayValue(currentValue);
+        updateSliderProgress();
+      });
+      
+      guestsSlider.addEventListener('change', function() {
+        const currentValue = parseInt(this.value);
+        const snappedValue = snapToValue(currentValue);
+        if (snappedValue !== currentValue) {
+          this.value = snappedValue.toString();
+          updateDisplayValue(snappedValue);
+          updateSliderProgress();
+        }
+      });
+      
+      guestsSlider.addEventListener('mouseup', function() {
+        const currentValue = parseInt(this.value);
+        const snappedValue = snapToValue(currentValue);
+        if (snappedValue !== currentValue) {
+          this.value = snappedValue.toString();
+          updateDisplayValue(snappedValue);
+          updateSliderProgress();
+        }
+      });
+      
+      guestsSlider.addEventListener('touchend', function() {
+        const currentValue = parseInt(this.value);
+        const snappedValue = snapToValue(currentValue);
+        if (snappedValue !== currentValue) {
+          this.value = snappedValue.toString();
+          updateDisplayValue(snappedValue);
+          updateSliderProgress();
+        }
+      });
+      
+      // Initial update
+      updateDisplayValue(0);
+      updateSliderProgress();
+    }
+
+    // Phone number formatting - remove leading 0 and keep only from 7 onwards
+    const phoneInput = document.getElementById('phone');
+    
+    if (phoneInput) {
+      phoneInput.addEventListener('input', function(e) {
+        let value = this.value.replace(/\D/g, ''); // Remove all non-digits
+        
+        // If starts with 0, remove it
+        if (value.startsWith('0')) {
+          value = value.substring(1);
+        }
+        
+        // Keep only from position that starts with 7 (first digit should be 7)
+        if (value.length > 0 && value[0] !== '7') {
+          // If doesn't start with 7, try to find where 7 starts
+          const sevenIndex = value.indexOf('7');
+          if (sevenIndex !== -1) {
+            value = value.substring(sevenIndex);
+          } else {
+            // If no 7 found, allow input but will be validated
+            value = value;
+          }
+        }
+        
+        // Limit to 9 digits (for Romanian numbers: 7XXXXXXXX)
+        if (value.length > 9) {
+          value = value.substring(0, 9);
+        }
+        
+        this.value = value;
+      });
+      
+      phoneInput.addEventListener('blur', function() {
+        // Format display: add spaces for readability (7XX XXX XXX)
+        let value = this.value.replace(/\D/g, '');
+        if (value.length >= 3) {
+          value = value.substring(0, 3) + ' ' + value.substring(3);
+        }
+        if (value.length >= 7) {
+          value = value.substring(0, 7) + ' ' + value.substring(7);
+        }
+        // Don't update if empty
+        if (this.value) {
+          this.value = value.trim();
+        }
+      });
+      
+      phoneInput.addEventListener('focus', function() {
+        // Remove spaces when focusing for easier editing
+        this.value = this.value.replace(/\s/g, '');
+      });
+    }
+
+    // Form submission with EmailJS
+    if (!form) {
+      console.error('Contact form not found!');
+      return;
+    }
+    
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Check if EmailJS is loaded
+      if (typeof emailjs === 'undefined') {
+        console.error('EmailJS nu este încărcat!');
+        alert('Eroare: Serviciul de email nu este disponibil. Te rugăm să încerci din nou sau să ne contactezi direct.');
+        return;
+      }
+      
+      // Get form values
+      const countryCode = countryCodeInput ? countryCodeInput.value : '+40';
+      const phoneNumber = phoneInput ? phoneInput.value.replace(/\s/g, '') : '';
+      const guests = guestsSlider ? guestsSlider.value : '0';
+      const eventType = eventTypeInput ? eventTypeInput.value : '';
+      
+      // Prepare template parameters
+      const templateParams = {
+        guest_name: form.querySelector('#name')?.value || '',
+        guest_email: form.querySelector('#email')?.value || '',
+        guest_phone: countryCode + ' ' + phoneNumber,
+        guests_count: guests === '0' ? 'N/A' : guests,
+        event_type: eventType || 'Nespecificat',
+        message_text: form.querySelector('#message')?.value || '(fără mesaj)'
+      };
+      
+      // Show loading state
+      const button = form.querySelector('button[type="submit"]');
+      const originalText = button.innerHTML;
+      button.innerHTML = '<span class="relative z-10 flex items-center justify-center gap-2"><svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Se trimite...</span></span>';
+      button.disabled = true;
+      
+      // EmailJS configuration - use variables from define:vars
+      const SERVICE_ID = EMAILJS_SERVICE_ID;
+      const TEMPLATE_ID = EMAILJS_TEMPLATE_ID;
+      
+      // Validate configuration
+      if (!SERVICE_ID || !TEMPLATE_ID || SERVICE_ID === 'YOUR_SERVICE_ID' || TEMPLATE_ID === 'YOUR_TEMPLATE_ID') {
+        console.error('EmailJS nu este configurat!', { SERVICE_ID, TEMPLATE_ID, EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID });
+        alert('Eroare de configurare: Serviciul de email nu este configurat. Te rugăm să contactezi administratorul.');
+        button.innerHTML = originalText;
+        button.disabled = false;
+        return;
+      }
+      
+      console.log('Sending email with:', { SERVICE_ID, TEMPLATE_ID, templateParams });
+      
+      // Send email via EmailJS
+      emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams)
+        .then(function(response) {
+          console.log('EmailJS Success:', response.status, response.text);
+          
+          // Reset form
+          form.reset();
+          if (countryCodeInput) countryCodeInput.value = '+40';
+          if (countryFlagDisplay) countryFlagDisplay.textContent = '🇷🇴';
+          if (countryCodeDisplay) countryCodeDisplay.textContent = '+40';
+          // Reset selected state
+          countryOptions.forEach(opt => opt.classList.remove('selected'));
+          const romaniaOption = Array.from(countryOptions).find(opt => opt.getAttribute('data-value') === '+40');
+          if (romaniaOption) romaniaOption.classList.add('selected');
+          
+          // Reset slider
+          if (guestsSlider) {
+            guestsSlider.value = '0';
+            updateDisplayValue(0);
+            updateSliderProgress();
+          }
+          
+          // Reset event type
+          if (eventTypeInput) eventTypeInput.value = '';
+          if (eventTypeDisplay) {
+            eventTypeDisplay.textContent = 'Selectează tipul evenimentului';
+            eventTypeDisplay.classList.add('text-gray-500');
+            eventTypeDisplay.classList.remove('text-gray-900');
+          }
+          eventTypeOptions.forEach(opt => opt.classList.remove('selected'));
+          
+          // Reset button
+          button.innerHTML = originalText;
+          button.disabled = false;
+          
+          // Show success modal
+          const successModal = document.getElementById('success-modal');
+          const successModalContent = document.getElementById('success-modal-content');
+          if (successModal && successModalContent) {
+            successModal.style.display = 'flex';
+            // Trigger animation
+            setTimeout(() => {
+              successModalContent.style.transform = 'scale(1)';
+              successModalContent.style.opacity = '1';
+            }, 10);
+          }
+        })
+        .catch(function(error) {
+          console.error('EmailJS Error:', error);
+          console.error('Error details:', {
+            status: error.status,
+            text: error.text,
+            message: error.message,
+            SERVICE_ID: SERVICE_ID,
+            TEMPLATE_ID: TEMPLATE_ID
+          });
+          
+          // Reset button
+          button.innerHTML = originalText;
+          button.disabled = false;
+          
+          // Show detailed error message
+          let errorMessage = 'Ne pare rău, a apărut o eroare la trimiterea mesajului.';
+          if (error.text) {
+            errorMessage += `\n\nDetalii: ${error.text}`;
+          }
+          errorMessage += '\n\nTe rugăm să încerci din nou sau să ne contactezi direct la +40 748 810 637.';
+          alert(errorMessage);
+        });
+    });
+
+      // Success Modal Close Handler
+      const successModal = document.getElementById('success-modal');
+      const successModalContent = document.getElementById('success-modal-content');
+      const closeSuccessModal = document.getElementById('close-success-modal');
+      
+      if (successModal && successModalContent && closeSuccessModal) {
+        const closeModal = () => {
+          successModalContent.style.transform = 'scale(0.95)';
+          successModalContent.style.opacity = '0';
+          setTimeout(() => {
+            successModal.style.display = 'none';
+          }, 300);
+        };
+        
+        closeSuccessModal.addEventListener('click', closeModal);
+        
+        // Close on backdrop click
+        successModal.addEventListener('click', function(e) {
+          if (e.target === successModal) {
+            closeModal();
+          }
+        });
+        
+        // Close on Escape key
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && successModal.style.display === 'flex') {
+            closeModal();
+          }
+        });
+      }
+    }
+    
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initContactForm);
+    } else {
+      initContactForm();
+    }
+  })();
+</script>

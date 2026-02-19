@@ -1,0 +1,458 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import BackToTop from '../../components/BackToTop.astro';
+import WhatsAppSticky from '../../components/WhatsAppSticky.astro';
+
+const title = '10 aspecte de luat în calcul înainte să semnezi contractul cu sala de evenimente pentru nunta voastră';
+const description = 'Contract sală de nuntă: ce să verifici înainte de semnare – preț, plăți, program, manager, meniuri speciale, furnizori, personalizare, anulare. Ghid Odissea Events Hall Sibiu.';
+const slug = '10-aspecte-inainte-de-semnarea-contractului-pentru-nunta';
+const canonical = `/informatii-utile-evenimente-sibiu/${slug}/`;
+const author = 'Oana Puia';
+const role = 'Manager Odissea Events Hall';
+const date = '13.02.2026';
+const heroImage = '/images/gallery/nunta-13.webp';
+const heroImageAlt = 'Nuntă la Odissea - sală elegantă și decor deosebit';
+const siteUrl = 'https://odissea-events.ro';
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: description,
+  image: `${siteUrl}${heroImage}`,
+  datePublished: '2026-02-13',
+  dateModified: '2026-02-13',
+  author: { '@type': 'Person', name: author },
+  publisher: { '@type': 'Organization', name: 'Odissea Events Hall', logo: { '@type': 'ImageObject', url: `${siteUrl}/images/logos/logo-odissea-banner.webp` } },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}${canonical}` }
+};
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Acasă', item: siteUrl },
+    { '@type': 'ListItem', position: 2, name: 'Informații utile', item: `${siteUrl}/informatii-utile-evenimente-sibiu/` },
+    { '@type': 'ListItem', position: 3, name: 'Articol' }
+  ]
+};
+---
+
+<BaseLayout
+  title={`${title} | Odissea Events Hall - Informații utile`}
+  description={description}
+  canonical={canonical}
+  ogImage={heroImage}
+  ogType="article"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <Navbar />
+  <main class="pt-20">
+    <!-- Hero: imagine mare cu overlay și titlu -->
+    <section class="relative min-h-[55vh] md:min-h-[65vh] flex flex-col justify-end overflow-hidden">
+      <div class="absolute inset-0">
+        <img
+          src={heroImage}
+          alt={heroImageAlt}
+          class="w-full h-full object-cover"
+          width="1400"
+          height="800"
+          fetchpriority="high"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/20 blog-hero-overlay" aria-hidden="true"></div>
+      </div>
+      <!-- Breadcrumb – poziționare ca la evenimente (sus în hero) -->
+      <div class="absolute top-0 left-0 right-0 z-10 container-custom">
+        <nav class="pt-12 pb-2 text-[10px] md:text-xs breadcrumb-hero" aria-label="Breadcrumb">
+          <ol class="flex flex-wrap items-center gap-1">
+            <li><a href="/" class="breadcrumb-hero-link">Acasă</a></li>
+            <li class="mx-0.5 breadcrumb-hero-separator">/</li>
+            <li><a href="/informatii-utile-evenimente-sibiu/" class="breadcrumb-hero-link">Informații utile</a></li>
+            <li class="mx-0.5 breadcrumb-hero-separator">/</li>
+            <li class="breadcrumb-hero-current" aria-current="page">Articol</li>
+          </ol>
+        </nav>
+      </div>
+      <div class="container-custom max-w-4xl mx-auto relative z-10 pb-12 pt-24 md:pb-16 md:pt-28 px-4">
+        <h1 class="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-sans font-bold text-white leading-tight mb-4 drop-shadow-lg blog-hero-title">
+          {title}
+        </h1>
+        <div class="w-20 h-1 bg-gradient-to-r from-gold to-white rounded-full mb-6 opacity-90"></div>
+        <p class="text-lg md:text-xl text-white/95 leading-relaxed max-w-3xl drop-shadow-md">
+          Alegerea locației e una dintre cele mai importante decizii. Contractul cu sala face diferența dintre o experiență relaxată și una plină de griji.
+        </p>
+      </div>
+    </section>
+
+    <!-- Intro continuare (sub hero) -->
+    <section class="bg-white border-b border-gray-100">
+      <div class="container-custom max-w-4xl mx-auto section-padding pt-8 pb-6">
+        <p class="text-gray-700 mb-4 leading-relaxed">
+          La Odissea Events Hall, în Sibiu, întâlnim zilnic cupluri care caută claritate, transparență și siguranța că totul va decurge impecabil. Scopul acestui articol este să te ajute să iei o decizie informată și să pornești organizarea nunții cu liniște și încredere.
+        </p>
+      </div>
+    </section>
+
+    <!-- Table of contents (anchors) -->
+    <section class="container-custom max-w-4xl mx-auto mb-14">
+      <div class="blog-toc bg-white rounded-2xl p-6 md:p-8 shadow-lg border border-gray-100 border-l-4 border-l-gold sticky top-24">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-royal-blue/10 flex items-center justify-center">
+            <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
+            </svg>
+          </div>
+          <h2 class="text-lg font-semibold text-royal-blue">În acest articol</h2>
+        </div>
+        <ul class="space-y-2.5 text-gray-700">
+          <li><a href="#cuprins-pret" class="blog-toc-link hover:text-royal-blue transition-colors flex items-start gap-2 py-1"><span class="text-gold font-semibold mt-0.5">1.</span> Ce este cuprins în preț?</a></li>
+          <li><a href="#pret-fix-flexibil" class="blog-toc-link hover:text-royal-blue transition-colors flex items-start gap-2 py-1"><span class="text-gold font-semibold mt-0.5">2.</span> Prețul – fix sau flexibil?</a></li>
+          <li><a href="#cum-cand-platesti" class="blog-toc-link hover:text-royal-blue transition-colors flex items-start gap-2 py-1"><span class="text-gold font-semibold mt-0.5">3.</span> Cum și când plătești serviciile?</a></li>
+          <li><a href="#numar-minim-meniu" class="blog-toc-link hover:text-royal-blue transition-colors flex items-start gap-2 py-1"><span class="text-gold font-semibold mt-0.5">4.</span> Număr minim de meniuri</a></li>
+          <li><a href="#program-ore-suplimentare" class="blog-toc-link hover:text-royal-blue transition-colors flex items-start gap-2 py-1"><span class="text-gold font-semibold mt-0.5">5.</span> Programul și orele suplimentare</a></li>
+          <li><a href="#manager-eveniment" class="blog-toc-link hover:text-royal-blue transition-colors flex items-start gap-2 py-1"><span class="text-gold font-semibold mt-0.5">6.</span> Manager prezent în ziua evenimentului</a></li>
+          <li><a href="#meniuri-speciale" class="blog-toc-link hover:text-royal-blue transition-colors flex items-start gap-2 py-1"><span class="text-gold font-semibold mt-0.5">7.</span> Meniuri speciale</a></li>
+          <li><a href="#furnizori-obligatorii" class="blog-toc-link hover:text-royal-blue transition-colors flex items-start gap-2 py-1"><span class="text-gold font-semibold mt-0.5">8.</span> Furnizori obligatorii?</a></li>
+          <li><a href="#personalizare-locatie" class="blog-toc-link hover:text-royal-blue transition-colors flex items-start gap-2 py-1"><span class="text-gold font-semibold mt-0.5">9.</span> Personalizarea locației</a></li>
+          <li><a href="#anulare-reprogramare" class="blog-toc-link hover:text-royal-blue transition-colors flex items-start gap-2 py-1"><span class="text-gold font-semibold mt-0.5">10.</span> Politica de anulare și reprogramare</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Article body -->
+    <article class="container-custom max-w-4xl mx-auto section-padding pt-0">
+      <div class="prose-article">
+        <section id="cuprins-pret" class="scroll-mt-28 mb-14 blog-section">
+          <h2 class="blog-h2 text-2xl md:text-3xl font-bold text-royal-blue mb-4">1. Ce este mai exact cuprins în preț?</h2>
+          <p class="text-gray-700 leading-relaxed mb-4">
+            De multe ori, mirii compară locațiile doar după tarif, însă două oferte care par similare la prima vedere pot ascunde diferențe semnificative când intri în detalii. Tocmai de aceea este esențial să ceri o defalcare clară și scrisă a tuturor serviciilor incluse și să afli ce include, concret, prețul afișat per persoană.
+          </p>
+          <p class="text-gray-700 font-medium mb-2">Întreabă clar:</p>
+          <ul class="list-check space-y-2 mb-4">
+            <li>câte feluri de mâncare sunt incluse</li>
+            <li>tipul și modul de servire a băuturilor incluse</li>
+            <li>băuturile sunt nelimitate sau au un anumit plafon</li>
+            <li>dacă există cocktail bar – este opțional sau obligatoriu?</li>
+            <li>dacă personalul este inclus în preț</li>
+            <li>durata evenimentului și posibilitățile de prelungire</li>
+          </ul>
+          <p class="text-gray-700 leading-relaxed mb-4">
+            Este important și să întrebi dacă există costuri suplimentare care pot apărea ulterior, precum: taxe pentru furnizori externi, accesul la anumite zone, costuri pentru ore suplimentare.
+          </p>
+          <div class="bg-royal-blue/5 border-l-4 border-royal-blue rounded-r-lg p-4 text-gray-700">
+            <strong class="text-royal-blue">Recomandare importantă:</strong> solicită oferta în format scris și citește cu atenție fiecare poziție din contract. Un document bine structurat îți oferă siguranță și te ajută să știi exact ce primești pentru banii investiți.
+          </div>
+        </section>
+
+        <section id="pret-fix-flexibil" class="scroll-mt-28 mb-14 blog-section">
+          <h2 class="blog-h2 text-2xl md:text-3xl font-bold text-royal-blue mb-4">2. Prețul – fix sau flexibil?</h2>
+          <p class="text-gray-700 leading-relaxed mb-4">
+            Un alt aspect extrem de important, dar adesea trecut cu vederea, este fluctuația prețului din contract până în ziua nunții. În organizarea evenimentelor, costurile pot varia din motive obiective — precum scumpirea materiilor prime, modificări fiscale sau servicii suplimentare adăugate ulterior — motiv pentru care aceste situații trebuie clar prevăzute în contract.
+          </p>
+          <p class="text-gray-700 font-medium mb-2">Întreabă foarte clar încă de la început:</p>
+          <ul class="list-check space-y-2 mb-4">
+            <li>prețul este fix sau flexibil?</li>
+            <li>dacă este flexibil, care sunt factorii care stau la baza modificării?</li>
+            <li>există un plafon maxim de creștere?</li>
+            <li>TVA-ul este inclus în tariful afișat sau se adaugă separat?</li>
+          </ul>
+          <div class="bg-royal-blue/5 border-l-4 border-royal-blue rounded-r-lg p-4 text-gray-700">
+            <strong class="text-royal-blue">Recomandare:</strong> evitați formulările vagi de tipul „prețul poate fi ajustat în funcție de piață”. Cereți ca orice modificare să fie cuantificată, justificată și limitată printr-o clauză clară în contract. Acest punct este esențial pentru siguranța bugetului vostru — pentru că o nuntă bine planificată începe cu costuri previzibile și reguli stabilite din timp.
+          </div>
+        </section>
+
+        <section id="cum-cand-platesti" class="scroll-mt-28 mb-14 blog-section">
+          <h2 class="blog-h2 text-2xl md:text-3xl font-bold text-royal-blue mb-4">3. Cum și când trebuie să plătești serviciile?</h2>
+          <p class="text-gray-700 leading-relaxed mb-4">
+            Înainte să semnezi, este esențial să ai o imagine clară asupra tuturor sumelor care trebuie achitate și a momentelor în care acestea se plătesc.
+          </p>
+          <p class="text-gray-700 font-medium mb-2">Cum?</p>
+          <ul class="list-check space-y-2 mb-4">
+            <li>prin ce metode pot fi achitate facturile (transfer bancar, card, numerar)</li>
+            <li>ce se întâmplă dacă apar modificări în numărul de invitați și cum se recalculează suma finală</li>
+            <li>dacă există penalități pentru întârzieri</li>
+            <li>valoarea avansului la semnarea contractului și condițiile în care acesta este sau nu returnabil</li>
+          </ul>
+          <p class="text-gray-700 font-medium mb-2">Când?</p>
+          <ul class="list-check space-y-2 mb-4">
+            <li>care este termenul de plată pentru factura finală?</li>
+            <li>dacă trebuie achitate sume suplimentare înainte de eveniment, în afara avansului</li>
+            <li>în ce moment se confirmă numărul final de invitați care va fi facturat</li>
+          </ul>
+        </section>
+
+        <section id="numar-minim-meniu" class="scroll-mt-28 mb-14 blog-section">
+          <h2 class="blog-h2 text-2xl md:text-3xl font-bold text-royal-blue mb-4">4. Există un număr minim de meniuri care trebuie achitate?</h2>
+          <p class="text-gray-700 leading-relaxed mb-4">
+            Multe locații stabilesc un prag minim de persoane pentru a putea rezerva sala într-o anumită dată. Este important să cunoști acest aspect înainte să semnezi contractul, pentru a evita surprizele neplăcute ulterior și pentru a-ți putea construi bugetul și lista de invitați într-un mod realist.
+          </p>
+          <p class="text-gray-700 font-medium mb-2">Un contract bine structurat trebuie să precizeze clar:</p>
+          <ul class="list-check space-y-2 mb-4">
+            <li>numărul minim de meniuri care trebuie achitate</li>
+            <li>ce se întâmplă dacă, în final, aveți mai puțini invitați decât minimul stabilit</li>
+            <li>dacă diferența se facturează integral</li>
+            <li>până la ce dată trebuie confirmat numărul final de persoane</li>
+          </ul>
+          <div class="bg-royal-blue/5 border-l-4 border-royal-blue rounded-r-lg p-4 text-gray-700">
+            <strong class="text-royal-blue">Sfat:</strong> asigură-te că numărul minim de persoane este trecut transparent în contract, cu cifre clare și termene precise.
+          </div>
+        </section>
+
+        <section id="program-ore-suplimentare" class="scroll-mt-28 mb-14 blog-section">
+          <h2 class="blog-h2 text-2xl md:text-3xl font-bold text-royal-blue mb-4">5. Programul evenimentului și regulile privind orele suplimentare</h2>
+          <p class="text-gray-700 leading-relaxed mb-4">
+            De multe ori, mirii se concentrează pe meniu și decor, iar detaliile legate de program rămân pe plan secund. Înainte de semnarea contractului, este esențial să înțelegi exact cât timp va dura petrecerea și în ce condiții nunta se poate prelungi.
+          </p>
+          <p class="text-gray-700 font-medium mb-2">Clarifică transparent de la început, cu mențiune în contract:</p>
+          <ul class="list-check space-y-2 mb-4">
+            <li>ce se întâmplă dacă petrecerea se prelungește</li>
+            <li>cât costă fiecare oră suplimentară</li>
+            <li>dacă există restricții legate de volum sau muzică după o anumită oră</li>
+            <li>dacă există diferențe de tarif între perioadele de desfășurare a evenimentului</li>
+          </ul>
+          <p class="text-gray-700 leading-relaxed">
+            Totodată, discută și despre intervalul orar: ora la care furnizorii pot veni la sală pentru montaj și până când trebuie aceștia să își strângă echipamentele și produsele.
+          </p>
+        </section>
+
+        <section id="manager-eveniment" class="scroll-mt-28 mb-14 blog-section">
+          <h2 class="blog-h2 text-2xl md:text-3xl font-bold text-royal-blue mb-4">6. Va fi un manager prezent pe toată durata evenimentului?</h2>
+          <p class="text-gray-700 leading-relaxed mb-4">
+            Este absolut normal ca o sală de evenimente profesionistă să aibă un reprezentant prezent în ziua nunții — însă la fel de important este ce responsabilități concrete are acea persoană. Nu este suficient să existe cineva „în locație”. Întreabă clar dacă va fi un manager dedicat evenimentului vostru și ce anume va coordona efectiv.
+          </p>
+          <p class="text-gray-700 font-medium mb-2">Verifică dacă această persoană se ocupă de:</p>
+          <ul class="list-check space-y-2 mb-4">
+            <li>gestionarea programului din ziua nunții</li>
+            <li>coordonarea momentelor-cheie (intrarea mirilor, servirea felurilor de mâncare, tortul, dansurile)</li>
+            <li>sincronizarea bucătăriei cu desfășurarea evenimentului</li>
+            <li>relația cu furnizorii externi (decoratori, foto-video, candy bar etc.)</li>
+            <li>respectarea orelor stabilite contractual</li>
+            <li>soluționarea rapidă a situațiilor neprevăzute</li>
+          </ul>
+          <p class="text-gray-700 leading-relaxed">
+            La Odissea Events, considerăm că rolul managerului de eveniment este esențial: ne asumăm coordonarea evenimentului, astfel încât mirii să nu fie nevoiți să rezolve detalii logistice sau să gestioneze furnizori în momentele importante. Practic, luăm aceste responsabilități de pe umerii lor și ne asigurăm că totul este pregătit și executat exact conform planului stabilit — de la program și livrări, până la ultimele ajustări din sală.
+          </p>
+        </section>
+
+        <section id="meniuri-speciale" class="scroll-mt-28 mb-14 blog-section">
+          <h2 class="blog-h2 text-2xl md:text-3xl font-bold text-royal-blue mb-4">7. Se realizează meniuri speciale?</h2>
+          <p class="text-gray-700 leading-relaxed mb-4">
+            Oricât de atent ar fi gândit meniul principal, aproape orice nuntă are invitați cu nevoi alimentare diferite — copii, persoane vegetariene sau vegane, invitați cu alergii, intoleranțe sau restricții medicale. Este important să discuți acest subiect din timp și să vezi cât de deschisă este locația la adaptări.
+          </p>
+          <p class="text-gray-700 font-medium mb-2">Verifică dacă pot fi pregătite meniuri pentru copii, meniuri tehnice și meniuri speciale din punct de vedere alimentar. Întreabă și dacă aceste meniuri implică:</p>
+          <ul class="list-check space-y-2 mb-4">
+            <li>costuri diferite sau suplimentare</li>
+            <li>un număr minim de porții</li>
+            <li>un termen-limită pentru transmiterea solicitărilor speciale</li>
+          </ul>
+          <p class="text-gray-700 leading-relaxed">
+            O sală care îți oferă soluții reale pentru toate tipurile de invitați demonstrează grijă pentru oameni și profesionalism — iar acest lucru se va simți din plin în ziua nunții.
+          </p>
+        </section>
+
+        <section id="furnizori-obligatorii" class="scroll-mt-28 mb-14 blog-section">
+          <h2 class="blog-h2 text-2xl md:text-3xl font-bold text-royal-blue mb-4">8. Este obligatoriu să lucrezi cu anumiți furnizori?</h2>
+          <p class="text-gray-700 leading-relaxed mb-4">
+            Este foarte important să știi dinainte ce libertate ai în alegerea furnizorilor și ce restricții există, pentru a nu-ți construi planurile pe presupuneri.
+          </p>
+          <p class="text-gray-700 font-medium mb-2">Verifică:</p>
+          <ul class="list-check space-y-2 mb-4">
+            <li>dacă există taxe suplimentare pentru furnizorii externi</li>
+            <li>ce condiții trebuie să respecte aceștia (program de montaj, acces, asigurări)</li>
+            <li>dacă tortul sau candy barul pot fi aduse din exterior și în ce condiții</li>
+          </ul>
+          <p class="text-gray-700 leading-relaxed">
+            Un nivel ridicat de transparență îți permite să-ți organizezi nunta așa cum îți dorești, pe propriile alegeri și să eviți discuțiile neplăcute în apropierea evenimentului.
+          </p>
+        </section>
+
+        <section id="personalizare-locatie" class="scroll-mt-28 mb-14 blog-section">
+          <h2 class="blog-h2 text-2xl md:text-3xl font-bold text-royal-blue mb-4">9. În ce măsură poți personaliza locația?</h2>
+          <p class="text-gray-700 leading-relaxed mb-4">
+            Unul dintre cele mai frumoase lucruri la o nuntă este faptul că poate fi construită exact pe stilul vostru. De aceea, este esențial să afli încă de la început cât de flexibilă este sala în ceea ce privește personalizarea spațiului și ce limite există.
+          </p>
+          <p class="text-gray-700 font-medium mb-2">Întreabă foarte clar încă de la început:</p>
+          <ul class="list-check space-y-2 mb-4">
+            <li>ce fel de fețe de masă, scaune și aranjamente sunt disponibile</li>
+            <li>dacă poți schimba culorile textilelor</li>
+            <li>ce opțiuni de iluminat ambiental există (lumini calde, spoturi arhitecturale, LED-uri etc.)</li>
+            <li>ce restricții există privind confetti, fum greu, artificii reci sau lumânări</li>
+            <li>cât poate fi montat decorul pentru evenimentul tău?</li>
+            <li>dacă există costuri suplimentare pentru anumite personalizări</li>
+          </ul>
+          <p class="text-gray-700 leading-relaxed">
+            Este foarte util să vezi fotografii reale de la evenimente anterioare desfășurate în sală — nu doar randări sau imagini de prezentare. Ele îți vor arăta cum poate fi transformat spațiul în stiluri diferite, de la elegant și minimalist până la glam, romantic sau modern. În același timp, ține cont că fiecare eveniment este unic, iar cel mai important este să îți pui amprenta personală asupra zilei voastre speciale.
+          </p>
+        </section>
+
+        <section id="anulare-reprogramare" class="scroll-mt-28 mb-14 blog-section">
+          <h2 class="blog-h2 text-2xl md:text-3xl font-bold text-royal-blue mb-4">10. Politica de anulare și reprogramare</h2>
+          <p class="text-gray-700 leading-relaxed mb-4">
+            Înainte să semnezi, citește cu atenție ce spune contractul despre scenariile în care planurile se modifică. Nu este vorba de a te aștepta la ce e mai rău, ci de a ști exact care sunt opțiunile tale dacă lucrurile nu decurg conform inițialului.
+          </p>
+          <p class="text-gray-700 font-medium mb-2">Asigură-te că ai răspunsuri clare la următoarele:</p>
+          <ul class="list-check space-y-2 mb-4">
+            <li>este posibilă reprogramarea evenimentului și în ce condiții</li>
+            <li>ce se întâmplă cu avansul plătit dacă mutați data</li>
+            <li>există diferențe de preț pentru o nouă dată</li>
+            <li>până când pot fi făcute modificări fără penalități</li>
+            <li>ce taxe se aplică în cazul anulării</li>
+            <li>cum sunt definite situațiile de forță majoră</li>
+          </ul>
+          <p class="text-gray-700 leading-relaxed">
+            Un contract echilibrat nu urmărește doar protejarea locației, ci și a mirilor. Ideal este ca regulile să fie clare, previzibile și scrise negru pe alb, fără formulări interpretabile.
+          </p>
+        </section>
+
+        <!-- Concluzie + Autor jos -->
+        <section class="mb-14 rounded-2xl bg-royal-blue/5 border border-royal-blue/10 p-6 md:p-8">
+          <h2 class="text-2xl md:text-3xl font-bold text-royal-blue mb-4">Concluzie: contractul este fundația unei nunți reușite</h2>
+          <p class="text-gray-700 leading-relaxed mb-4">
+            Semnarea contractului cu sala de evenimente este mai mult decât o formalitate – este garanția că visul vostru se transformă într-o experiență fără stres. Un contract bine făcut trebuie să ofere:
+          </p>
+          <ul class="list-check space-y-2 mb-6">
+            <li>transparență în preț</li>
+            <li>claritate financiară</li>
+            <li>flexibilitate</li>
+            <li>suport din partea echipei</li>
+            <li>zero surprize</li>
+          </ul>
+          <p class="text-gray-700 leading-relaxed mb-6">
+            Dacă ești în căutarea unei săli de evenimente pentru nuntă în Sibiu, echipa Odissea îți stă la dispoziție pentru o vizionare și o discuție sinceră despre planurile voastre. Programează o vizionare și vino să descoperi cum poate arăta nunta ta perfectă.
+          </p>
+          <div class="pt-4 border-t border-royal-blue/10 flex flex-wrap items-center gap-3 text-sm text-gray-600">
+            <span class="font-medium text-royal-blue">{author}</span>
+            <span>–</span>
+            <span>{role}</span>
+            <span class="text-gray-400">·</span>
+            <time datetime="2026-02-13">{date}</time>
+          </div>
+        </section>
+      </div>
+
+      <!-- CTA -->
+      <div class="bg-gradient-to-br from-royal-blue to-royal-blue-dark rounded-2xl p-8 md:p-10 text-white text-center mb-16">
+        <h2 class="text-2xl md:text-3xl font-semibold mb-4">Gata să transformăm nunta ta într-o experiență memorabilă?</h2>
+        <p class="text-lg text-gray-200 mb-6 max-w-2xl mx-auto">
+          Contactează-ne astăzi pentru o consultație personalizată și descoperă cum putem face din nunta ta ceva de neuitat.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/contact/" class="btn-secondary inline-flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Contactează-ne
+          </a>
+          <a
+            href="/pachete-meniuri/"
+            class="blog-cta-silver px-5 py-2.5 rounded-lg font-semibold transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-royal-blue relative overflow-hidden inline-flex items-center justify-center gap-2 group text-sm"
+          >
+            <span class="absolute inset-0 -translate-x-full transition-transform duration-700 group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent"></span>
+            <svg class="w-4 h-4 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span class="relative z-10">Vezi Meniurile</span>
+          </a>
+          <a
+            href="https://wa.me/40748810637?text=Bună!%20Aș%20dori%20să%20organizez%20o%20nuntă%20la%20Odissea."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="blog-cta-silver px-5 py-2.5 rounded-lg font-semibold transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-royal-blue relative overflow-hidden inline-flex items-center justify-center gap-2 group text-sm"
+          >
+            <span class="absolute inset-0 -translate-x-full transition-transform duration-700 group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent"></span>
+            <svg class="w-4 h-4 relative z-10" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            <span class="relative z-10">WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- S-ar putea să te intereseze și -->
+      <section class="border-t border-gray-200 pt-12">
+        <h2 class="text-2xl font-bold text-royal-blue mb-6 flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-gold/10 flex items-center justify-center">
+            <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </span>
+          S-ar putea să te intereseze și
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <a href="/informatii-utile-evenimente-sibiu/7-lucruri-cand-alegi-sala-de-nunta/" class="group block bg-white rounded-2xl overflow-hidden border border-gray-200 hover:border-royal-blue/20 hover:shadow-xl transition-all duration-300 text-left">
+            <div class="aspect-[21/9] overflow-hidden bg-gray-100">
+              <img src="/images/gallery/sala-01.webp" alt="Sală Odissea - ring de dans și decor premium" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" width="400" height="171" loading="lazy" />
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-medium text-gold uppercase tracking-wide">Articol · Ghid</span>
+              <h3 class="text-lg font-bold text-royal-blue mt-1 mb-2 group-hover:text-royal-blue-dark transition-colors">7 lucruri când alegi sala de nuntă</h3>
+              <p class="text-gray-600 text-sm mb-4">Exterior, interior, bucătărie, tehnică, echipă, buget și recenzii.</p>
+              <span class="inline-flex items-center gap-2 text-royal-blue font-semibold group-hover:gap-3 transition-all text-sm">
+                Citește articolul
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+              </span>
+            </div>
+          </a>
+          <div class="block rounded-2xl bg-gray-50 border border-gray-200 overflow-hidden text-center">
+            <div class="aspect-[21/9] bg-gray-200 flex items-center justify-center">
+              <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg>
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-medium text-gray-400 uppercase tracking-wide">În curând</span>
+              <p class="text-gray-500 mt-2 text-sm">Alte articole utile vor apărea aici.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer />
+  <BackToTop />
+  <WhatsAppSticky />
+</BaseLayout>
+
+<style>
+  .prose-article { font-size: 1.0625rem; }
+  .prose-article p { margin-bottom: 1rem; }
+  .list-check { list-style: none; padding-left: 0; }
+  .list-check li { position: relative; padding-left: 1.5rem; }
+  .list-check li::before { content: '✓'; position: absolute; left: 0; color: var(--color-gold, #c9a227); font-weight: bold; }
+  .blog-section { padding-left: 0.25rem; }
+  .blog-h2 { border-left: 4px solid var(--color-gold, #c9a227); padding-left: 1rem; }
+  .blog-toc-link { border-radius: 0.5rem; }
+  .blog-toc-link:hover { background: rgba(30, 58, 138, 0.05); }
+  .blog-cta-silver {
+    background: linear-gradient(to right, #E5E7EB, #D1D5DB);
+    color: #1E293B;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    min-width: 180px;
+  }
+  .blog-cta-silver:hover {
+    background: linear-gradient(to right, #F3F4F6, #E5E7EB);
+    box-shadow: 0 0 20px rgba(229, 231, 235, 0.6), 0 10px 10px -5px rgba(229, 231, 235, 0.3);
+  }
+  @media (max-width: 768px) {
+    .blog-toc.sticky { position: relative; top: 0; }
+  }
+  .blog-hero-overlay { pointer-events: none; }
+  .blog-hero-title { text-shadow: 0 2px 20px rgba(0,0,0,0.4); }
+  /* Breadcrumb – ca la evenimente */
+  .breadcrumb-hero { color: white; }
+  .breadcrumb-hero-link { color: white !important; transition: color 0.2s ease; }
+  .breadcrumb-hero-link:hover { color: #C9A961 !important; }
+  .breadcrumb-hero-separator { color: white !important; }
+  .breadcrumb-hero-current { color: white !important; font-weight: 500; }
+</style>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const href = (e.currentTarget as HTMLAnchorElement).getAttribute('href');
+      if (!href || href === '#') return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>

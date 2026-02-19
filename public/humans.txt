@@ -1,0 +1,173 @@
+/* TEAM */
+    Site: Odissea Events Hall
+    Location: Sibiu, Romania
+    Address: Strada L, Cristian, Sibiu 557085, Romania
+    Contact: info@odissea-events.ro
+    Phone: +40 748 810 637
+    Website: https://odissea-events.ro
+
+/* DEVELOPMENT TEAM */
+    Development: MindLeap Strategies
+    Website: https://mindleap.ro
+    Thanks to: mindleap team
+
+/* TECHNOLOGIES */
+    Frontend Framework: Astro 5.0.0
+    Styling: Tailwind CSS 3.4.0
+    Language: TypeScript 5.3.0
+    Build Tool: Vite
+    Deployment: Vercel
+    Hosting: Vercel Static Hosting
+
+/* INTEGRATIONS */
+    Sitemap: @astrojs/sitemap 3.6.0
+    Tailwind Integration: @astrojs/tailwind 5.1.0
+    Vercel Adapter: @astrojs/vercel 9.0.1
+
+/* CODE QUALITY */
+    Linting: ESLint 8.57.0
+    Formatting: Prettier 3.2.0
+    TypeScript: @typescript-eslint/eslint-plugin 6.0.0
+    Astro Plugin: eslint-plugin-astro 0.29.0
+
+/* BUILD TOOLS */
+    Minification: Terser 5.44.1
+    Image Processing: Sharp 0.34.5
+    Web Scraping: Puppeteer 24.31.0
+
+/* STANDARDS */
+    HTML: HTML5
+    CSS: CSS3
+    JavaScript: ES6+
+    TypeScript: Latest
+    Web Standards: W3C Compliant
+    Accessibility: WCAG Guidelines
+
+/* FEATURES */
+    Static Site Generation: Yes
+    Server-Side Rendering: No
+    Client-Side Hydration: Minimal
+    Progressive Enhancement: Yes
+    Responsive Design: Mobile-First
+    Performance Optimization: Yes
+    SEO Optimization: Yes
+    Schema Markup: JSON-LD
+    Open Graph: Yes
+    Twitter Cards: Yes
+
+/* ASSETS */
+    Images: WebP format
+    Fonts: Self-hosted (WOFF2)
+        - Poppins (Light, Regular, Medium, SemiBold, Bold)
+        - Montserrat (Light, Regular, Medium, SemiBold, Bold)
+        - Cormorant Garamond (Light, Regular, Medium, SemiBold, Bold, Italic)
+    Icons: SVG and WebP
+    Videos: Embedded (YouTube)
+
+/* PERFORMANCE */
+    Code Splitting: Yes
+    Lazy Loading: Yes
+    Image Optimization: Yes
+    Font Optimization: Yes
+    CSS Minification: Yes
+    JavaScript Minification: Yes
+    HTML Compression: Yes
+    Caching Strategy: Aggressive
+
+/* SECURITY */
+    Content Security Policy: Configured
+    X-Frame-Options: DENY
+    X-Content-Type-Options: nosniff
+    X-XSS-Protection: Enabled
+    Referrer Policy: strict-origin-when-cross-origin
+    Permissions Policy: Configured
+
+/* SEO */
+    Sitemap: XML Sitemap
+    Robots.txt: Configured
+    Meta Tags: Comprehensive
+    Structured Data: Schema.org
+    Local Business Schema: Yes
+    Breadcrumb Schema: Yes
+    FAQ Schema: Yes
+
+/* ANALYTICS */
+    Web Analytics: Vercel Analytics (Optional)
+    Cookie Consent: Implemented
+    GDPR Compliance: Yes
+
+/* BROWSER SUPPORT */
+    Modern Browsers: Yes
+    Progressive Enhancement: Yes
+    Graceful Degradation: Yes
+
+/* SITE INFORMATION */
+    Last Update: 2025/01/28
+    Language: Romanian (ro-RO)
+    Character Encoding: UTF-8
+    Doctype: HTML5
+    Viewport: Responsive
+
+/* PAGES */
+    Homepage: /
+    Events: /evenimente/
+        - Wedding: /evenimente/nunta
+        - Baptism: /evenimente/botez
+        - Corporate: /evenimente/corporate
+        - New Year: /evenimente/revelion
+        - Parties: /evenimente/petreceri
+        - Club Edition: /evenimente/club-edition
+        - Own Events: /evenimente/evenimente-proprii
+        - Outdoor: /evenimente/aer-liber
+    About: /despre-noi
+    Contact: /contact
+    Gallery: /galerie
+    Menu Packages: /pachete-meniuri
+    Legal Pages:
+        - Terms: /termeni-conditii
+        - Privacy: /politica-confidentialitate
+        - Cookies: /politica-cookies
+        - GDPR: /gdpr
+        - Legal Info: /informatie-legala
+        - Cookie Settings: /setari-cookies
+
+/* CONTENT */
+    Content Type: Event Venue Information
+    Content Language: Romanian
+    Target Audience: Event Organizers, Couples, Corporate Clients
+    Content Management: Static Files
+
+/* DESIGN */
+    Design Philosophy: Modern, Elegant, Premium
+    Color Scheme: Royal Blue, Gold, White
+    Typography: Custom Font Stack
+    Layout: Responsive Grid System
+    Animations: CSS Transitions and Transforms
+
+/* ACCESSIBILITY */
+    ARIA Labels: Yes
+    Semantic HTML: Yes
+    Keyboard Navigation: Yes
+    Screen Reader Support: Yes
+    Color Contrast: WCAG AA Compliant
+
+/* MAINTENANCE */
+    Version Control: Git
+    Package Management: npm
+    Continuous Deployment: Vercel
+    Monitoring: Vercel Analytics
+
+/* SPECIAL THANKS */
+    Thanks to: mindleap team
+    Framework: Astro Team
+    CSS Framework: Tailwind Labs
+    Hosting: Vercel
+    Fonts: Google Fonts (Self-hosted)
+    Icons: Custom SVG Icons
+
+/* NOTES */
+    This website is built with modern web technologies
+    focusing on performance, accessibility, and SEO.
+    All content is human-written and authentic.
+    The site is optimized for fast loading and excellent
+    user experience across all devices.

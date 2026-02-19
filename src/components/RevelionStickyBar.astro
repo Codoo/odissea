@@ -1,0 +1,487 @@
+---
+const revelionLink = '/evenimente/revelion/2026';
+const revelionYear = '2026';
+const revelionTitle = 'Revelion Odissea - All Around the World 2026';
+const revelionDate = new Date('2025-12-31T20:00:00'); // 31 Decembrie 2025, 20:00 - deadline pentru că atunci începe revelionul
+---
+
+<div 
+  id="revelion-sticky-bar"
+  class="fixed top-0 left-0 right-0 z-50 bg-black text-white shadow-2xl border-b-2 border-gold relative overflow-hidden"
+  style="position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important;"
+>
+  <!-- Fireworks Canvas -->
+  <canvas id="fireworks-canvas" class="absolute inset-0 pointer-events-none" style="width: 100%; height: 100%;"></canvas>
+
+  <div class="container-custom py-2 sm:py-3 md:py-4 relative z-10">
+    <!-- Mobile: 2 lines layout -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 md:gap-4">
+      <!-- Line 1: Title (Mobile) / Title + Timer (Desktop) -->
+      <div class="flex items-center justify-center sm:justify-start gap-2 sm:gap-3 md:gap-4 flex-1 min-w-0 w-full sm:w-auto">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 flex items-center justify-center flex-shrink-0">
+          <span class="text-lg sm:text-xl md:text-2xl">🥂</span>
+        </div>
+        <div class="min-w-0 flex-1 sm:flex-none text-center sm:text-left">
+          <h3 class="text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-gold truncate">{revelionTitle}</h3>
+        </div>
+        <!-- Countdown Timer - Hidden on mobile first line, visible on desktop -->
+        <div class="hidden sm:flex items-center gap-1.5 md:gap-2 flex-shrink-0" id="revelion-countdown">
+          <div class="flex items-center gap-1.5 md:gap-2">
+            <div class="text-center">
+              <div class="countdown-number text-base md:text-lg lg:text-xl font-bold text-gold" id="countdown-days">--</div>
+              <div class="text-[10px] md:text-xs text-gray-400 uppercase leading-tight">zile</div>
+            </div>
+            <span class="text-gold/50 text-base md:text-lg">:</span>
+            <div class="text-center">
+              <div class="countdown-number text-base md:text-lg lg:text-xl font-bold text-gold" id="countdown-hours">--</div>
+              <div class="text-[10px] md:text-xs text-gray-400 uppercase leading-tight">ore</div>
+            </div>
+            <span class="text-gold/50 text-base md:text-lg">:</span>
+            <div class="text-center">
+              <div class="countdown-number text-base md:text-lg lg:text-xl font-bold text-gold" id="countdown-minutes">--</div>
+              <div class="text-[10px] md:text-xs text-gray-400 uppercase leading-tight">min</div>
+            </div>
+            <span class="text-gold/50 text-base md:text-lg">:</span>
+            <div class="text-center">
+              <div class="countdown-number text-base md:text-lg lg:text-xl font-bold text-gold" id="countdown-seconds">--</div>
+              <div class="text-[10px] md:text-xs text-gray-400 uppercase leading-tight">sec</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Line 2: Timer + Buttons (Mobile) / Buttons only (Desktop) -->
+      <div class="flex items-center justify-center sm:justify-end gap-3 sm:gap-3 w-full sm:w-auto">
+        <!-- Countdown Timer - Visible only on mobile second line -->
+        <div class="flex sm:hidden items-center gap-1 flex-shrink-0" id="revelion-countdown-mobile">
+          <div class="flex items-center gap-1">
+            <div class="text-center">
+              <div class="countdown-number text-base font-bold text-gold" id="countdown-days-mobile">--</div>
+              <div class="text-[9px] text-gray-400 uppercase leading-tight">zile</div>
+            </div>
+            <span class="text-gold/50 text-base">:</span>
+            <div class="text-center">
+              <div class="countdown-number text-base font-bold text-gold" id="countdown-hours-mobile">--</div>
+              <div class="text-[9px] text-gray-400 uppercase leading-tight">ore</div>
+            </div>
+            <span class="text-gold/50 text-base">:</span>
+            <div class="text-center">
+              <div class="countdown-number text-base font-bold text-gold" id="countdown-minutes-mobile">--</div>
+              <div class="text-[9px] text-gray-400 uppercase leading-tight">min</div>
+            </div>
+            <span class="text-gold/50 text-base">:</span>
+            <div class="text-center">
+              <div class="countdown-number text-base font-bold text-gold" id="countdown-seconds-mobile">--</div>
+              <div class="text-[9px] text-gray-400 uppercase leading-tight">sec</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+          <a
+            href={revelionLink}
+            class="btn-secondary text-xs sm:text-sm md:text-base whitespace-nowrap flex items-center justify-center gap-1 px-3 sm:px-4 md:px-6 py-1.5 sm:py-2 md:py-2.5"
+          >
+            <span>Află mai multe</span>
+            <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+          <button
+            id="close-revelion-bar"
+            class="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors duration-200 flex-shrink-0"
+            aria-label="Închide"
+          >
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script defer>
+  (function() {
+    if (typeof window === 'undefined') return;
+    
+    // Defer initialization to reduce main-thread work
+    function initRevelionBar() {
+      const stickyBar = document.getElementById('revelion-sticky-bar');
+      const closeBtn = document.getElementById('close-revelion-bar');
+      
+      if (!stickyBar) return;
+
+      // Check if user has dismissed the bar
+      const dismissedKey = 'revelion-sticky-bar-dismissed';
+      const dismissedTimestampKey = 'revelion-sticky-bar-dismissed-timestamp';
+      const EXPIRY_HOURS = 24; // Expiră după 24 de ore
+      
+      // Check URL parameter to force show
+      const urlParams = new URLSearchParams(window.location.search);
+      const forceShow = urlParams.get('showRevelionBar') === 'true';
+      
+      // Check if dismissed and if it has expired
+      const dismissedTimestamp = localStorage.getItem(dismissedTimestampKey);
+      const isDismissed = localStorage.getItem(dismissedKey) === 'true';
+      let shouldShow = false;
+      
+      if (forceShow) {
+        // Force show if URL parameter is present
+        shouldShow = true;
+        localStorage.removeItem(dismissedKey);
+        localStorage.removeItem(dismissedTimestampKey);
+      } else if (isDismissed && dismissedTimestamp) {
+        // Check if dismissal has expired
+        const dismissedTime = parseInt(dismissedTimestamp, 10);
+        const currentTime = Date.now();
+        const hoursSinceDismissal = (currentTime - dismissedTime) / (1000 * 60 * 60);
+        
+        if (hoursSinceDismissal >= EXPIRY_HOURS) {
+          // Expired, show again
+          shouldShow = true;
+          localStorage.removeItem(dismissedKey);
+          localStorage.removeItem(dismissedTimestampKey);
+        }
+      } else {
+        // Not dismissed, show it
+        shouldShow = true;
+      }
+      
+      // Get navbar and main elements for layout updates
+      const navbar = document.getElementById('main-navbar');
+      const main = document.querySelector('main');
+      
+      // Function to update layout - position navbar below sticky bar
+      // Optimized to batch reads and writes to avoid forced reflow
+      const updateLayout = () => {
+        requestAnimationFrame(() => {
+          // Batch read: get dimensions
+          const isVisible = stickyBar.style.display !== 'none' && stickyBar.style.display !== '';
+          const barHeight = isVisible && stickyBar.offsetHeight > 0 ? stickyBar.offsetHeight : 0;
+          
+          // Batch write: apply all style changes together
+          requestAnimationFrame(() => {
+            if (navbar) {
+              // Ensure navbar is always visible, positioned below sticky bar if it exists
+              navbar.style.top = barHeight > 0 ? `${barHeight}px` : '0';
+              navbar.style.transition = 'top 0.3s ease-in-out';
+              navbar.style.position = 'fixed'; // Ensure fixed positioning
+              navbar.style.zIndex = '40'; // Ensure z-index is set
+            }
+            
+            if (main && main.classList.contains('pt-20')) {
+              const basePadding = 5; // 5rem = 80px
+              const additionalPadding = barHeight > 0 ? barHeight / 16 : 0; // Convert px to rem
+              main.style.paddingTop = `${basePadding + additionalPadding}rem`;
+            }
+          });
+        });
+      };
+      
+      // Show bar immediately if should show - always visible like navbar (fixed position)
+      if (shouldShow) {
+        stickyBar.style.display = 'block';
+      } else {
+        stickyBar.style.display = 'none';
+      }
+      
+      // Update layout immediately and ensure navbar is visible
+      updateLayout();
+      
+      // Also ensure navbar is visible even if sticky bar script fails
+      if (navbar) {
+        navbar.style.display = '';
+        navbar.style.visibility = 'visible';
+      }
+
+      // Close button handler
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          stickyBar.style.display = 'none';
+          localStorage.setItem(dismissedKey, 'true');
+          localStorage.setItem(dismissedTimestampKey, Date.now().toString());
+          updateLayout();
+        });
+      }
+
+      // Expose function to reset bar (for debugging/testing)
+      window.resetRevelionBar = () => {
+        localStorage.removeItem(dismissedKey);
+        localStorage.removeItem(dismissedTimestampKey);
+        stickyBar.style.display = 'block';
+        updateLayout();
+      };
+      
+      // Watch for display changes and update layout
+      const observer = new MutationObserver(() => {
+        updateLayout();
+      });
+      observer.observe(stickyBar, {
+        attributes: true,
+        attributeFilter: ['style'],
+        attributeOldValue: false
+      });
+      
+      // Update layout on resize - debounced
+      let resizeTimeout;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = window.setTimeout(updateLayout, 150);
+      });
+
+      // Fireworks Animation - defer to reduce initial load
+      const canvas = document.getElementById('fireworks-canvas');
+      if (canvas) {
+        // Defer fireworks animation until after initial render
+        const startFireworks = () => {
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            const fireworks = [];
+            const colors = ['#C9A961', '#D4AF37', '#E5C158', '#FFD700', '#FFA500'];
+
+            const createFirework = () => {
+              const x = Math.random() * canvas.width;
+              const firework = {
+                x,
+                y: canvas.height,
+                targetY: Math.random() * (canvas.height * 0.4) + canvas.height * 0.1,
+                vy: -Math.random() * 3 - 2,
+                exploded: false,
+                particles: [],
+                color: colors[Math.floor(Math.random() * colors.length)]
+              };
+              fireworks.push(firework);
+            };
+
+            const explodeFirework = (firework) => {
+              const particleCount = 30 + Math.random() * 20;
+              for (let i = 0; i < particleCount; i++) {
+                const angle = (Math.PI * 2 * i) / particleCount + Math.random() * 0.5;
+                const speed = Math.random() * 3 + 2;
+                firework.particles.push({
+                  x: firework.x,
+                  y: firework.y,
+                  vx: Math.cos(angle) * speed,
+                  vy: Math.sin(angle) * speed,
+                  life: 1,
+                  maxLife: 1,
+                  color: firework.color,
+                  size: Math.random() * 2 + 1
+                });
+              }
+              firework.exploded = true;
+            };
+
+            const animate = () => {
+              ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+              // Create new fireworks occasionally
+              if (Math.random() < 0.02) {
+                createFirework();
+              }
+
+              // Update and draw fireworks
+              for (let i = fireworks.length - 1; i >= 0; i--) {
+                const firework = fireworks[i];
+
+                if (!firework.exploded) {
+                  firework.y += firework.vy;
+                  firework.vy += 0.1; // gravity
+
+                  if (firework.y <= firework.targetY) {
+                    explodeFirework(firework);
+                  }
+                }
+
+                // Update particles
+                for (let j = firework.particles.length - 1; j >= 0; j--) {
+                  const particle = firework.particles[j];
+                  particle.x += particle.vx;
+                  particle.y += particle.vy;
+                  particle.vy += 0.1; // gravity
+                  particle.vx *= 0.98; // friction
+                  particle.vy *= 0.98;
+                  particle.life -= 0.02;
+
+                  if (particle.life <= 0) {
+                    firework.particles.splice(j, 1);
+                  }
+                }
+
+                // Remove exploded fireworks with no particles
+                if (firework.exploded && firework.particles.length === 0) {
+                  fireworks.splice(i, 1);
+                }
+              }
+
+              // Draw fireworks
+              for (const firework of fireworks) {
+                if (!firework.exploded) {
+                  ctx.fillStyle = firework.color;
+                  ctx.beginPath();
+                  ctx.arc(firework.x, firework.y, 3, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+
+                // Draw particles
+                for (const particle of firework.particles) {
+                  const alpha = particle.life;
+                  ctx.fillStyle = particle.color + Math.floor(alpha * 255).toString(16).padStart(2, '0');
+                  ctx.beginPath();
+                  ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+              }
+
+              requestAnimationFrame(animate);
+            };
+
+            // Handle resize - debounced
+            let canvasResizeTimeout;
+            const resizeCanvas = () => {
+              clearTimeout(canvasResizeTimeout);
+              canvasResizeTimeout = window.setTimeout(() => {
+                canvas.width = canvas.offsetWidth;
+                canvas.height = canvas.offsetHeight;
+              }, 150);
+            };
+            window.addEventListener('resize', resizeCanvas);
+
+            // Start animation
+            animate();
+          }
+        };
+        
+        // Use requestIdleCallback with fallback
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(startFireworks, { timeout: 2000 });
+        } else {
+          setTimeout(startFireworks, 1000);
+        }
+      }
+
+      // Countdown Timer - Animated and updates every second
+      const revelionDate = new Date('2025-12-31T20:00:00').getTime();
+      const daysEl = document.getElementById('countdown-days');
+      const hoursEl = document.getElementById('countdown-hours');
+      const minutesEl = document.getElementById('countdown-minutes');
+      const secondsEl = document.getElementById('countdown-seconds');
+
+      const updateCountdown = () => {
+        const now = new Date().getTime();
+        const distance = revelionDate - now;
+
+        if (distance < 0) {
+          // Event has passed
+          if (daysEl) {
+            daysEl.textContent = '00';
+            daysEl.classList.remove('countdown-change');
+          }
+          if (hoursEl) {
+            hoursEl.textContent = '00';
+            hoursEl.classList.remove('countdown-change');
+          }
+          if (minutesEl) {
+            minutesEl.textContent = '00';
+            minutesEl.classList.remove('countdown-change');
+          }
+          if (secondsEl) {
+            secondsEl.textContent = '00';
+            secondsEl.classList.remove('countdown-change');
+          }
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        // Simple update without animation
+        if (daysEl) daysEl.textContent = days.toString().padStart(2, '0');
+        if (hoursEl) hoursEl.textContent = hours.toString().padStart(2, '0');
+        if (minutesEl) minutesEl.textContent = minutes.toString().padStart(2, '0');
+        if (secondsEl) secondsEl.textContent = seconds.toString().padStart(2, '0');
+
+        // Update mobile countdown elements
+        const daysElMobile = document.getElementById('countdown-days-mobile');
+        const hoursElMobile = document.getElementById('countdown-hours-mobile');
+        const minutesElMobile = document.getElementById('countdown-minutes-mobile');
+        const secondsElMobile = document.getElementById('countdown-seconds-mobile');
+        
+        if (daysElMobile) daysElMobile.textContent = days.toString().padStart(2, '0');
+        if (hoursElMobile) hoursElMobile.textContent = hours.toString().padStart(2, '0');
+        if (minutesElMobile) minutesElMobile.textContent = minutes.toString().padStart(2, '0');
+        if (secondsElMobile) secondsElMobile.textContent = seconds.toString().padStart(2, '0');
+      };
+
+      // Update immediately and then every second for smooth animation
+      updateCountdown();
+      setInterval(updateCountdown, 1000); // Update every second
+    }
+    
+    // Initialize when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initRevelionBar);
+    } else {
+      requestAnimationFrame(initRevelionBar);
+    }
+  })();
+</script>
+
+<style>
+  #revelion-sticky-bar {
+    backdrop-filter: blur(10px);
+    background-color: #000000;
+  }
+
+  .countdown-number {
+    display: inline-block;
+    min-width: 1.5em;
+    text-align: center;
+  }
+
+  /* Mobile-first: Adjust navbar position when sticky bar is visible */
+  @media (max-width: 639px) {
+    #revelion-sticky-bar:not(.-translate-y-full) ~ * nav#main-navbar,
+    body:has(#revelion-sticky-bar:not(.-translate-y-full)) nav#main-navbar {
+      top: 3.5rem;
+    }
+
+    body:has(#revelion-sticky-bar:not(.-translate-y-full)) main.pt-20 {
+      padding-top: 7rem;
+    }
+  }
+
+  @media (min-width: 640px) {
+    #revelion-sticky-bar:not(.-translate-y-full) ~ * nav#main-navbar,
+    body:has(#revelion-sticky-bar:not(.-translate-y-full)) nav#main-navbar {
+      top: 3.75rem;
+    }
+
+    body:has(#revelion-sticky-bar:not(.-translate-y-full)) main.pt-20 {
+      padding-top: 6.75rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    #revelion-sticky-bar:not(.-translate-y-full) ~ * nav#main-navbar,
+    body:has(#revelion-sticky-bar:not(.-translate-y-full)) nav#main-navbar {
+      top: 3.5rem;
+    }
+
+    body:has(#revelion-sticky-bar:not(.-translate-y-full)) main.pt-20 {
+      padding-top: 6.5rem;
+    }
+  }
+</style>
+
+

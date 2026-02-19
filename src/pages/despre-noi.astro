@@ -1,0 +1,558 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
+import WhatsAppSticky from '../components/WhatsAppSticky.astro';
+---
+
+<BaseLayout
+  title="Despre Odissea Events Hall | Sală de evenimente în Sibiu"
+  description="Odissea Events Hall, sală premium de evenimente în Sibiu, cu spațiu modern pentru 100–330 de invitați. Organizare profesională, echipă dedicată și standarde ridicate pentru evenimente memorabile."
+  canonical="/despre-noi/"
+  ogImage="/images/opengraph.webp"
+  ogType="website"
+>
+  <Navbar />
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden text-white" style="min-height: 70vh;">
+      <!-- Cover Image Background -->
+      <div class="absolute inset-0">
+        <img 
+          src="/images/opengraph.webp" 
+          alt="Odissea Events Hall - sală de evenimente premium"
+          class="w-full h-full object-cover"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="absolute inset-0 bg-gradient-to-br from-royal-blue/90 via-royal-blue-dark/85 to-royal-blue-darker/90"></div>
+      </div>
+      <div class="container-custom py-20 md:py-32 lg:py-40 relative z-10">
+        <div class="max-w-4xl mx-auto text-center reveal">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-sans font-normal mb-6 text-white">
+            Despre Odissea Events Hall
+          </h1>
+          <p class="text-xl md:text-2xl text-gray-200 max-w-2xl mx-auto">
+            Transformăm fiecare eveniment într-o experiență memorabilă, oferind servicii de cea mai înaltă calitate într-un cadru elegant și rafinat.
+          </p>
+        </div>
+      </div>
+      <!-- Wave Separator -->
+      <div class="absolute bottom-0 left-0 right-0 overflow-hidden" style="line-height: 0;">
+        <svg class="w-full h-12 md:h-20 block" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Mission, Vision, Values Section -->
+    <section class="section-padding bg-white">
+      <div class="container-custom">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+          <!-- Mission Card -->
+          <div class="group relative reveal">
+            <div class="absolute inset-0 bg-gradient-to-br from-royal-blue/5 to-gold/5 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="relative bg-white rounded-3xl p-8 shadow-lg border border-gray-100 hover:shadow-2xl transition-all duration-300 h-full">
+              <div class="w-16 h-16 bg-gradient-to-br from-royal-blue to-royal-blue-dark rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h2 class="text-2xl font-sans font-bold mb-4 text-royal-blue">Misiune</h2>
+              <p class="text-gray-700 leading-relaxed">
+                Să transformăm fiecare eveniment într-o experiență memorabilă, oferind servicii de cea mai înaltă calitate într-un cadru elegant și rafinat.
+              </p>
+            </div>
+          </div>
+
+          <!-- Vision Card -->
+          <div class="group relative reveal">
+            <div class="absolute inset-0 bg-gradient-to-br from-gold/5 to-royal-blue/5 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="relative bg-white rounded-3xl p-8 shadow-lg border border-gray-100 hover:shadow-2xl transition-all duration-300 h-full">
+              <div class="w-16 h-16 bg-gradient-to-br from-gold to-gold-light rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </div>
+              <h2 class="text-2xl font-sans font-bold mb-4 text-royal-blue">Viziune</h2>
+              <p class="text-gray-700 leading-relaxed">
+                Să devenim cea mai apreciată sală de evenimente din Sibiu, recunoscută pentru excelență, atenție la detalii și pasiune pentru perfecțiune.
+              </p>
+            </div>
+          </div>
+
+          <!-- Values Card -->
+          <div class="group relative reveal">
+            <div class="absolute inset-0 bg-gradient-to-br from-royal-blue/5 to-gold/5 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="relative bg-white rounded-3xl p-8 shadow-lg border border-gray-100 hover:shadow-2xl transition-all duration-300 h-full">
+              <div class="w-16 h-16 bg-gradient-to-br from-royal-blue-dark to-royal-blue rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <h2 class="text-2xl font-sans font-bold mb-4 text-royal-blue">Valori</h2>
+              <ul class="space-y-3 text-gray-700">
+                <li class="flex items-start gap-3">
+                  <span class="text-gold mt-1">✓</span>
+                  <span><strong class="text-royal-blue">Calitate:</strong> Standarde înalte în tot ce facem</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-gold mt-1">✓</span>
+                  <span><strong class="text-royal-blue">Implicare:</strong> Ne pasă de fiecare eveniment și client</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-gold mt-1">✓</span>
+                  <span><strong class="text-royal-blue">Colaborare:</strong> Creăm conexiuni reale cu clienții</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-gold mt-1">✓</span>
+                  <span><strong class="text-royal-blue">Excelență:</strong> Facem mai mult pentru succesul evenimentului</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collaboration Section -->
+    <section class="section-padding bg-white">
+      <div class="container-custom">
+        <div class="max-w-5xl mx-auto reveal">
+          <!-- Header -->
+          <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-sans font-bold text-royal-blue mb-4">
+              Modul nostru de colaborare
+            </h2>
+            <p class="text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
+              Nu vedem clienții doar ca pe "sume". Ne dăm tot interesul ca lucrurile să iasă bine, facem mai mult decât oricine și creăm conexiuni reale cu clienții noștri.
+            </p>
+          </div>
+
+          <!-- Collaboration Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Card 1 -->
+            <div class="group relative bg-gradient-to-br from-white to-royal-white-light rounded-2xl p-8 border-2 border-gray-100 hover:border-royal-blue/30 hover:shadow-xl transition-all duration-300">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-royal-blue/5 to-transparent rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="relative z-10">
+                <div class="w-14 h-14 bg-gradient-to-br from-royal-blue to-royal-blue-dark rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                  <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">Te ajutăm și te sfătuim în fiecare pas</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Oferim suport complet de la planificare până la finalizarea evenimentului, asigurându-ne că fiecare detaliu este perfect.
+                </p>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="group relative bg-gradient-to-br from-white to-royal-white-light rounded-2xl p-8 border-2 border-gray-100 hover:border-gold/30 hover:shadow-xl transition-all duration-300">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-gold/5 to-transparent rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="relative z-10">
+                <div class="w-14 h-14 bg-gradient-to-br from-gold to-gold-light rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                  <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">Te ghidăm pentru ca totul să fie perfect</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Experiența noastră vă ajută să luați cele mai bune decizii și să evitați capcanele comune în organizarea evenimentelor.
+                </p>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="group relative bg-gradient-to-br from-white to-royal-white-light rounded-2xl p-8 border-2 border-gray-100 hover:border-royal-blue/30 hover:shadow-xl transition-all duration-300">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-royal-blue/5 to-transparent rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="relative z-10">
+                <div class="w-14 h-14 bg-gradient-to-br from-royal-blue-dark to-royal-blue rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                  <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">Ne asigurăm că totul este pus la punct</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Verificăm fiecare detaliu înainte de eveniment și suntem prezenți în ziua evenimentului pentru a rezolva orice problemă rapid.
+                </p>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="group relative bg-gradient-to-br from-white to-royal-white-light rounded-2xl p-8 border-2 border-gray-100 hover:border-gold/30 hover:shadow-xl transition-all duration-300">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-gold/5 to-transparent rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div class="relative z-10">
+                <div class="w-14 h-14 bg-gradient-to-br from-gold-light to-gold rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                  <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-3">Nu doar ce ține de sală - ci totul</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Ne implicăm în toate aspectele evenimentului, de la decor și meniu până la coordonarea furnizorilor și asigurarea unei experiențe complete.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EEAT / Trust Section -->
+    <section class="section-padding bg-gradient-to-b from-royal-white-light to-white">
+      <div class="container-custom">
+        <div class="max-w-5xl mx-auto reveal">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-sans font-bold text-royal-blue mb-4">
+              Experiență și încredere
+            </h2>
+            <p class="text-lg text-gray-700 max-w-3xl mx-auto">
+              Lucrăm cu transparență, profesionalism și atenție la detalii pentru fiecare eveniment.
+            </p>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
+            <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 text-center">
+              <div class="text-4xl md:text-5xl font-bold text-royal-blue mb-2">Peste 200+</div>
+              <p class="text-gray-700 font-medium">evenimente organizate cu succes</p>
+            </div>
+            <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 text-center">
+              <div class="text-4xl md:text-5xl font-bold text-gold mb-2">Peste 150</div>
+              <p class="text-gray-700 font-medium">de clienți fericiți</p>
+            </div>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/contact/" class="btn-primary inline-flex items-center justify-center gap-2">
+              <span>Contactează-ne</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+            <a href="/galerie/" class="btn-secondary inline-flex items-center justify-center gap-2">
+              <span>Vezi galeria</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="section-padding bg-gradient-to-b from-white to-royal-white-light">
+      <div class="container-custom">
+        <div class="text-center mb-16 reveal">
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-sans font-bold mb-4 gradient-text">
+            Facilități și acces
+          </h2>
+          <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+            Locație accesibilă, parcare generoasă și multiple opțiuni de transport pentru confortul tău
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-12">
+          <!-- Transportation Card -->
+          <div class="group relative reveal">
+            <div class="absolute inset-0 bg-gradient-to-br from-royal-blue/10 via-gold/5 to-royal-blue/10 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="relative bg-white rounded-3xl p-8 md:p-10 shadow-xl border border-gray-100 hover:shadow-2xl transition-all duration-300 h-full overflow-hidden">
+              <!-- Decorative gradient background -->
+              <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-royal-blue/5 to-transparent rounded-full blur-3xl"></div>
+              
+              <div class="relative z-10">
+                <div class="flex items-center gap-4 mb-8">
+                  <div class="w-16 h-16 bg-gradient-to-br from-royal-blue to-royal-blue-dark rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                    </svg>
+                  </div>
+                  <h3 class="text-2xl md:text-3xl font-sans font-bold text-royal-blue">Cum ajungi la noi?</h3>
+                </div>
+
+                <div class="space-y-5">
+                  <!-- Mașina personală -->
+                  <div class="group/item relative p-6 bg-gradient-to-br from-royal-blue/5 via-royal-blue/3 to-transparent rounded-2xl border border-royal-blue/10 hover:border-royal-blue/30 hover:shadow-lg transition-all duration-300">
+                    <div class="flex items-start gap-5">
+                      <div class="w-14 h-14 bg-gradient-to-br from-royal-blue to-royal-blue-dark rounded-xl flex items-center justify-center flex-shrink-0 shadow-md group-hover/item:scale-110 transition-transform duration-300">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+                        </svg>
+                      </div>
+                      <div class="flex-1">
+                        <h4 class="text-lg font-semibold text-gray-900 mb-2">Cu mașina personală</h4>
+                        <p class="text-gray-600 text-sm leading-relaxed">Parcare proprie supravegheată video disponibilă pentru toți invitații</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Transport public -->
+                  <div class="group/item relative p-6 bg-gradient-to-br from-royal-blue to-royal-blue-dark rounded-2xl border-2 border-royal-blue/30 hover:border-gold/40 hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-start gap-5">
+                      <img 
+                        src="/images/logos/tursib.webp" 
+                        alt="Tursib - Transport Public"
+                        class="w-20 h-20 object-contain flex-shrink-0 group-hover/item:scale-110 transition-transform duration-300"
+                        loading="lazy"
+                      />
+                      <div class="flex-1">
+                        <h4 class="text-lg font-semibold text-white mb-2">Cu transportul public</h4>
+                        <p class="text-white/90 text-sm leading-relaxed mb-2">
+                          Autobuz <span class="font-semibold text-gold">Tursib</span> până la stația <span class="font-semibold text-gold">IFM Bilstein</span>
+                        </p>
+                        <p class="text-white/80 text-xs">
+                          Apoi încă <span class="font-semibold text-gold">7 minute pe jos</span> până la Odissea Events Hall
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bolt/Uber/Taxi -->
+                  <div class="group/item relative p-6 bg-gradient-to-br from-gold/10 via-gold/5 to-transparent rounded-2xl border-2 border-gold/20 hover:border-gold/40 hover:shadow-xl transition-all duration-300">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-gold/20 to-transparent rounded-full blur-2xl"></div>
+                    <div class="relative z-10">
+                      <h4 class="text-lg font-semibold text-gray-900 mb-4">Ride-sharing & Taxi</h4>
+                      <div class="flex flex-wrap items-center gap-4 mb-3">
+                        <img 
+                          src="/images/logos/bolt.webp" 
+                          alt="Bolt"
+                          class="h-10 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity duration-200"
+                          loading="lazy"
+                        />
+                        <img 
+                          src="/images/logos/uber.webp" 
+                          alt="Uber"
+                          class="h-14 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity duration-200"
+                          loading="lazy"
+                        />
+                        <img 
+                          src="/images/logos/taxi.webp" 
+                          alt="Taxi"
+                          class="h-6 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity duration-200"
+                          loading="lazy"
+                        />
+                      </div>
+                      <p class="text-gray-600 text-sm">
+                        Preț mediu pentru o cursă din <span class="font-semibold text-gray-900">centrul orașului</span> până la Odissea: <span class="text-gold font-bold text-base">20 lei</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Parking Card -->
+          <div class="group relative reveal">
+            <div class="relative bg-gradient-to-br from-gold/5 via-white to-royal-blue/5 rounded-3xl p-8 md:p-10 shadow-xl border-2 border-gold/20 hover:border-gold/40 hover:shadow-2xl transition-all duration-300 h-full overflow-hidden">
+              <!-- Decorative elements -->
+              <div class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-gold/10 to-transparent rounded-full blur-2xl"></div>
+              <div class="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-royal-blue/10 to-transparent rounded-full blur-2xl"></div>
+              
+              <div class="relative z-10">
+                <!-- Header -->
+                <div class="flex items-center justify-between mb-8">
+                  <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 bg-gradient-to-br from-gold to-gold-light rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300 p-2">
+                      <img 
+                        src="/images/logos/parcare.webp" 
+                        alt="Parcare"
+                        class="w-full h-full object-contain"
+                        loading="lazy"
+                      />
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-sans font-bold text-royal-blue">Parcare</h3>
+                  </div>
+                </div>
+
+                <!-- Main Feature - 80+ Locuri -->
+                <div class="mb-6">
+                  <div class="flex items-baseline gap-3 mb-3">
+                    <span class="text-5xl md:text-6xl font-bold text-royal-blue">80+</span>
+                    <span class="text-xl text-gray-600 font-medium">locuri</span>
+                  </div>
+                  <p class="text-gray-700 text-base leading-relaxed mb-4">
+                    Parcare generoasă disponibilă pentru toți invitații, asigurând confort și accesibilitate maximă.
+                  </p>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="grid grid-cols-1 gap-4">
+                  <!-- Supraveghere video -->
+                  <div class="flex items-center gap-4 p-4 bg-white/60 backdrop-blur-sm rounded-xl border border-gray-200 hover:bg-white/80 hover:shadow-md transition-all duration-300">
+                    <div class="w-12 h-12 bg-gradient-to-br from-royal-blue to-royal-blue-dark rounded-lg flex items-center justify-center flex-shrink-0 shadow-md">
+                      <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                    </div>
+                    <div class="flex-1">
+                      <h4 class="font-semibold text-gray-900 mb-1">Supraveghere video</h4>
+                      <p class="text-sm text-gray-600">Siguranță maximă pentru toți invitații și vehiculele lor</p>
+                    </div>
+                  </div>
+
+                  <!-- Parcare proprie -->
+                  <div class="flex items-center gap-4 p-4 bg-white/60 backdrop-blur-sm rounded-xl border border-gray-200 hover:bg-white/80 hover:shadow-md transition-all duration-300">
+                    <div class="w-12 h-12 bg-gradient-to-br from-gold to-gold-light rounded-lg flex items-center justify-center flex-shrink-0 shadow-md">
+                      <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                      </svg>
+                    </div>
+                    <div class="flex-1">
+                      <h4 class="font-semibold text-gray-900 mb-1">Parcare proprie</h4>
+                      <p class="text-sm text-gray-600">Spațiu dedicat exclusiv pentru invitații Odissea Events Hall</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding bg-gradient-to-br from-royal-blue via-royal-blue-dark to-royal-blue-darker text-white relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gold rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-gold-light rounded-full blur-3xl"></div>
+      </div>
+      <div class="container-custom relative z-10">
+        <div class="max-w-3xl mx-auto text-center reveal">
+          <h2 class="text-3xl md:text-4xl font-sans font-normal mb-6 text-white">
+            Gata să transformăm evenimentul tău într-o experiență memorabilă?
+          </h2>
+          <p class="text-xl text-gray-200 mb-8">
+            Contactează-ne astăzi pentru o consultație personalizată și descoperă de ce suntem cea mai apreciată sală de evenimente din Sibiu.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/contact/" class="btn-secondary inline-flex items-center justify-center gap-2 group">
+              <span>Programează vizionare</span>
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/40748810637?text=Bună!%20Aș%20dori%20să%20aflu%20mai%20multe%20despre%20Odissea%20Events%20Hall."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-2.5 rounded-lg font-semibold transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-royal-blue relative overflow-hidden inline-flex items-center justify-center gap-2 group bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 hover:bg-white/20 hover:border-white/50"
+              style="color: white !important; min-width: 180px; font-size: 0.9375rem;"
+            >
+              <span style="color: white !important;">Contactează-ne pe WhatsApp</span>
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24" style="color: white !important;">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Media Appearances Section -->
+    <section class="section-padding bg-white">
+      <div class="container-custom">
+        <div class="text-center mb-16 reveal">
+          <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-royal-blue to-royal-blue-dark rounded-2xl mb-6 shadow-lg">
+            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+            </svg>
+          </div>
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-sans font-bold mb-4 gradient-text">
+            Apariții în presă și mediul online
+          </h2>
+          <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+            Descoperă ce scriu despre noi în presă și în mediul online
+          </p>
+        </div>
+
+        <!-- Card apariție Tribuna -->
+        <div class="max-w-4xl mx-auto reveal">
+          <a
+            href="https://www.tribuna.ro/odissea-intre-bucurie-si-responsabilitate-initiativa-care-apropie-oamenii-la-targul-de-craciun-sibiu/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group block bg-white rounded-3xl p-8 md:p-10 shadow-lg border border-gray-100 hover:shadow-xl hover:border-royal-blue/20 transition-all duration-300"
+          >
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+              <div class="flex-shrink-0 w-24 h-24 md:w-28 md:h-28 flex items-center justify-center bg-gray-50 rounded-2xl p-4 group-hover:bg-royal-blue/5 transition-colors duration-300">
+                <img
+                  src="/images/logos/logo-tribuna.svg"
+                  alt="Tribuna"
+                  class="w-full h-full object-contain"
+                  loading="lazy"
+                />
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="text-xl md:text-2xl font-semibold text-royal-blue mb-2 group-hover:text-royal-blue-dark transition-colors">
+                  Tribuna
+                </h3>
+                <p class="text-gray-600 mb-4 leading-relaxed">
+                  Odissea între bucurie și responsabilitate – inițiativa care aduce oamenii la Targul de Crăciun din Sibiu. Cum transformăm evenimentele în momente de conexiune și emoție pentru comunitate.
+                </p>
+                <span class="inline-flex items-center gap-2 text-royal-blue font-semibold group-hover:text-gold transition-colors">
+                  Vezi articolul
+                  <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <BackToTop />
+  <WhatsAppSticky />
+</BaseLayout>
+
+<style>
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    if (typeof window === 'undefined') return;
+
+    const reveals = document.querySelectorAll('.reveal');
+    
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    reveals.forEach((reveal) => {
+      revealObserver.observe(reveal);
+    });
+  })();
+</script>

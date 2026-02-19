@@ -1,0 +1,437 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
+import WhatsAppSticky from '../components/WhatsAppSticky.astro';
+import { generateLocalBusinessSchema } from '../utils/schema';
+
+const categories = [
+  { id: 'toate', label: 'Toate' },
+  { id: 'nunta', label: 'Nuntă' },
+  { id: 'cununie', label: 'Cununie' },
+  { id: 'botez', label: 'Botez' },
+  { id: 'petrecere', label: 'Petrecere' },
+  { id: 'sala', label: 'Sală' },
+  { id: 'meniuri', label: 'Meniuri' },
+  { id: 'gradina', label: 'Grădină' },
+  { id: 'alte-evenimente', label: 'Alte Evenimente' }
+];
+
+// Gallery images organized by category with alt text
+const galleryImages = [
+  // Nuntă
+  { src: '/images/gallery/nunta-001.webp', category: 'nunta', alt: 'Nuntă la Odissea Events Hall - decor elegant și atmosferă magică' },
+  { src: '/images/gallery/nunta-01.webp', category: 'nunta', alt: 'Nuntă Odissea - momente speciale de neuitat' },
+  { src: '/images/gallery/nunta-1.webp', category: 'nunta', alt: 'Nuntă la Odissea Events Hall - decor și atmosferă premium' },
+  { src: '/images/gallery/nunta-10.webp', category: 'nunta', alt: 'Nuntă Odissea - ring de dans și decor elegant' },
+  { src: '/images/gallery/nunta-11.webp', category: 'nunta', alt: 'Nuntă la Odissea - momente de bucurie și eleganță' },
+  { src: '/images/gallery/nunta-12.webp', category: 'nunta', alt: 'Nuntă Odissea Events Hall - decor personalizat și atmosferă festivă' },
+  { src: '/images/gallery/nunta-13.webp', category: 'nunta', alt: 'Nuntă la Odissea - sală elegantă și decor deosebit' },
+  { src: '/images/gallery/nunta-16.webp', category: 'nunta', alt: 'Nuntă Odissea Events Hall - atmosferă magică și decor premium' },
+  { src: '/images/gallery/nunta-18.webp', category: 'nunta', alt: 'Nuntă la Odissea - momente speciale și decor elegant' },
+  { src: '/images/gallery/nunta-19.webp', category: 'nunta', alt: 'Nuntă Odissea Events Hall - ring de dans și atmosferă festivă' },
+  { src: '/images/gallery/nunta-2.webp', category: 'nunta', alt: 'Nuntă la Odissea - decor personalizat și eleganță' },
+  { src: '/images/gallery/nunta-27.webp', category: 'nunta', alt: 'Nuntă Odissea Events Hall - sală elegantă și decor deosebit' },
+  { src: '/images/gallery/nunta-3.webp', category: 'nunta', alt: 'Nuntă la Odissea - momente de bucurie și atmosferă magică' },
+  { src: '/images/gallery/nunta-4.webp', category: 'nunta', alt: 'Nuntă Odissea Events Hall - decor elegant și ring de dans' },
+  { src: '/images/gallery/nunta-5.webp', category: 'nunta', alt: 'Nuntă la Odissea - sală premium și decor personalizat' },
+  { src: '/images/gallery/nunta-6.webp', category: 'nunta', alt: 'Nuntă Odissea Events Hall - atmosferă festivă și decor elegant' },
+  { src: '/images/gallery/nunta-7.webp', category: 'nunta', alt: 'Nuntă la Odissea - momente speciale și eleganță' },
+  { src: '/images/gallery/nunta-8.webp', category: 'nunta', alt: 'Nuntă Odissea Events Hall - decor deosebit și atmosferă magică' },
+  { src: '/images/gallery/nunta-9.webp', category: 'nunta', alt: 'Nuntă la Odissea - ring de dans și decor premium' },
+  
+  // Cununie
+  { src: '/images/gallery/cununie-012.webp', category: 'cununie', alt: 'Cununie civilă la Odissea Events Hall - grădină exterioară elegantă' },
+  { src: '/images/gallery/cununie-1.webp', category: 'cununie', alt: 'Cununie la Odissea - grădină exterioară cu vedere la munți' },
+  { src: '/images/gallery/cununie-10.webp', category: 'cununie', alt: 'Cununie civilă Odissea Events Hall - pergole amenajate și decor natural' },
+  { src: '/images/gallery/cununie-11.webp', category: 'cununie', alt: 'Cununie la Odissea - grădină exterioară și atmosferă romantică' },
+  { src: '/images/gallery/cununie-12.webp', category: 'cununie', alt: 'Cununie civilă Odissea - decor elegant în natură' },
+  { src: '/images/gallery/cununie-13.webp', category: 'cununie', alt: 'Cununie la Odissea Events Hall - grădină exterioară unică' },
+  { src: '/images/gallery/cununie-14.webp', category: 'cununie', alt: 'Cununie civilă Odissea - pergole și decor natural' },
+  { src: '/images/gallery/cununie-16.webp', category: 'cununie', alt: 'Cununie la Odissea Events Hall - momente speciale în grădină' },
+  { src: '/images/gallery/cununie-17.webp', category: 'cununie', alt: 'Cununie civilă Odissea - grădină exterioară elegantă' },
+  { src: '/images/gallery/cununie-18.webp', category: 'cununie', alt: 'Cununie la Odissea - decor romantic și atmosferă magică' },
+  { src: '/images/gallery/cununie-19.webp', category: 'cununie', alt: 'Cununie civilă Odissea Events Hall - grădină cu vedere la munți' },
+  { src: '/images/gallery/cununie-2.webp', category: 'cununie', alt: 'Cununie la Odissea - pergole amenajate și decor natural' },
+  { src: '/images/gallery/cununie-4.webp', category: 'cununie', alt: 'Cununie civilă Odissea Events Hall - grădină exterioară premium' },
+  { src: '/images/gallery/cununie-5.webp', category: 'cununie', alt: 'Cununie la Odissea - decor elegant în natură' },
+  { src: '/images/gallery/cununie-7.webp', category: 'cununie', alt: 'Cununie civilă Odissea - momente speciale în grădină' },
+  { src: '/images/gallery/cununie-8.webp', category: 'cununie', alt: 'Cununie la Odissea Events Hall - grădină exterioară unică' },
+  { src: '/images/gallery/cununie-9.webp', category: 'cununie', alt: 'Cununie civilă Odissea - pergole și decor romantic' },
+  { src: '/images/gallery/cununie.webp', category: 'cununie', alt: 'Cununie la Odissea - grădină exterioară elegantă' },
+  
+  // Grădină
+  { src: '/images/gallery/gradina-001.webp', category: 'gradina', alt: 'Grădină exterioară Odissea Events Hall - pergole amenajate și decor natural' },
+  { src: '/images/gallery/gradina-002.webp', category: 'gradina', alt: 'Grădină Odissea - spațiu pentru evenimente în aer liber' },
+  { src: '/images/gallery/gradina-003.webp', category: 'gradina', alt: 'Grădină exterioară Odissea Events Hall - canapele exterioare și zone de socializare' },
+  { src: '/images/gallery/gradina-01.webp', category: 'gradina', alt: 'Grădină Odissea - decor natural și atmosferă magică' },
+  { src: '/images/gallery/gradina-1.webp', category: 'gradina', alt: 'Grădină exterioară Odissea Events Hall - pergole elegante' },
+  { src: '/images/gallery/gradina-10.webp', category: 'gradina', alt: 'Grădină Odissea - spațiu pentru cununii și petreceri în aer liber' },
+  { src: '/images/gallery/gradina-11.webp', category: 'gradina', alt: 'Grădină exterioară Odissea Events Hall - decor natural și eleganță' },
+  { src: '/images/gallery/gradina-12.webp', category: 'gradina', alt: 'Grădină Odissea - pergole amenajate cu vedere la munți' },
+  { src: '/images/gallery/gradina-13.webp', category: 'gradina', alt: 'Grădină exterioară Odissea Events Hall - canapele exterioare și zone de socializare' },
+  { src: '/images/gallery/gradina-14.webp', category: 'gradina', alt: 'Grădină Odissea - decor natural și atmosferă festivă' },
+  { src: '/images/gallery/gradina-15.webp', category: 'gradina', alt: 'Grădină exterioară Odissea Events Hall - spațiu pentru evenimente în natură' },
+  { src: '/images/gallery/gradina-17.webp', category: 'gradina', alt: 'Grădină Odissea - pergole elegante și decor premium' },
+  { src: '/images/gallery/gradina-18.webp', category: 'gradina', alt: 'Grădină exterioară Odissea Events Hall - canapele exterioare și atmosferă magică' },
+  { src: '/images/gallery/gradina-2.webp', category: 'gradina', alt: 'Grădină Odissea - decor natural și eleganță' },
+  { src: '/images/gallery/gradina-22.webp', category: 'gradina', alt: 'Grădină exterioară Odissea Events Hall - spațiu pentru cununii' },
+  { src: '/images/gallery/gradina-23.webp', category: 'gradina', alt: 'Grădină Odissea - pergole amenajate și decor romantic' },
+  { src: '/images/gallery/gradina-25.webp', category: 'gradina', alt: 'Grădină exterioară Odissea Events Hall - canapele exterioare și zone de socializare' },
+  { src: '/images/gallery/gradina-29.webp', category: 'gradina', alt: 'Grădină Odissea - decor natural și atmosferă festivă' },
+  { src: '/images/gallery/gradina-3.webp', category: 'gradina', alt: 'Grădină exterioară Odissea Events Hall - pergole elegante' },
+  { src: '/images/gallery/gradina-31.webp', category: 'gradina', alt: 'Grădină Odissea - spațiu pentru evenimente în aer liber' },
+  { src: '/images/gallery/gradina-32.webp', category: 'gradina', alt: 'Grădină exterioară Odissea Events Hall - decor natural și eleganță' },
+  { src: '/images/gallery/gradina-33.webp', category: 'gradina', alt: 'Grădină Odissea - pergole amenajate cu vedere la munți' },
+  { src: '/images/gallery/gradina-36.webp', category: 'gradina', alt: 'Grădină exterioară Odissea Events Hall - canapele exterioare și atmosferă magică' },
+  { src: '/images/gallery/gradina-37.webp', category: 'gradina', alt: 'Grădină Odissea - decor natural și decor premium' },
+  { src: '/images/gallery/gradina-4.webp', category: 'gradina', alt: 'Grădină exterioară Odissea Events Hall - spațiu pentru cununii și petreceri' },
+  { src: '/images/gallery/gradina-5.webp', category: 'gradina', alt: 'Grădină Odissea - pergole elegante și decor romantic' },
+  { src: '/images/gallery/gradina-6.webp', category: 'gradina', alt: 'Grădină exterioară Odissea Events Hall - canapele exterioare și zone de socializare' },
+  { src: '/images/gallery/gradina-7.webp', category: 'gradina', alt: 'Grădină Odissea - decor natural și atmosferă festivă' },
+  { src: '/images/gallery/gradina-8.webp', category: 'gradina', alt: 'Grădină exterioară Odissea Events Hall - pergole amenajate' },
+  { src: '/images/gallery/gradina-9.webp', category: 'gradina', alt: 'Grădină Odissea - spațiu pentru evenimente în natură' },
+  { src: '/images/gallery/gradina.webp', category: 'gradina', alt: 'Grădină exterioară Odissea Events Hall - decor elegant și atmosferă magică' },
+  
+  // Meniuri
+  { src: '/images/gallery/meniuri-0.webp', category: 'meniuri', alt: 'Meniu Odissea Events Hall - preparate fine dining și prezentare elegantă' },
+  { src: '/images/gallery/meniuri-01.webp', category: 'meniuri', alt: 'Meniu Odissea - preparate premium și decor deosebit' },
+  { src: '/images/gallery/meniuri-03.webp', category: 'meniuri', alt: 'Meniu Odissea Events Hall - prezentare elegantă și preparate delicioase' },
+  { src: '/images/gallery/meniuri-04-banchet.webp', category: 'meniuri', alt: 'Meniu banchet Odissea - preparate fine dining și servire elegantă' },
+  { src: '/images/gallery/meniuri-05-banchet.webp', category: 'meniuri', alt: 'Meniu banchet Odissea Events Hall - prezentare premium și preparate delicioase' },
+  { src: '/images/gallery/meniuri-06-banchet.webp', category: 'meniuri', alt: 'Meniu banchet Odissea - decor elegant și preparate fine dining' },
+  { src: '/images/gallery/meniuri-1.webp', category: 'meniuri', alt: 'Meniu Odissea Events Hall - preparate premium și servire deosebită' },
+  { src: '/images/gallery/meniuri-10.webp', category: 'meniuri', alt: 'Meniu Odissea - prezentare elegantă și preparate delicioase' },
+  { src: '/images/gallery/meniuri-11.webp', category: 'meniuri', alt: 'Meniu Odissea Events Hall - decor deosebit și preparate fine dining' },
+  { src: '/images/gallery/meniuri-12.webp', category: 'meniuri', alt: 'Meniu Odissea - preparate premium și servire elegantă' },
+  { src: '/images/gallery/meniuri-13.webp', category: 'meniuri', alt: 'Meniu Odissea Events Hall - prezentare elegantă și preparate delicioase' },
+  { src: '/images/gallery/meniuri-14.webp', category: 'meniuri', alt: 'Meniu Odissea - decor premium și preparate fine dining' },
+  { src: '/images/gallery/meniuri-15.webp', category: 'meniuri', alt: 'Meniu Odissea Events Hall - servire elegantă și preparate deosebite' },
+  { src: '/images/gallery/meniuri-16.webp', category: 'meniuri', alt: 'Meniu Odissea - preparate premium și prezentare elegantă' },
+  { src: '/images/gallery/meniuri-17.webp', category: 'meniuri', alt: 'Meniu Odissea Events Hall - decor deosebit și preparate delicioase' },
+  { src: '/images/gallery/meniuri-18.webp', category: 'meniuri', alt: 'Meniu Odissea - preparate fine dining și servire elegantă' },
+  { src: '/images/gallery/meniuri-20.webp', category: 'meniuri', alt: 'Meniu Odissea Events Hall - prezentare premium și preparate deosebite' },
+  { src: '/images/gallery/meniuri-21.webp', category: 'meniuri', alt: 'Meniu Odissea - decor elegant și preparate fine dining' },
+  { src: '/images/gallery/meniuri-22.webp', category: 'meniuri', alt: 'Meniu Odissea Events Hall - servire elegantă și preparate premium' },
+  { src: '/images/gallery/meniuri-23.webp', category: 'meniuri', alt: 'Meniu Odissea - preparate delicioase și prezentare elegantă' },
+  { src: '/images/gallery/meniuri-3.webp', category: 'meniuri', alt: 'Meniu Odissea Events Hall - decor premium și preparate fine dining' },
+  { src: '/images/gallery/meniuri-301.webp', category: 'meniuri', alt: 'Meniu Odissea - servire elegantă și preparate deosebite' },
+  { src: '/images/gallery/meniuri-4.webp', category: 'meniuri', alt: 'Meniu Odissea Events Hall - prezentare elegantă și preparate premium' },
+  { src: '/images/gallery/meniuri-41.webp', category: 'meniuri', alt: 'Meniu Odissea - decor deosebit și preparate delicioase' },
+  { src: '/images/gallery/meniuri-5.webp', category: 'meniuri', alt: 'Meniu Odissea Events Hall - preparate fine dining și servire elegantă' },
+  { src: '/images/gallery/meniuri-6.webp', category: 'meniuri', alt: 'Meniu Odissea - prezentare premium și preparate deosebite' },
+  { src: '/images/gallery/meniuri-7.webp', category: 'meniuri', alt: 'Meniu Odissea Events Hall - decor elegant și preparate delicioase' },
+  { src: '/images/gallery/meniuri-8.webp', category: 'meniuri', alt: 'Meniu Odissea - servire elegantă și preparate fine dining' },
+  { src: '/images/gallery/meniuri-9.webp', category: 'meniuri', alt: 'Meniu Odissea Events Hall - preparate premium și prezentare elegantă' },
+  { src: '/images/gallery/meniuri.webp', category: 'meniuri', alt: 'Meniu Odissea - decor deosebit și preparate delicioase' },
+  
+  // Sală
+  { src: '/images/gallery/sala-0.webp', category: 'sala', alt: 'Sală Odissea Events Hall - spațiu modern de 600mp fără stâlpi intermediari' },
+  { src: '/images/gallery/sala-003.webp', category: 'sala', alt: 'Sală Odissea - capacitate 330 persoane și design elegant' },
+  { src: '/images/gallery/sala-01.webp', category: 'sala', alt: 'Sală Odissea Events Hall - ring de dans 100mp și decor premium' },
+  { src: '/images/gallery/sala-013.webp', category: 'sala', alt: 'Sală Odissea - spațiu modern și atmosferă elegantă' },
+  { src: '/images/gallery/sala-014.webp', category: 'sala', alt: 'Sală Odissea Events Hall - design deosebit și capacitate mare' },
+  { src: '/images/gallery/sala-02.webp', category: 'sala', alt: 'Sală Odissea - ring de dans și decor elegant' },
+  { src: '/images/gallery/sala-04.webp', category: 'sala', alt: 'Sală Odissea Events Hall - spațiu premium și atmosferă magică' },
+  { src: '/images/gallery/sala-05.webp', category: 'sala', alt: 'Sală Odissea - design modern și decor deosebit' },
+  { src: '/images/gallery/sala-06.webp', category: 'sala', alt: 'Sală Odissea Events Hall - capacitate 330 persoane și eleganță' },
+  { src: '/images/gallery/sala-07.webp', category: 'sala', alt: 'Sală Odissea - ring de dans 100mp și decor premium' },
+  { src: '/images/gallery/sala-1.webp', category: 'sala', alt: 'Sală Odissea Events Hall - spațiu modern fără stâlpi intermediari' },
+  { src: '/images/gallery/sala-10.webp', category: 'sala', alt: 'Sală Odissea - design elegant și atmosferă festivă' },
+  { src: '/images/gallery/sala-13.webp', category: 'sala', alt: 'Sală Odissea Events Hall - decor deosebit și capacitate mare' },
+  { src: '/images/gallery/sala-212.webp', category: 'sala', alt: 'Sală Odissea - ring de dans și decor elegant' },
+  { src: '/images/gallery/sala-3.webp', category: 'sala', alt: 'Sală Odissea Events Hall - spațiu premium și design modern' },
+  { src: '/images/gallery/sala-31.webp', category: 'sala', alt: 'Sală Odissea - decor elegant și atmosferă magică' },
+  
+  // Petrecere
+  { src: '/images/gallery/petrecere-1.webp', category: 'petrecere', alt: 'Petrecere la Odissea Events Hall - atmosferă festivă și decor elegant' },
+  { src: '/images/gallery/petrecere-11.webp', category: 'petrecere', alt: 'Petrecere Odissea - momente de bucurie și eleganță' },
+  { src: '/images/gallery/petrecere-17.webp', category: 'petrecere', alt: 'Petrecere la Odissea Events Hall - decor premium și atmosferă magică' },
+  { src: '/images/gallery/petrecere-2.webp', category: 'petrecere', alt: 'Petrecere Odissea - ring de dans și decor elegant' },
+  { src: '/images/gallery/petrecere-3.webp', category: 'petrecere', alt: 'Petrecere la Odissea Events Hall - momente speciale și atmosferă festivă' },
+  { src: '/images/gallery/petrecere.webp', category: 'petrecere', alt: 'Petrecere Odissea - decor deosebit și eleganță' },
+  
+  // Alte Evenimente
+  { src: '/images/gallery/alte-evenimente-club-edition-1.webp', category: 'alte-evenimente', alt: 'Odissea Club Edition - canapele proprii integrate și design deosebit' },
+  { src: '/images/gallery/alte-evenimente-club-edition-2.webp', category: 'alte-evenimente', alt: 'Club Edition Odissea Events Hall - atmosferă premium și decor elegant' },
+  { src: '/images/gallery/alte-evenimente-club-edition-3.webp', category: 'alte-evenimente', alt: 'Odissea Club Edition - design modern și canapele proprii' },
+  { src: '/images/gallery/alte-evenimente-club-edition.webp', category: 'alte-evenimente', alt: 'Club Edition Odissea Events Hall - decor deosebit și atmosferă magică' },
+  { src: '/images/gallery/alte-evenimente-corporate.webp', category: 'alte-evenimente', alt: 'Eveniment corporate la Odissea Events Hall - spațiu profesional și elegant' },
+  { src: '/images/gallery/alte-evenimente-dansatori.webp', category: 'alte-evenimente', alt: 'Eveniment cu dansatori la Odissea - reprezentație artistică și decor elegant' },
+  { src: '/images/gallery/alte-evenimente-retro-2.webp', category: 'alte-evenimente', alt: 'Eveniment retro la Odissea Events Hall - atmosferă vintage și decor deosebit' },
+  { src: '/images/gallery/alte-evenimente-retro-3.webp', category: 'alte-evenimente', alt: 'Eveniment retro Odissea - decor vintage și atmosferă magică' },
+  { src: '/images/gallery/alte-evenimente-retro-4.webp', category: 'alte-evenimente', alt: 'Eveniment retro la Odissea Events Hall - momente speciale și decor elegant' },
+  { src: '/images/gallery/alte-evenimente-retro-5.webp', category: 'alte-evenimente', alt: 'Eveniment retro Odissea - atmosferă vintage și eleganță' },
+  { src: '/images/gallery/alte-evenimente-retro-6.webp', category: 'alte-evenimente', alt: 'Eveniment retro la Odissea Events Hall - decor deosebit și atmosferă festivă' },
+  { src: '/images/gallery/alte-evenimente-retro.webp', category: 'alte-evenimente', alt: 'Eveniment retro Odissea - design vintage și decor elegant' },
+  { src: '/images/gallery/alte-evenimente-revelion.webp', category: 'alte-evenimente', alt: 'Revelion la Odissea Events Hall - petrecere de anul nou și atmosferă magică' },
+  { src: '/images/gallery/alte-evenimente-revelion01.webp', category: 'alte-evenimente', alt: 'Revelion Odissea - momente speciale și decor festiv' },
+  { src: '/images/gallery/alte-evenimente.webp', category: 'alte-evenimente', alt: 'Eveniment special la Odissea Events Hall - decor elegant și atmosferă premium' }
+];
+
+// Single structured data: CollectionPage + link to site Organization (no per-image JSON-LD)
+const organizationSchema = generateLocalBusinessSchema();
+const collectionPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Galerie | Odissea Events Hall',
+  description: 'Galerie foto Odissea Events Hall: imagini din evenimente, meniuri, decoruri și locație.',
+  url: 'https://odissea-events.ro/galerie/',
+  mainEntity: {
+    '@id': 'https://odissea-events.ro/#organization'
+  }
+};
+---
+
+<BaseLayout
+  title="Galerie foto evenimente | Odissea Events Hall"
+  description="Galerie foto cu nunți și evenimente organizate la Odissea Events Hall Sibiu. Descoperă ringul de dans de 100 mp, grădina exterioară și decorurile elegante."
+  canonical="/galerie/"
+  ogImage="/images/opengraph.webp"
+  ogType="website"
+>
+  <Navbar />
+  <main class="pt-20">
+    <section class="section-padding bg-gradient-to-b from-white to-royal-white-light">
+      <div class="container-custom">
+        <div class="text-center mb-12">
+          <h1 class="text-4xl md:text-5xl font-sans font-normal mb-4 text-royal-blue">
+            Galerie
+          </h1>
+          <p class="text-xl text-gray-700 max-w-3xl mx-auto">
+            Descoperă atmosfera Odissea Events Hall prin imagini din evenimentele noastre, meniuri și spațiile noastre.
+          </p>
+        </div>
+
+        <!-- Filters -->
+        <div class="mb-10 md:mb-12">
+          <div class="flex flex-wrap justify-center gap-3 md:gap-4" id="gallery-filters" role="tablist">
+            {categories.map((category) => (
+              <button
+                class={`filter-btn px-5 py-2.5 md:px-6 md:py-3 rounded-lg text-sm md:text-base font-semibold transition-all duration-300 ${
+                  category.id === 'toate'
+                    ? 'bg-royal-blue text-white shadow-lg'
+                    : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-200 hover:border-royal-blue/30 hover:text-royal-blue'
+                }`}
+                data-category={category.id}
+                role="tab"
+                aria-selected={category.id === 'toate' ? 'true' : 'false'}
+                aria-controls={`gallery-${category.id}`}
+              >
+                {category.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Gallery Masonry -->
+        <div class="masonry-container" id="gallery-grid">
+          {galleryImages.map((image, index) => (
+            <div
+              class="gallery-item group cursor-pointer overflow-hidden rounded-xl bg-white shadow-md hover:shadow-xl transition-all duration-500"
+              data-category={image.category}
+            >
+              <div class="gallery-image-wrapper relative overflow-hidden">
+                <img 
+                  src={image.src} 
+                  alt={image.alt}
+                  class="w-full h-auto object-cover"
+                  loading="lazy"
+                  decoding="async"
+                  width="800"
+                  height="600"
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-16">
+          <div class="text-6xl mb-4">🔍</div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">Nu s-au găsit imagini</h3>
+          <p class="text-gray-600">Încearcă alt filtru pentru a vedea mai multe imagini.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <BackToTop />
+  <WhatsAppSticky />
+  
+  <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(collectionPageSchema)} />
+</BaseLayout>
+
+<style>
+  .masonry-container {
+    column-count: 1;
+    column-gap: 0.75rem;
+    column-fill: balance;
+  }
+
+  @media (min-width: 640px) {
+    .masonry-container {
+      column-count: 2;
+      column-gap: 0.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .masonry-container {
+      column-count: 3;
+      column-gap: 0.75rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .masonry-container {
+      column-count: 4;
+      column-gap: 1rem;
+    }
+  }
+
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 0.75rem;
+    animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  @media (min-width: 1280px) {
+    .gallery-item {
+      margin-bottom: 1rem;
+    }
+  }
+
+  .gallery-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .gallery-item.hidden {
+    display: none;
+  }
+
+  .gallery-image-wrapper {
+    width: 100%;
+  }
+
+  .gallery-image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .filter-btn.active {
+    background: #1e3a8a;
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+  }
+
+  .filter-btn:not(.active):hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-item,
+    .filter-btn {
+      animation: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    if (typeof window === 'undefined') return;
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      const emptyState = document.getElementById('empty-state');
+      const galleryGrid = document.getElementById('gallery-grid');
+
+      // Initialize - show all items
+      galleryItems.forEach((item, index) => {
+        setTimeout(() => {
+          item.classList.add('visible');
+        }, index * 50);
+      });
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const selectedCategory = this.getAttribute('data-category');
+
+          // Update active state
+          filterButtons.forEach(btn => {
+            btn.classList.remove('active');
+            btn.setAttribute('aria-selected', 'false');
+            if (btn === this) {
+              btn.classList.add('active');
+              btn.setAttribute('aria-selected', 'true');
+            } else {
+              btn.classList.remove('bg-royal-blue', 'text-white', 'shadow-lg');
+              btn.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+            }
+          });
+
+          // Update clicked button styles
+          this.classList.add('active');
+          this.classList.remove('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+          this.classList.add('bg-royal-blue', 'text-white', 'shadow-lg');
+
+          // Filter items
+          let visibleCount = 0;
+          galleryItems.forEach((item, index) => {
+            const itemCategory = item.getAttribute('data-category');
+            const shouldShow = selectedCategory === 'toate' || itemCategory === selectedCategory;
+
+            if (shouldShow) {
+              item.classList.remove('hidden');
+              setTimeout(() => {
+                item.classList.add('visible');
+              }, index * 30);
+              visibleCount++;
+            } else {
+              item.classList.remove('visible');
+              setTimeout(() => {
+                item.classList.add('hidden');
+              }, 100);
+            }
+          });
+
+          // Show/hide empty state
+          if (visibleCount === 0) {
+            emptyState?.classList.remove('hidden');
+            galleryGrid?.classList.add('hidden');
+          } else {
+            emptyState?.classList.add('hidden');
+            galleryGrid?.classList.remove('hidden');
+          }
+        });
+      });
+
+      // Set initial active state
+      const allButton = document.querySelector('.filter-btn[data-category="toate"]');
+      if (allButton) {
+        allButton.classList.add('active');
+      }
+    });
+  })();
+</script>

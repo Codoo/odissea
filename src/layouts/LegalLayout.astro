@@ -1,0 +1,260 @@
+---
+import '../styles/global.css';
+import '../styles/animations.css';
+import { generateSEOTags } from '../utils/seo';
+import { generateLocalBusinessSchema } from '../utils/schema';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
+import WhatsAppSticky from '../components/WhatsAppSticky.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  currentPage: string;
+}
+
+const { title, description, canonical, currentPage } = Astro.props;
+
+const seo = generateSEOTags({
+  title,
+  description,
+  canonical,
+  ogImage: '/images/opengraph.webp',
+  ogType: 'website',
+  noindex: false
+});
+
+const localBusinessSchema = generateLocalBusinessSchema();
+const siteUrl = 'https://odissea-events.ro';
+const currentUrl = `${siteUrl}${canonical}`;
+
+const legalPages = [
+  { slug: 'termeni-conditii', title: 'Termeni și Condiții', icon: '📋' },
+  { slug: 'politica-confidentialitate', title: 'Politica de Confidențialitate', icon: '🔒' },
+  { slug: 'politica-cookies', title: 'Politica de Cookies', icon: '🍪' },
+  { slug: 'gdpr', title: 'GDPR', icon: '🛡️' },
+];
+---
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- Non-blocking CSS loader - converts blocking stylesheets to async -->
+    <script is:inline>
+      (function() {
+        function makeCSSNonBlocking() {
+          var links = document.querySelectorAll('link[rel="stylesheet"]:not([data-nonblocking])');
+          links.forEach(function(link) {
+            var href = link.href || link.getAttribute('href');
+            if (href && (href.includes('/_astro/') || href.includes('.css'))) {
+              link.setAttribute('data-nonblocking', 'true');
+              link.media = 'print';
+              link.onload = function() { this.media = 'all'; };
+              setTimeout(function() {
+                if (link.media === 'print') link.media = 'all';
+              }, 100);
+            }
+          });
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', makeCSSNonBlocking);
+        } else {
+          makeCSSNonBlocking();
+        }
+        setTimeout(makeCSSNonBlocking, 0);
+      })();
+    </script>
+    
+    <!-- Primary Meta Tags -->
+    <title>{seo.title}</title>
+    <meta name="title" content={seo.title} />
+    <meta name="description" content={seo.description} />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/webp" href="/favicon.webp" />
+    <link rel="canonical" href={currentUrl} />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={currentUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={seo.ogImage} />
+    <meta property="og:image:secure_url" content={seo.ogImage} />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={seo.title} />
+    <meta property="og:locale" content="ro_RO" />
+    <meta property="og:site_name" content="Odissea Events Hall" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={seo.title} />
+    <meta name="twitter:description" content={seo.description} />
+    <meta name="twitter:image" content={seo.ogImage} />
+    
+    <!-- Preconnect for external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    
+    <!-- Preload above-the-fold font; font-display: swap in /fonts/font.css -->
+    <link rel="preload" href="/fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+  </head>
+  <body>
+    <Navbar />
+    <main class="pt-20 min-h-screen bg-white">
+      <!-- Hero Section -->
+      <section class="border-b border-gray-200 bg-white">
+        <div class="container-custom py-12 md:py-16">
+          <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-sans text-royal-blue mb-4">
+              {legalPages.find(p => p.slug === currentPage)?.title || 'Pagini Legale'}
+            </h1>
+            <p class="text-lg text-gray-600">
+              Informații legale și politici pentru serviciile Odissea Events Hall
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Content Section -->
+      <section class="section-padding bg-gray-50">
+        <div class="container-custom">
+          <div class="flex flex-col lg:flex-row gap-12">
+            <!-- Sidebar -->
+            <aside class="lg:w-64 flex-shrink-0">
+              <div class="sticky top-24 space-y-6">
+                <!-- Legal Pages Navigation -->
+                <div class="bg-white rounded-lg border border-gray-200 p-5">
+                  <h3 class="text-xs font-sans font-normal text-gray-500 uppercase tracking-wider mb-4">
+                    Pagini Legale
+                  </h3>
+                  <nav class="space-y-1">
+                    {legalPages.map((page) => (
+                      <a
+                        href={`/${page.slug}/`}
+                        class={`flex items-center gap-2 px-3 py-2 rounded-md text-sm transition-colors ${
+                          currentPage === page.slug
+                            ? 'bg-royal-blue'
+                            : 'text-gray-700 hover:bg-gray-100'
+                        }`}
+                        style={currentPage === page.slug ? 'color: white !important;' : ''}
+                      >
+                        <span>{page.icon}</span>
+                        <span>{page.title}</span>
+                      </a>
+                    ))}
+                  </nav>
+                </div>
+
+                <!-- Table of Contents -->
+                <div id="table-of-contents" class="bg-white rounded-lg border border-gray-200 p-5">
+                  <h3 class="text-xs font-sans font-normal text-gray-500 uppercase tracking-wider mb-4">
+                    Cuprins
+                  </h3>
+                  <nav id="toc-nav" class="space-y-1">
+                    <!-- Populated by JavaScript -->
+                  </nav>
+                </div>
+
+                <!-- Quick Info -->
+                <div class="bg-royal-blue rounded-lg p-5 text-white">
+                  <h3 class="text-xs font-sans font-normal uppercase tracking-wider mb-3 opacity-90">
+                    Zona Legală
+                  </h3>
+                  <p class="text-sm font-medium mb-1">
+                    Tribunalul și Judecătoria Sibiu
+                  </p>
+                  <p class="text-xs opacity-80 leading-relaxed">
+                    Pentru dispute legale, instanțele competente sunt cele din Sibiu, România.
+                  </p>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Main Content -->
+            <div class="flex-1 min-w-0">
+              <slot />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <Footer />
+    <BackToTop />
+    <WhatsAppSticky />
+    <CookieConsent />
+    
+    <!-- Initialize scroll reveal animations -->
+    <script is:inline>
+      (function() {
+        if (typeof window === 'undefined') return;
+        const observerOptions = {
+          threshold: 0.1,
+          rootMargin: '0px 0px -50px 0px'
+        };
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+        document.addEventListener('DOMContentLoaded', function() {
+          document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<script>
+  (function() {
+    if (typeof window === 'undefined') return;
+    
+    // Generate table of contents from headings
+    const tocNav = document.getElementById('toc-nav');
+    if (!tocNav) return;
+    
+    const headings = document.querySelectorAll('main section[id] h2');
+    headings.forEach((heading) => {
+      const section = heading.closest('section');
+      if (!section || !section.id) return;
+      
+      const link = document.createElement('a');
+      link.href = `#${section.id}`;
+      link.className = 'block px-3 py-2 rounded-md text-sm text-gray-700 hover:bg-gray-100 transition-colors';
+      link.textContent = heading.textContent;
+      
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      
+      tocNav.appendChild(link);
+    });
+  })();
+</script>
+
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+</style>

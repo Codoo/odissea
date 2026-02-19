@@ -1,0 +1,342 @@
+---
+import { initScrollReveal } from '../utils/animations';
+import { getLogoImageDimensions } from '../utils/image';
+
+const currentPath = Astro.url.pathname;
+const isActive = (path: string) => currentPath === path || currentPath.startsWith(path + '/');
+const logoDims = getLogoImageDimensions();
+---
+
+<nav class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-sm shadow-md transition-all duration-500" id="main-navbar">
+  <div class="container-custom">
+    <div class="flex items-center justify-between h-20">
+      <!-- Logo -->
+      <a href="/" class="flex items-center space-x-2 group">
+        <img
+          src="/images/logos/logo-odissea-banner.webp"
+          alt="Odissea Events Hall Logo"
+          class="h-8 md:h-12 w-auto transition-transform duration-300 group-hover:scale-105"
+          width={logoDims.width}
+          height={logoDims.height}
+          sizes={logoDims.sizes}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden lg:flex items-center space-x-8">
+        <a
+          href="/"
+          class={`text-sm font-semibold link-hover ${
+            isActive('/') ? 'text-gold border-b-2 border-gold' : 'text-gray-700'
+          }`}
+        >
+          Acasă
+        </a>
+        
+        <!-- Evenimente Dropdown -->
+        <div class="relative group">
+          <button
+            class="text-sm font-semibold text-royal-blue hover:text-gold transition-colors duration-200 flex items-center space-x-1"
+            aria-expanded="false"
+            aria-haspopup="true"
+            id="events-menu-button"
+          >
+            <span>Evenimente</span>
+            <svg class="w-4 h-4 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div
+            class="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2"
+            role="menu"
+            aria-labelledby="events-menu-button"
+          >
+            <div class="py-2">
+              <a href="/evenimente/nunta-sibiu/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gold/10 hover:text-gold transition-all duration-200 rounded transform hover:translate-x-1">Nuntă</a>
+              <a href="/evenimente/botez-sibiu/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gold/10 hover:text-gold transition-all duration-200 rounded transform hover:translate-x-1">Botez</a>
+              <a href="/evenimente/evenimente-corporate-sibiu/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gold/10 hover:text-gold transition-all duration-200 rounded transform hover:translate-x-1">Corporate</a>
+              <a href="/evenimente/revelion-sibiu/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gold/10 hover:text-gold transition-all duration-200 rounded transform hover:translate-x-1">Revelion</a>
+              <a href="/evenimente/petreceri-sibiu/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gold/10 hover:text-gold transition-all duration-200 rounded transform hover:translate-x-1">Petreceri</a>
+              <a href="/evenimente/club-edition-sibiu/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gold/10 hover:text-gold transition-all duration-200 rounded transform hover:translate-x-1">Club Edition</a>
+              <a href="/evenimente/evenimente-proprii/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gold/10 hover:text-gold transition-all duration-200 rounded transform hover:translate-x-1">Evenimente proprii</a>
+              <a href="/evenimente/evenimente-in-aer-liber-sibiu/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gold/10 hover:text-gold transition-all duration-200 rounded transform hover:translate-x-1">Evenimente în aer liber</a>
+            </div>
+          </div>
+        </div>
+
+        <a
+          href="/pachete-meniuri/"
+          class={`text-sm font-semibold link-hover ${
+            isActive('/pachete-meniuri') ? 'text-gold border-b-2 border-gold' : 'text-gray-700'
+          }`}
+        >
+          Pachete și meniuri
+        </a>
+        <a
+          href="/galerie/"
+          class={`text-sm font-semibold link-hover ${
+            isActive('/galerie') ? 'text-gold border-b-2 border-gold' : 'text-gray-700'
+          }`}
+        >
+          Galerie
+        </a>
+        <a
+          href="/despre-noi/"
+          class={`text-sm font-semibold link-hover ${
+            isActive('/despre-noi') ? 'text-gold border-b-2 border-gold' : 'text-gray-700'
+          }`}
+        >
+          Despre noi
+        </a>
+        <a
+          href="/contact/"
+          class={`text-sm font-semibold link-hover ${
+            isActive('/contact') ? 'text-gold border-b-2 border-gold' : 'text-gray-700'
+          }`}
+        >
+          Contact
+        </a>
+        <a
+          href="/informatii-utile-evenimente-sibiu/"
+          class={`text-sm font-semibold link-hover ${
+            isActive('/informatii-utile-evenimente-sibiu') ? 'text-gold border-b-2 border-gold' : 'text-gray-700'
+          }`}
+        >
+          Informații utile
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        class="lg:hidden p-2 text-gray-700 hover:text-gold hover:bg-gold/10 focus:outline-none focus:ring-2 focus:ring-gold rounded transition-all duration-200 relative w-8 h-8 flex items-center justify-center"
+        aria-label="Meniu"
+        id="mobile-menu-button"
+        aria-expanded="false"
+      >
+        <span class="hamburger-lines">
+          <span class="hamburger-line line-1"></span>
+          <span class="hamburger-line line-2"></span>
+          <span class="hamburger-line line-3"></span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobile-menu"
+      class="lg:hidden hidden pb-4 border-t border-gray-200 mt-4 overflow-hidden"
+    >
+      <div class="flex flex-col space-y-2 pt-4 mobile-menu-content">
+        <a href="/" class="px-4 py-2 text-sm font-semibold text-gray-700 hover:text-gold hover:bg-gold/10 rounded transition-all duration-200 transform hover:translate-x-1">Acasă</a>
+        
+        <!-- Evenimente Dropdown Mobile -->
+        <div class="mobile-dropdown">
+          <button
+            id="mobile-events-button"
+            class="w-full px-4 py-2 text-sm font-semibold text-gray-700 hover:text-gold hover:bg-gold/10 rounded transition-all duration-200 flex items-center justify-between"
+            aria-expanded="false"
+          >
+            <span>Evenimente</span>
+            <svg class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div
+            id="mobile-events-dropdown"
+            class="hidden pl-4 mt-2 space-y-1 max-h-0 overflow-hidden transition-all duration-300 ease-in-out"
+          >
+            <a href="/evenimente/nunta-sibiu/" class="block px-4 py-2 text-sm text-gray-600 hover:text-gold hover:bg-gold/10 rounded transition-all duration-200 transform hover:translate-x-1">Nuntă</a>
+            <a href="/evenimente/botez-sibiu/" class="block px-4 py-2 text-sm text-gray-600 hover:text-gold hover:bg-gold/10 rounded transition-all duration-200 transform hover:translate-x-1">Botez</a>
+            <a href="/evenimente/evenimente-corporate-sibiu/" class="block px-4 py-2 text-sm text-gray-600 hover:text-gold hover:bg-gold/10 rounded transition-all duration-200 transform hover:translate-x-1">Corporate</a>
+            <a href="/evenimente/revelion-sibiu/" class="block px-4 py-2 text-sm text-gray-600 hover:text-gold hover:bg-gold/10 rounded transition-all duration-200 transform hover:translate-x-1">Revelion</a>
+            <a href="/evenimente/petreceri-sibiu/" class="block px-4 py-2 text-sm text-gray-600 hover:text-gold hover:bg-gold/10 rounded transition-all duration-200 transform hover:translate-x-1">Petreceri</a>
+            <a href="/evenimente/club-edition-sibiu/" class="block px-4 py-2 text-sm text-gray-600 hover:text-gold hover:bg-gold/10 rounded transition-all duration-200 transform hover:translate-x-1">Club Edition</a>
+            <a href="/evenimente/evenimente-proprii/" class="block px-4 py-2 text-sm text-gray-600 hover:text-gold hover:bg-gold/10 rounded transition-all duration-200 transform hover:translate-x-1">Evenimente proprii</a>
+            <a href="/evenimente/evenimente-in-aer-liber-sibiu/" class="block px-4 py-2 text-sm text-gray-600 hover:text-gold hover:bg-gold/10 rounded transition-all duration-200 transform hover:translate-x-1">Evenimente în aer liber</a>
+          </div>
+        </div>
+        
+        <a href="/pachete-meniuri/" class="px-4 py-2 text-sm font-semibold text-gray-700 hover:text-gold hover:bg-gold/10 rounded transition-all duration-200 transform hover:translate-x-1">Pachete și meniuri</a>
+        <a href="/galerie/" class="px-4 py-2 text-sm font-semibold text-gray-700 hover:text-gold hover:bg-gold/10 rounded transition-all duration-200 transform hover:translate-x-1">Galerie</a>
+        <a href="/despre-noi/" class="px-4 py-2 text-sm font-semibold text-gray-700 hover:text-gold hover:bg-gold/10 rounded transition-all duration-200 transform hover:translate-x-1">Despre noi</a>
+        <a href="/contact/" class="px-4 py-2 text-sm font-semibold text-gray-700 hover:text-gold hover:bg-gold/10 rounded transition-all duration-200 transform hover:translate-x-1">Contact</a>
+        <a href="/informatii-utile-evenimente-sibiu/" class="px-4 py-2 text-sm font-semibold text-gray-700 hover:text-gold hover:bg-gold/10 rounded transition-all duration-200 transform hover:translate-x-1">Informații utile</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  (function() {
+    if (typeof window === 'undefined') return;
+    
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileEventsButton = document.getElementById('mobile-events-button');
+    const mobileEventsDropdown = document.getElementById('mobile-events-dropdown');
+    
+    if (!mobileMenuButton || !mobileMenu) return;
+
+    // Toggle mobile menu
+    mobileMenuButton.addEventListener('click', () => {
+      const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+      const willExpand = !isExpanded;
+      
+      mobileMenuButton.setAttribute('aria-expanded', String(willExpand));
+      mobileMenuButton.classList.toggle('is-active');
+      
+      if (willExpand) {
+        // Deschide meniul cu animație smooth
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.classList.remove('menu-closed');
+        mobileMenu.classList.add('menu-open');
+        
+        // Animație stagger pentru elementele din meniu
+        const menuItems = mobileMenu.querySelectorAll('.mobile-menu-content > *');
+        menuItems.forEach((item, index) => {
+          item.style.opacity = '0';
+          item.style.transform = 'translateY(-10px)';
+          setTimeout(() => {
+            item.style.transition = `opacity 0.3s ease-out ${index * 0.05}s, transform 0.3s ease-out ${index * 0.05}s`;
+            item.style.opacity = '1';
+            item.style.transform = 'translateY(0)';
+          }, 50);
+        });
+      } else {
+        // Închide meniul cu animație smooth
+        mobileMenu.classList.remove('menu-open');
+        mobileMenu.classList.add('menu-closed');
+        
+        // Animație fade-out pentru elementele din meniu
+        const menuItems = mobileMenu.querySelectorAll('.mobile-menu-content > *');
+        menuItems.forEach((item) => {
+          item.style.opacity = '0';
+          item.style.transform = 'translateY(-10px)';
+        });
+        
+        // Închide și dropdown-ul Evenimente dacă e deschis
+        if (mobileEventsDropdown && !mobileEventsDropdown.classList.contains('hidden')) {
+          mobileEventsButton?.click();
+        }
+        
+        setTimeout(() => {
+          mobileMenu.classList.add('hidden');
+          // Reset styles pentru următoarea deschidere
+          menuItems.forEach((item) => {
+            item.style.transition = '';
+            item.style.opacity = '';
+            item.style.transform = '';
+          });
+        }, 400);
+      }
+    });
+
+    // Toggle Evenimente dropdown pe mobile
+    if (mobileEventsButton && mobileEventsDropdown) {
+      mobileEventsButton.addEventListener('click', (e) => {
+        e.preventDefault();
+        const isExpanded = mobileEventsButton.getAttribute('aria-expanded') === 'true';
+        const willExpand = !isExpanded;
+        
+        mobileEventsButton.setAttribute('aria-expanded', String(willExpand));
+        const arrow = mobileEventsButton.querySelector('svg');
+        
+        if (willExpand) {
+          // Batch DOM operations to avoid forced reflow
+          requestAnimationFrame(() => {
+            mobileEventsDropdown.classList.remove('hidden');
+            mobileEventsDropdown.classList.remove('max-h-0');
+            mobileEventsDropdown.classList.add('max-h-96');
+            if (arrow) arrow.classList.add('rotate-180');
+          });
+        } else {
+          mobileEventsDropdown.classList.remove('max-h-96');
+          mobileEventsDropdown.classList.add('max-h-0');
+          if (arrow) arrow.classList.remove('rotate-180');
+          setTimeout(() => {
+            mobileEventsDropdown.classList.add('hidden');
+          }, 300);
+        }
+      });
+    }
+  })();
+</script>
+
+<style>
+  /* Hamburger Animation Styles */
+  .hamburger-lines {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 18px;
+    position: relative;
+  }
+
+  .hamburger-line {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background-color: currentColor;
+    border-radius: 2px;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transform-origin: center;
+  }
+
+  .line-1 {
+    transform: translateY(0);
+  }
+
+  .line-2 {
+    opacity: 1;
+  }
+
+  .line-3 {
+    transform: translateY(0);
+  }
+
+  /* Animație când butonul e activ (X) */
+  #mobile-menu-button.is-active .line-1 {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  #mobile-menu-button.is-active .line-2 {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  #mobile-menu-button.is-active .line-3 {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* Mobile Menu Animation Styles */
+  #mobile-menu {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  #mobile-menu.menu-open {
+    max-height: 1000px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  #mobile-menu.menu-closed {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  /* Stagger animation pentru elementele din meniu */
+  .mobile-menu-content > * {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+</style>
+

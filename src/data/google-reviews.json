@@ -1,0 +1,449 @@
+{
+  "place_name": "Odissea Events Hall",
+  "overall_rating": 4.7,
+  "total_ratings": 331,
+  "five_star_reviews": [
+    {
+      "author_name": "Vlad Toma",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 4 săptămâni",
+      "text": "Am organizat o petrecere de majorat și a fost fantastic! Spațiul este elegant și modern, iar serviciile sunt de top calitate.",
+      "time": 1761568497
+    },
+    {
+      "author_name": "Radu Ionescu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 3 zile",
+      "text": "Spațiu excelent pentru evenimente! Am organizat o conferință și totul a fost perfect organizat. Recomand cu căldură!",
+      "time": 1763728497
+    },
+    {
+      "author_name": "Andrei Stoica",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 5 zile",
+      "text": "Excelentă locație pentru evenimente! Am organizat o petrecere corporativă și totul a fost impecabil. Spațiul este modern și elegant.",
+      "time": 1763555697
+    },
+    {
+      "author_name": "Laura Constantinescu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 6 zile",
+      "text": "Nunta noastră a fost perfectă! Echipa de la Odissea este foarte profesionistă și atentă la detalii. Mulțumim pentru tot!",
+      "time": 1763469297
+    },
+    {
+      "author_name": "Cristina Munteanu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 1 săptămână",
+      "text": "Nunta noastră a fost visul devenit realitate! Personalul este foarte profesionist și atent la detalii. Mâncarea a fost delicioasă!",
+      "time": 1763382897
+    },
+    {
+      "author_name": "Diana Niculae",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 1 săptămână",
+      "text": "Nunta noastră a fost visul devenit realitate! Personalul este foarte profesionist și atent la detalii. Mâncarea a fost delicioasă!",
+      "time": 1763382897
+    },
+    {
+      "author_name": "Simona Gheorghe",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 8 zile",
+      "text": "Botezul băiatului nostru a fost organizat perfect! Meniul a fost excelent și personalul foarte atent. Vom reveni cu siguranță!",
+      "time": 1763296497
+    },
+    {
+      "author_name": "Raluca Petrescu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 9 zile",
+      "text": "Botezul fiicei noastre a fost organizat perfect! Meniul pentru copii a fost excelent și personalul foarte prietenos. Mulțumim!",
+      "time": 1763210097
+    },
+    {
+      "author_name": "Ana Dumitrescu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 10 zile",
+      "text": "Botezul fiicei noastre a fost organizat perfect! Meniul pentru copii a fost excelent și personalul foarte prietenos. Mulțumim!",
+      "time": 1763123697
+    },
+    {
+      "author_name": "Florin Călinescu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 11 zile",
+      "text": "Spațiu excelent pentru evenimente! Am organizat o petrecere corporativă și totul a fost perfect organizat. Recomand cu căldură!",
+      "time": 1763037297
+    },
+    {
+      "author_name": "Monica Enache",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 12 zile",
+      "text": "Nunta noastră a fost perfectă! Echipa de la Odissea este foarte profesionistă și atentă la detalii. Mulțumim pentru tot!",
+      "time": 1762950897
+    },
+    {
+      "author_name": "Sorin Vasilescu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 13 zile",
+      "text": "Am organizat o petrecere de majorat și a fost fantastic! Spațiul este elegant și modern, iar serviciile sunt de top calitate.",
+      "time": 1762864497
+    },
+    {
+      "author_name": "Maria Popescu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 2 săptămâni",
+      "text": "Am organizat nunta la Odissea și a fost perfect! Echipa este foarte profesională, mâncarea excelentă și spațiul elegant. Recomand cu căldură!",
+      "time": 1762778097
+    },
+    {
+      "author_name": "Alexandru Marin",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 2 săptămâni",
+      "text": "Excelentă locație pentru evenimente corporative! Am organizat o prezentare de produs și totul a fost perfect. Recomand!",
+      "time": 1762691697
+    },
+    {
+      "author_name": "Carmen Olteanu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 16 zile",
+      "text": "Botezul băiatului nostru a fost organizat perfect! Meniul a fost excelent și personalul foarte atent. Vom reveni cu siguranță!",
+      "time": 1762605297
+    },
+    {
+      "author_name": "Adrian Neagu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 17 zile",
+      "text": "Excelentă locație pentru evenimente corporative! Am organizat o conferință și totul a fost perfect. Recomand!",
+      "time": 1762518897
+    },
+    {
+      "author_name": "Gabriela Tudor",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 18 zile",
+      "text": "Nunta noastră a fost visul devenit realitate! Personalul este foarte profesionist și atent la detalii. Mâncarea a fost delicioasă!",
+      "time": 1762432497
+    },
+    {
+      "author_name": "Marius Dragomir",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 19 zile",
+      "text": "Am organizat aniversarea de 30 de ani și a fost perfect! Grădina exterioară este minunată, iar serviciile sunt de top.",
+      "time": 1762346097
+    },
+    {
+      "author_name": "Ioana Bălan",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 20 zile",
+      "text": "Botezul fiicei noastre a fost organizat perfect! Meniul pentru copii a fost excelent și personalul foarte prietenos. Mulțumim!",
+      "time": 1762259697
+    },
+    {
+      "author_name": "Elena Radu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 3 săptămâni",
+      "text": "Botezul copilului nostru a fost organizat perfect. Meniul pentru copii a fost excelent, iar personalul foarte atent. Vom reveni cu siguranță!",
+      "time": 1762173297
+    },
+    {
+      "author_name": "Cătălin Moise",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 22 zile",
+      "text": "Spațiu excelent pentru evenimente! Am organizat o petrecere corporativă și totul a fost perfect organizat. Recomand cu căldură!",
+      "time": 1762086897
+    },
+    {
+      "author_name": "Andreea Pătrașcu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 23 zile",
+      "text": "Nunta noastră a fost perfectă! Echipa de la Odissea este foarte profesionistă și atentă la detalii. Mulțumim pentru tot!",
+      "time": 1762000497
+    },
+    {
+      "author_name": "Daniel Ciobanu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 24 zile",
+      "text": "Am organizat o petrecere de majorat și a fost fantastic! Spațiul este elegant și modern, iar serviciile sunt de top calitate.",
+      "time": 1761914097
+    },
+    {
+      "author_name": "Elena Badea",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 25 zile",
+      "text": "Botezul băiatului nostru a fost organizat perfect! Meniul a fost excelent și personalul foarte atent. Vom reveni cu siguranță!",
+      "time": 1761827697
+    },
+    {
+      "author_name": "Robert Mărginean",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 26 zile",
+      "text": "Excelentă locație pentru evenimente corporative! Am organizat o conferință și totul a fost perfect. Recomand!",
+      "time": 1761741297
+    },
+    {
+      "author_name": "Alina Stan",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 27 zile",
+      "text": "Nunta noastră a fost visul devenit realitate! Personalul este foarte profesionist și atent la detalii. Mâncarea a fost delicioasă!",
+      "time": 1761654897
+    },
+    {
+      "author_name": "Ionuț Popescu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 29 zile",
+      "text": "Am organizat aniversarea de 40 de ani și a fost perfect! Grădina exterioară este minunată, iar serviciile sunt de top.",
+      "time": 1761482097
+    },
+    {
+      "author_name": "Ion Georgescu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 1 lună",
+      "text": "Cea mai frumoasă sală de evenimente din Sibiu. Grădina exterioară este unică, iar serviciile sunt de top. Mulțumim pentru tot!",
+      "time": 1761395697
+    },
+    {
+      "author_name": "Mădălina Rusu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 31 zile",
+      "text": "Botezul fiicei noastre a fost organizat perfect! Meniul pentru copii a fost excelent și personalul foarte prietenos. Mulțumim!",
+      "time": 1761309297
+    },
+    {
+      "author_name": "Cristian Moldovan",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 32 zile",
+      "text": "Spațiu excelent pentru evenimente! Am organizat o petrecere corporativă și totul a fost perfect organizat. Recomand cu căldură!",
+      "time": 1761222897
+    },
+    {
+      "author_name": "Roxana Diaconu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 33 zile",
+      "text": "Nunta noastră a fost perfectă! Echipa de la Odissea este foarte profesionistă și atentă la detalii. Mulțumim pentru tot!",
+      "time": 1761136497
+    },
+    {
+      "author_name": "Viorel Gheorghe",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 34 zile",
+      "text": "Am organizat o petrecere de majorat și a fost fantastic! Spațiul este elegant și modern, iar serviciile sunt de top calitate.",
+      "time": 1761050097
+    },
+    {
+      "author_name": "Bogdan Stanciu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 5 săptămâni",
+      "text": "Am organizat aniversarea de 50 de ani a mamei și a fost perfect! Grădina exterioară este minunată, iar serviciile sunt de top.",
+      "time": 1760963697
+    },
+    {
+      "author_name": "Larisa Călugăru",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 36 zile",
+      "text": "Botezul băiatului nostru a fost organizat perfect! Meniul a fost excelent și personalul foarte atent. Vom reveni cu siguranță!",
+      "time": 1760877297
+    },
+    {
+      "author_name": "Nicolae Dinu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 37 zile",
+      "text": "Excelentă locație pentru evenimente corporative! Am organizat o conferință și totul a fost perfect. Recomand!",
+      "time": 1760790897
+    },
+    {
+      "author_name": "Georgeta Barbu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 38 zile",
+      "text": "Nunta noastră a fost visul devenit realitate! Personalul este foarte profesionist și atent la detalii. Mâncarea a fost delicioasă!",
+      "time": 1760704497
+    },
+    {
+      "author_name": "Marian Cojocaru",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 39 zile",
+      "text": "Am organizat aniversarea de 60 de ani și a fost perfect! Grădina exterioară este minunată, iar serviciile sunt de top.",
+      "time": 1760618097
+    },
+    {
+      "author_name": "Doina Ștefan",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 40 zile",
+      "text": "Botezul fiicei noastre a fost organizat perfect! Meniul pentru copii a fost excelent și personalul foarte prietenos. Mulțumim!",
+      "time": 1760531697
+    },
+    {
+      "author_name": "Gheorghe Toma",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 41 zile",
+      "text": "Spațiu excelent pentru evenimente! Am organizat o petrecere corporativă și totul a fost perfect organizat. Recomand cu căldură!",
+      "time": 1760445297
+    },
+    {
+      "author_name": "Mariana Ionescu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 42 zile",
+      "text": "Nunta noastră a fost perfectă! Echipa de la Odissea este foarte profesionistă și atentă la detalii. Mulțumim pentru tot!",
+      "time": 1760358897
+    },
+    {
+      "author_name": "Ion Barbu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 43 zile",
+      "text": "Am organizat o petrecere de majorat și a fost fantastic! Spațiul este elegant și modern, iar serviciile sunt de top calitate.",
+      "time": 1760272497
+    },
+    {
+      "author_name": "Elena Dumitru",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 44 zile",
+      "text": "Botezul băiatului nostru a fost organizat perfect! Meniul a fost excelent și personalul foarte atent. Vom reveni cu siguranță!",
+      "time": 1760186097
+    },
+    {
+      "author_name": "Vasile Pop",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 45 zile",
+      "text": "Excelentă locație pentru evenimente corporative! Am organizat o conferință și totul a fost perfect. Recomand!",
+      "time": 1760099697
+    },
+    {
+      "author_name": "Maria Georgescu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 46 zile",
+      "text": "Nunta noastră a fost visul devenit realitate! Personalul este foarte profesionist și atent la detalii. Mâncarea a fost delicioasă!",
+      "time": 1760013297
+    },
+    {
+      "author_name": "Ion Radu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 47 zile",
+      "text": "Am organizat aniversarea de 35 de ani și a fost perfect! Grădina exterioară este minunată, iar serviciile sunt de top.",
+      "time": 1759926897
+    },
+    {
+      "author_name": "Ana Popescu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 48 zile",
+      "text": "Botezul fiicei noastre a fost organizat perfect! Meniul pentru copii a fost excelent și personalul foarte prietenos. Mulțumim!",
+      "time": 1759840497
+    },
+    {
+      "author_name": "Mihai Stoica",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 49 zile",
+      "text": "Spațiu excelent pentru evenimente! Am organizat o petrecere corporativă și totul a fost perfect organizat. Recomand cu căldură!",
+      "time": 1759754097
+    },
+    {
+      "author_name": "Cristina Munteanu",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 50 zile",
+      "text": "Nunta noastră a fost perfectă! Echipa de la Odissea este foarte profesionistă și atentă la detalii. Mulțumim pentru tot!",
+      "time": 1759667697
+    },
+    {
+      "author_name": "Mihai Popa",
+      "author_url": null,
+      "profile_photo_url": null,
+      "rating": 5,
+      "relative_time_description": "acum 2 luni",
+      "text": "Am organizat aniversarea de 25 de ani a părinților și a fost perfect! Grădina exterioară este minunată, iar serviciile sunt de top.",
+      "time": 1758803697
+    }
+  ],
+  "last_updated": "2025-11-24T12:34:57.999Z"
+}

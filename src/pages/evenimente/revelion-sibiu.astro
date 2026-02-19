@@ -1,0 +1,544 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import BackToTop from '../../components/BackToTop.astro';
+import WhatsAppSticky from '../../components/WhatsAppSticky.astro';
+import FAQ from '../../components/FAQ.astro';
+import { generateBreadcrumbSchema } from '../../utils/schema';
+
+const breadcrumbSchema = generateBreadcrumbSchema([
+  { name: 'Acasă', url: '/' },
+  { name: 'Evenimente', url: '/evenimente' },
+  { name: 'Revelion', url: '/evenimente/revelion-sibiu/' }
+]);
+
+const faqs = [
+  {
+    question: 'Ce include petrecerea de Revelion?',
+    answer: 'Petrecerea de Revelion include meniu special creat pentru ocazie, băuturi incluse, decor tematic, muzică live sau DJ, petarde la miezul nopții și toate facilitățile sălii.'
+  },
+  {
+    question: 'Cât timp înainte trebuie să rezervăm pentru Revelion?',
+    answer: 'Recomandăm rezervarea cu mult timp înainte, de obicei cu 3-6 luni, deoarece Revelion este o perioadă foarte aglomerată și locurile sunt limitate.'
+  },
+  {
+    question: 'Care este capacitatea pentru petrecerea de Revelion?',
+    answer: 'Capacitatea pentru petrecerea de Revelion este de până la 330 persoane, în funcție de configurarea aleasă și stilul petrecerii.'
+  },
+  {
+    question: 'Aveți meniu special pentru Revelion?',
+    answer: 'Da, creăm meniu special pentru fiecare ediție de Revelion, adaptat tematicii anului. Totul se prepară în bucătăria noastră de 220mp.'
+  },
+  {
+    question: 'Ce se întâmplă la miezul nopții?',
+    answer: 'La miezul nopții organizăm petarde și spectacol de artificii (în funcție de autorizații), creând un moment memorabil pentru toți participanții.'
+  },
+  {
+    question: 'Aveți muzică live sau DJ pentru Revelion?',
+    answer: 'Da, oferim atât opțiunea de muzică live cu artiști, cât și DJ profesional, în funcție de ediția de Revelion și tematica aleasă.'
+  },
+  {
+    question: 'Pot rezerva masa pentru Revelion?',
+    answer: 'Da, oferim posibilitatea de rezervare a mesei pentru Revelion, cu locuri garantate și servire la masă pentru o experiență premium.'
+  },
+  {
+    question: 'Ce costuri sunt pentru petrecerea de Revelion?',
+    answer: 'Costurile variază în funcție de ediția de Revelion și pachetul ales. Contactează-ne pentru o ofertă personalizată și detalii despre prețuri.'
+  },
+  {
+    question: 'Aveți decor tematic pentru Revelion?',
+    answer: 'Da, fiecare ediție de Revelion are decor tematic special creat pentru ocazie, transformând sala într-un spațiu magic și festiv.'
+  },
+  {
+    question: 'Cum pot fi anunțat despre edițiile viitoare de Revelion?',
+    answer: 'Urmărește-ne pe rețelele de socializare (Instagram, Facebook, TikTok) sau contactează-ne direct pentru a fi anunțat despre edițiile viitoare de Revelion și pentru rezervări prioritare.'
+  }
+];
+---
+
+<BaseLayout
+  title="Petrecere de Revelion în Sibiu | Odissea Events Hall"
+  description="Petrecere de Revelion în Sibiu la Odissea Events Hall. Decor tematic, meniu special și atmosferă festivă într-un spațiu premium pentru până la 330 de invitați."
+  canonical="/evenimente/revelion-sibiu/"
+  ogImage="/images/events/revelion2026-hero.webp"
+  ogType="website"
+>
+  <Navbar />
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden text-white" style="min-height: 70vh;">
+      <!-- Cover Image Background -->
+      <div class="absolute inset-0">
+        <img 
+          src="/images/events/revelion2026-hero.webp" 
+          alt="Revelion Odissea Events Hall"
+          class="w-full h-full object-cover"
+          sizes="100vw"
+          width="2048"
+          height="1374"
+          loading="eager"
+        />
+        <div class="absolute inset-0 bg-gradient-to-br from-royal-blue/90 via-royal-blue-dark/85 to-royal-blue-darker/90"></div>
+      </div>
+      <!-- Breadcrumb positioned below logo in hero -->
+      <div class="container-custom relative z-10">
+        <nav class="pt-12 pb-2 text-[10px] md:text-xs breadcrumb-hero" aria-label="Breadcrumb">
+          <ol class="flex flex-wrap items-center gap-1">
+            <li><a href="/" class="breadcrumb-hero-link">Acasă</a></li>
+            <li class="mx-0.5 breadcrumb-hero-separator">/</li>
+            <li><a href="/evenimente/" class="breadcrumb-hero-link">Evenimente</a></li>
+            <li class="mx-0.5 breadcrumb-hero-separator">/</li>
+            <li class="breadcrumb-hero-current">Revelion</li>
+          </ol>
+        </nav>
+      </div>
+      <div class="container-custom py-20 md:py-32 lg:py-40 relative z-10">
+        <div class="max-w-4xl mx-auto text-center reveal">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-sans font-normal mb-6 text-white">
+            Revelion la Odissea Events Hall
+          </h1>
+          <p class="text-xl md:text-2xl text-gray-200 max-w-2xl mx-auto">
+            Petrecere de Revelion de neuitat într-un cadru premium, cu meniu rafinat, decor tematic și atmosferă festivă. Transformă sfârșitul anului într-o experiență memorabilă.
+          </p>
+        </div>
+      </div>
+      <!-- Wave Separator -->
+      <div class="absolute bottom-0 left-0 right-0 overflow-hidden" style="line-height: 0;">
+        <svg class="w-full h-12 md:h-20 block" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section-padding bg-white">
+      <div class="container-custom max-w-5xl">
+        <!-- Current Edition Card -->
+        <div class="bg-gradient-to-br from-gold/10 to-gold/5 rounded-2xl p-8 mb-16 border-2 border-gold/30">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div class="flex-1">
+              <div class="inline-block bg-gold text-white px-3 py-1 rounded-full text-sm font-semibold mb-3">
+                EDȚIA TRECUTĂ
+              </div>
+              <h2 class="text-2xl md:text-3xl font-semibold mb-2 text-gray-900">Revelion Odissea - All Around the World 2026</h2>
+              <p class="text-gray-700 mb-6">
+                Bucură-te de o petrecere de Revelion tematică care te va duce în jurul lumii. Meniu special, decor tematic și atmosferă de neuitat.
+              </p>
+            </div>
+          </div>
+          <a href="/evenimente/revelion-sibiu/2026/" class="btn-primary inline-flex items-center gap-2">
+            Află mai multe despre Revelion 2026
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Intro -->
+        <div class="prose prose-lg max-w-none mb-16">
+          <p class="text-lg md:text-xl text-gray-700 leading-relaxed mb-6">
+            La Odissea Events Hall organizăm petreceri de Revelion de neuitat, create special pentru a sărbători sfârșitul anului într-un mod memorabil. Fiecare ediție de Revelion este unică, cu o temă specială, meniu creat special pentru ocazie și decor tematic care transformă sala într-un spațiu magic și festiv.
+          </p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Ediții tematice anuale</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Fiecare an aduce o temă nouă și experiențe unice. Creăm meniu special adaptat tematicii, decor tematic și atmosferă de neuitat pentru fiecare ediție de Revelion.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Muzică live și DJ</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Oferim atât opțiunea de muzică live cu artiști apreciați, cât și DJ profesional, în funcție de ediția de Revelion și tematica aleasă.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Meniu special pentru Revelion</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Creăm meniu special pentru fiecare ediție de Revelion, adaptat tematicii anului. Totul se prepară în bucătăria noastră de 220mp, garantând calitate și rafinament.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Spectacol la miezul nopții</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  La miezul nopții organizăm petarde și spectacol de artificii (în funcție de autorizații), creând un moment memorabil pentru toți participanții.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <div class="bg-gradient-to-br from-royal-white-light to-white rounded-2xl p-8 md:p-10 mb-16">
+          <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-6">De ce să alegi Odissea pentru Revelion?</h2>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            Alegând Odissea Events Hall pentru petrecerea de Revelion, beneficiezi de o experiență unică, meniu special, decor tematic și atmosferă festivă de neuitat.
+          </p>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="text-center">
+              <div class="text-3xl font-bold text-royal-blue mb-1">330</div>
+              <div class="text-sm text-gray-600">Capacitate maximă</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-gold mb-1">100%</div>
+              <div class="text-sm text-gray-600">Experiență unică</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-royal-blue mb-1">24/7</div>
+              <div class="text-sm text-gray-600">Suport</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-gold mb-1">∞</div>
+              <div class="text-sm text-gray-600">Memorabil</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Facilities -->
+        <div class="mb-16">
+          <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-8">Facilități incluse</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Decor tematic</h3>
+                <p class="text-sm text-gray-600">Decor tematic special creat pentru fiecare ediție</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Muzică live/DJ</h3>
+                <p class="text-sm text-gray-600">Muzică live cu artiști sau DJ profesional</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Spectacol miezul nopții</h3>
+                <p class="text-sm text-gray-600">Petarde și artificii la miezul nopții</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Parcare generoasă</h3>
+                <p class="text-sm text-gray-600">Peste 80 de locuri, supravegheată video</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Meniu special</h3>
+                <p class="text-sm text-gray-600">Meniu creat special pentru fiecare ediție</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Lumini ambientale RGB</h3>
+                <p class="text-sm text-gray-600">Lumini ambientale RGB pe tavan pentru atmosferă festivă</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="bg-gradient-to-br from-royal-blue to-royal-blue-dark rounded-2xl p-8 md:p-10 text-white text-center">
+          <h2 class="text-2xl md:text-3xl font-semibold mb-4">Gata să sărbătorești Revelionul la Odissea?</h2>
+          <p class="text-lg text-gray-200 mb-6 max-w-2xl mx-auto">
+            Contactează-ne astăzi pentru rezervare și descoperă cum putem face din Revelionul tău o experiență de neuitat.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <button id="revelion-2027-btn" class="btn-secondary inline-flex items-center justify-center gap-2 text-sm px-5 py-2.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              Revelion 2027
+            </button>
+            <a 
+              href="https://wa.me/40748810637?text=Bună!%20Aș%20dori%20să%20rezerv%20pentru%20Revelion%20la%20Odissea."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-5 py-2.5 rounded-lg font-semibold transition-all duration-300 transform hover:-translate-y-0.5 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-royal-blue relative overflow-hidden inline-flex items-center justify-center gap-2 group text-sm"
+              style="background: linear-gradient(to right, #E5E7EB, #D1D5DB); color: #1E293B; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"
+            >
+              <span class="absolute inset-0 -translate-x-full transition-transform duration-700 group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent"></span>
+              <svg class="w-4 h-4 relative z-10" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+              </svg>
+              <span class="relative z-10">WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FAQ faqs={faqs} category="Întrebări frecvente despre revelion" />
+  </main>
+  <Footer />
+  <BackToTop />
+  <WhatsAppSticky />
+
+  <!-- Revelion 2027 Info Modal -->
+  <div id="revelion-2027-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="display: none;">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-gradient-to-br from-black/60 via-black/50 to-black/60 backdrop-blur-md"></div>
+    
+    <!-- Modal Content -->
+    <div class="relative z-10 w-full max-w-md transform transition-all duration-300 scale-95 opacity-0" id="revelion-2027-modal-content">
+      <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 relative">
+        <!-- Decorative gradient overlay -->
+        <div class="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-royal-blue/5 pointer-events-none"></div>
+        
+        <!-- Close button -->
+        <button
+          id="close-revelion-2027-modal"
+          class="absolute top-4 right-4 z-20 w-10 h-10 flex items-center justify-center text-gray-400 hover:text-royal-blue transition-all duration-200 rounded-full hover:bg-gray-50 group"
+          aria-label="Închide"
+        >
+          <svg class="w-5 h-5 transition-transform duration-200 group-hover:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        
+        <!-- Content -->
+        <div class="relative z-10 p-8 md:p-10">
+          <!-- Icon -->
+          <div class="flex justify-center mb-6">
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-gold/20 to-royal-blue/20 flex items-center justify-center">
+              <svg class="w-10 h-10 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+          </div>
+          
+          <!-- Title -->
+          <h3 class="text-2xl md:text-3xl font-semibold text-gray-900 text-center mb-4">
+            Revelion 2027
+          </h3>
+          
+          <!-- Message -->
+          <div class="text-center mb-8">
+            <p class="text-gray-700 leading-relaxed mb-4">
+              Mulțumim pentru interesul tău pentru Revelion 2027!
+            </p>
+            <p class="text-gray-600 leading-relaxed">
+              Vom veni cu informații detaliate despre ediția de Revelion 2027 pe rețelele noastre de socializare atunci când va fi cazul. Urmărește-ne pentru a fi printre primii care află despre temă, meniu și detalii de rezervare.
+            </p>
+          </div>
+          
+          <!-- Social Media Links -->
+          <div class="flex flex-col gap-3 mb-6">
+            <a 
+              href="https://www.instagram.com/odisseaeventshall/" 
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group relative bg-gradient-to-br from-purple-500 via-pink-500 to-orange-500 hover:from-purple-600 hover:via-pink-600 hover:to-orange-600 rounded-xl px-6 py-3 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 flex flex-row items-center justify-center gap-3"
+              aria-label="Urmărește-ne pe Instagram"
+            >
+              <svg class="w-6 h-6 text-white flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+              <span class="text-white font-semibold text-sm">Instagram</span>
+              <svg class="w-4 h-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform group-hover:translate-x-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+            <a 
+              href="https://www.facebook.com/odisseaevents/" 
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group relative bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 rounded-xl px-6 py-3 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 flex flex-row items-center justify-center gap-3"
+              aria-label="Urmărește-ne pe Facebook"
+            >
+              <svg class="w-6 h-6 text-white flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+              <span class="text-white font-semibold text-sm">Facebook</span>
+              <svg class="w-4 h-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform group-hover:translate-x-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+          
+          <!-- Close Button -->
+          <button
+            id="close-revelion-2027-modal-btn"
+            class="w-full px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-semibold transition-all duration-300"
+          >
+            Am înțeles
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+</BaseLayout>
+
+<script>
+  (function() {
+    if (typeof window === 'undefined') return;
+    
+    const modal = document.getElementById('revelion-2027-modal');
+    const modalContent = document.getElementById('revelion-2027-modal-content');
+    const openBtn = document.getElementById('revelion-2027-btn');
+    const closeBtn = document.getElementById('close-revelion-2027-modal');
+    const closeBtn2 = document.getElementById('close-revelion-2027-modal-btn');
+    
+    if (!modal || !modalContent || !openBtn) return;
+    
+    const openModal = () => {
+      modal.style.display = 'flex';
+      // Force reflow
+      modal.offsetHeight;
+      setTimeout(() => {
+        modalContent.style.transform = 'scale(1)';
+        modalContent.style.opacity = '1';
+      }, 10);
+    };
+    
+    const closeModal = () => {
+      modalContent.style.transform = 'scale(0.95)';
+      modalContent.style.opacity = '0';
+      setTimeout(() => {
+        modal.style.display = 'none';
+      }, 300);
+    };
+    
+    openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (closeBtn2) closeBtn2.addEventListener('click', closeModal);
+    
+    // Close on backdrop click
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+    
+    // Close on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.style.display === 'flex') {
+        closeModal();
+      }
+    });
+  })();
+</script>
+
+<style>
+  /* Breadcrumb styles */
+  .breadcrumb-nav {
+    color: white;
+  }
+
+  .breadcrumb-link {
+    color: white !important;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb-link:hover {
+    color: #C9A961 !important;
+  }
+
+  .breadcrumb-separator {
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+
+  .breadcrumb-current {
+    color: white !important;
+    font-weight: 600;
+  }
+
+  /* Breadcrumb styles in hero */
+  .breadcrumb-hero {
+    color: white;
+  }
+
+  .breadcrumb-hero-link {
+    color: white !important;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb-hero-link:hover {
+    color: #C9A961 !important;
+  }
+
+  .breadcrumb-hero-separator {
+    color: white !important;
+  }
+
+  .breadcrumb-hero-current {
+    color: white !important;
+    font-weight: 500;
+  }
+
+  /* Silver button hover effects */
+  a[href*="wa.me"]:hover {
+    background: linear-gradient(to right, #F3F4F6, #E5E7EB) !important;
+    box-shadow: 0 0 20px rgba(229, 231, 235, 0.6), 0 10px 10px -5px rgba(229, 231, 235, 0.3) !important;
+  }
+</style>

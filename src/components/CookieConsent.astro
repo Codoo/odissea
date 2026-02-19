@@ -1,0 +1,270 @@
+---
+---
+
+<!-- Cookie Consent Banner -->
+<div id="cookie-consent" class="hidden fixed bottom-0 left-0 right-0 z-50 bg-royal-blue text-white p-6 shadow-lg">
+  <div class="container-custom">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex-1">
+        <p class="text-sm md:text-base">
+          Acest site folosește cookie-uri pentru a îmbunătăți experiența ta. Continuând să navighezi, ești de acord cu utilizarea cookie-urilor.
+          <a href="/politica-cookies/" class="underline hover:text-gold transition-colors">Află mai multe</a>
+        </p>
+      </div>
+      <div class="flex gap-4">
+        <button
+          id="accept-cookies"
+          class="btn-secondary px-6 py-2 text-sm"
+        >
+          Accept
+        </button>
+        <button
+          id="reject-cookies"
+          class="px-6 py-2 text-sm border border-white rounded-lg hover:bg-white/10 transition-colors"
+        >
+          Refuz
+        </button>
+        <button
+          id="open-settings"
+          class="px-6 py-2 text-sm border border-white rounded-lg hover:bg-white/10 transition-colors"
+        >
+          Setări
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cookie Settings Overlay -->
+<div id="cookie-settings-overlay" class="hidden fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm">
+  <div class="fixed inset-0 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="p-6 md:p-8">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-sans font-normal text-royal-blue">Setări Cookie-uri</h2>
+          <button
+            id="close-cookie-settings"
+            class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
+            aria-label="Închide"
+          >
+            <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Description -->
+        <p class="text-gray-600 mb-6">
+          Folosim cookie-uri pentru a îmbunătăți experiența ta pe site. Poți alege ce tipuri de cookie-uri să acceptăm.
+        </p>
+
+        <!-- Cookie Types -->
+        <div class="space-y-4 mb-6">
+          <!-- Essential Cookies -->
+          <div class="border border-gray-200 rounded-lg p-4">
+            <div class="flex items-start justify-between mb-2">
+              <div class="flex-1">
+                <h3 class="font-normal text-lg text-gray-900 mb-1">Cookie-uri Esențiale</h3>
+                <p class="text-sm text-gray-600">Aceste cookie-uri sunt necesare pentru funcționarea site-ului și nu pot fi dezactivate.</p>
+              </div>
+              <div class="ml-4">
+                <span class="px-3 py-1 text-xs font-normal bg-gray-200 text-gray-700 rounded-full">Obligatoriu</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Performance Cookies -->
+          <div class="border border-gray-200 rounded-lg p-4">
+            <div class="flex items-start justify-between mb-2">
+              <div class="flex-1">
+                <h3 class="font-normal text-lg text-gray-900 mb-1">Cookie-uri de Performanță</h3>
+                <p class="text-sm text-gray-600">Colectează informații despre modul în care vizitatorii folosesc site-ul (Google Analytics prin Google Tag Manager).</p>
+              </div>
+              <div class="ml-4">
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="performance-cookies" class="sr-only peer">
+                  <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-royal-blue/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-royal-blue"></div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Marketing Cookies -->
+          <div class="border border-gray-200 rounded-lg p-4">
+            <div class="flex items-start justify-between mb-2">
+              <div class="flex-1">
+                <h3 class="font-normal text-lg text-gray-900 mb-1">Cookie-uri de Marketing</h3>
+                <p class="text-sm text-gray-600">Folosite pentru a personaliza conținutul și reclamele (Google Tag Manager, Facebook Pixel).</p>
+              </div>
+              <div class="ml-4">
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="marketing-cookies" class="sr-only peer">
+                  <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-royal-blue/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-royal-blue"></div>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-col sm:flex-row gap-3 justify-end">
+          <button
+            id="save-cookie-settings"
+            class="btn-primary px-6 py-2 text-sm"
+          >
+            Salvează Preferințele
+          </button>
+          <button
+            id="accept-all-cookies"
+            class="btn-secondary px-6 py-2 text-sm"
+          >
+            Acceptă Tot
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    if (typeof window === 'undefined') return;
+    
+    const consent = localStorage.getItem('cookieConsent');
+    const cookieConsent = document.getElementById('cookie-consent');
+    const cookieSettingsOverlay = document.getElementById('cookie-settings-overlay');
+    const openSettingsBtn = document.getElementById('open-settings');
+    const closeSettingsBtn = document.getElementById('close-cookie-settings');
+    const saveSettingsBtn = document.getElementById('save-cookie-settings');
+    const acceptAllBtn = document.getElementById('accept-all-cookies');
+    const openCookieSettingsBtn = document.getElementById('open-cookie-settings');
+
+    // Show cookie banner if no consent OR if user is from EEA (always show for EEA)
+    const userRegion = localStorage.getItem('userRegion') || 'EEA'; // Default to EEA pentru siguranță
+    const shouldShowBanner = !consent && cookieConsent && (userRegion === 'EEA' || !consent);
+    
+    if (shouldShowBanner) {
+      cookieConsent.classList.remove('hidden');
+    }
+
+    function ensureGtag() {
+      if (typeof window.gtag === 'undefined') {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function() { window.dataLayer.push(arguments); };
+      }
+    }
+
+    // Accept all (banner)
+    document.getElementById('accept-cookies')?.addEventListener('click', function() {
+      localStorage.setItem('cookieConsent', 'accepted');
+      localStorage.setItem('performanceCookies', 'true');
+      localStorage.setItem('marketingCookies', 'true');
+      cookieConsent?.classList.add('hidden');
+      cookieSettingsOverlay?.classList.add('hidden');
+      ensureGtag();
+      window.gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'cookie_consent_update' });
+    });
+
+    // Reject all (banner)
+    document.getElementById('reject-cookies')?.addEventListener('click', function() {
+      localStorage.setItem('cookieConsent', 'rejected');
+      localStorage.setItem('performanceCookies', 'false');
+      localStorage.setItem('marketingCookies', 'false');
+      cookieConsent?.classList.add('hidden');
+      cookieSettingsOverlay?.classList.add('hidden');
+      ensureGtag();
+      window.gtag('consent', 'update', {
+        ad_storage: 'denied',
+        analytics_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'cookie_consent_update' });
+    });
+
+    // Open settings from banner
+    openSettingsBtn?.addEventListener('click', function() {
+      cookieSettingsOverlay?.classList.remove('hidden');
+      // Load saved preferences
+      const performance = localStorage.getItem('performanceCookies') === 'true';
+      const marketing = localStorage.getItem('marketingCookies') === 'true';
+      const performanceCheckbox = document.getElementById('performance-cookies');
+      const marketingCheckbox = document.getElementById('marketing-cookies');
+      if (performanceCheckbox) performanceCheckbox.checked = performance;
+      if (marketingCheckbox) marketingCheckbox.checked = marketing;
+    });
+
+    // Open settings from footer
+    openCookieSettingsBtn?.addEventListener('click', function() {
+      cookieSettingsOverlay?.classList.remove('hidden');
+      // Load saved preferences
+      const performance = localStorage.getItem('performanceCookies') === 'true';
+      const marketing = localStorage.getItem('marketingCookies') === 'true';
+      const performanceCheckbox = document.getElementById('performance-cookies');
+      const marketingCheckbox = document.getElementById('marketing-cookies');
+      if (performanceCheckbox) performanceCheckbox.checked = performance;
+      if (marketingCheckbox) marketingCheckbox.checked = marketing;
+    });
+
+    // Close settings overlay
+    closeSettingsBtn?.addEventListener('click', function() {
+      cookieSettingsOverlay?.classList.add('hidden');
+    });
+
+    // Close on overlay click
+    cookieSettingsOverlay?.addEventListener('click', function(e) {
+      if (e.target === cookieSettingsOverlay) {
+        cookieSettingsOverlay.classList.add('hidden');
+      }
+    });
+
+    // Save settings (custom preferences)
+    saveSettingsBtn?.addEventListener('click', function() {
+      const performance = document.getElementById('performance-cookies')?.checked || false;
+      const marketing = document.getElementById('marketing-cookies')?.checked || false;
+      localStorage.setItem('cookieConsent', 'custom');
+      localStorage.setItem('performanceCookies', String(performance));
+      localStorage.setItem('marketingCookies', String(marketing));
+      cookieConsent?.classList.add('hidden');
+      cookieSettingsOverlay?.classList.add('hidden');
+      ensureGtag();
+      window.gtag('consent', 'update', {
+        ad_storage: marketing ? 'granted' : 'denied',
+        analytics_storage: performance ? 'granted' : 'denied',
+        ad_user_data: marketing ? 'granted' : 'denied',
+        ad_personalization: marketing ? 'granted' : 'denied'
+      });
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'cookie_consent_update' });
+    });
+
+    // Accept all (din overlay Setări)
+    acceptAllBtn?.addEventListener('click', function() {
+      localStorage.setItem('cookieConsent', 'accepted');
+      localStorage.setItem('performanceCookies', 'true');
+      localStorage.setItem('marketingCookies', 'true');
+      cookieConsent?.classList.add('hidden');
+      cookieSettingsOverlay?.classList.add('hidden');
+      ensureGtag();
+      window.gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'cookie_consent_update' });
+    });
+
+    // Persistență: restabilire consent la load e făcută în <head> din BaseLayout (înainte de GTM)
+  })();
+</script>

@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
+---
+
+<BaseLayout
+  title="Informații Legale | Odissea Events Hall"
+  description="Informații legale despre Odissea Events Hall - date de identificare, autorizații, certificări."
+  canonical="/informatie-legala"
+>
+  <Navbar />
+  <main class="pt-20">
+    <section class="section-padding">
+      <div class="container-custom max-w-4xl">
+        <h1 class="text-4xl md:text-5xl font-sans font-normal mb-8 text-royal-blue">
+          Informații Legale
+        </h1>
+        
+        <div class="prose prose-lg max-w-none">
+          <h2 class="text-2xl font-sans font-normal mb-4 text-royal-blue">Date de Identificare</h2>
+          <p class="text-gray-700 mb-6">
+            <strong>Denumire:</strong> Odissea Events Hall<br />
+            <strong>Adresă:</strong> Strada L, Cristian, Sibiu 557085<br />
+            <strong>Telefon:</strong> +40 748 810 637, +40 722 375 321, +40 744 210 769<br />
+            <strong>Email:</strong> info@odissea-events.ro<br />
+            <strong>Website:</strong> https://odissea-events.ro
+          </p>
+
+          <h2 class="text-2xl font-sans font-normal mb-4 text-royal-blue">Autorizații și Certificări</h2>
+          <p class="text-gray-700 mb-6">
+            Odissea Events Hall deține toate autorizațiile necesare pentru desfășurarea activității, inclusiv autorizație integrată ISU (Inspectoratul pentru Situații de Urgență).
+          </p>
+
+          <h2 class="text-2xl font-sans font-normal mb-4 text-royal-blue">Conformitate</h2>
+          <p class="text-gray-700 mb-6">
+            Respectăm toate normele legale în vigoare privind siguranța, igiena alimentară și protecția consumatorilor.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <BackToTop />
+</BaseLayout>
+

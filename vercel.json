@@ -1,0 +1,477 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "astro",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*\\.webp)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        },
+        {
+          "key": "Content-Type",
+          "value": "image/webp"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*\\.(css|js))",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*\\.html)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-forwarded-proto",
+          "value": "http"
+        }
+      ],
+      "destination": "https://odissea-events.ro/:path*",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.odissea-events.ro"
+        }
+      ],
+      "destination": "https://odissea-events.ro/:path*",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/despre-noi",
+      "destination": "/despre-noi/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/resurse",
+      "destination": "/resurse/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/pachete-meniuri",
+      "destination": "/pachete-meniuri/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/galerie",
+      "destination": "/galerie/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/evenimente",
+      "destination": "/evenimente/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/gdpr",
+      "destination": "/gdpr/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/politica-cookies",
+      "destination": "/politica-cookies/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/politica-confidentialitate",
+      "destination": "/politica-confidentialitate/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/termeni-conditii",
+      "destination": "/termeni-conditii/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/informatie-legala",
+      "destination": "/informatie-legala/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/setari-cookies",
+      "destination": "/setari-cookies/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/meniuri",
+      "destination": "/pachete-meniuri/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/meniuri/",
+      "destination": "/pachete-meniuri/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/meniu-clasic",
+      "destination": "/pachete-meniuri/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/meniu-clasic/",
+      "destination": "/pachete-meniuri/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/meniu-premium",
+      "destination": "/pachete-meniuri/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/meniu-premium/",
+      "destination": "/pachete-meniuri/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/meniu-exclusive",
+      "destination": "/pachete-meniuri/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/meniu-exclusive/",
+      "destination": "/pachete-meniuri/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/meniu-vegetarian",
+      "destination": "/pachete-meniuri/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/meniu-vegetarian/",
+      "destination": "/pachete-meniuri/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you",
+      "destination": "/contact/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/thank-you/",
+      "destination": "/contact/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/parteneri",
+      "destination": "/despre-noi/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/parteneri/",
+      "destination": "/despre-noi/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/evenimente/nunta",
+      "destination": "/evenimente/nunta-sibiu/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/evenimente/nunta/",
+      "destination": "/evenimente/nunta-sibiu/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/evenimente/botez",
+      "destination": "/evenimente/botez-sibiu/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/evenimente/botez/",
+      "destination": "/evenimente/botez-sibiu/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/evenimente/corporate",
+      "destination": "/evenimente/evenimente-corporate-sibiu/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/evenimente/corporate/",
+      "destination": "/evenimente/evenimente-corporate-sibiu/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/evenimente/club-edition",
+      "destination": "/evenimente/club-edition-sibiu/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/evenimente/club-edition/",
+      "destination": "/evenimente/club-edition-sibiu/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/evenimente/aer-liber",
+      "destination": "/evenimente/evenimente-in-aer-liber-sibiu/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/evenimente/aer-liber/",
+      "destination": "/evenimente/evenimente-in-aer-liber-sibiu/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/evenimente/petreceri",
+      "destination": "/evenimente/petreceri-sibiu/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/evenimente/petreceri/",
+      "destination": "/evenimente/petreceri-sibiu/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/evenimente/revelion",
+      "destination": "/evenimente/revelion-sibiu/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/evenimente/revelion/",
+      "destination": "/evenimente/revelion-sibiu/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/evenimente/revelion/2026",
+      "destination": "/evenimente/revelion-sibiu/2026/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/evenimente/revelion/2026/",
+      "destination": "/evenimente/revelion-sibiu/2026/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/category/:slug*",
+      "destination": "/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/:slug*",
+      "destination": "/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/author/:slug*",
+      "destination": "/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/page/:number*",
+      "destination": "/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-*",
+      "destination": "/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/wp_*",
+      "destination": "/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/feed",
+      "destination": "/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/feed/",
+      "destination": "/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/rss",
+      "destination": "/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/rss/",
+      "destination": "/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/xmlrpc.php",
+      "destination": "/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-admin",
+      "destination": "/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-admin/:path*",
+      "destination": "/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-login.php",
+      "destination": "/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/:path*",
+      "destination": "/",
+      "permanent": true,
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-includes/:path*",
+      "destination": "/",
+      "permanent": true,
+      "statusCode": 301
+    }
+  ]
+}
+

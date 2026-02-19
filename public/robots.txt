@@ -1,0 +1,156 @@
+# robots.txt for Odissea Events Hall
+# https://odissea-events.ro/robots.txt
+# Last updated: 2025
+
+# ============================================
+# GENERAL RULES FOR ALL SEARCH ENGINES
+# ============================================
+
+User-agent: *
+Allow: /
+
+# Private / non-content paths only
+Disallow: /admin/
+Disallow: /private/
+Disallow: /api/
+Disallow: /*.json$
+
+# Allow assets (CSS, JS, fonts) for rendering
+Allow: /_astro/
+Allow: /images/
+Allow: /fonts/
+Allow: /pdfs/
+Allow: /videos/
+
+# Sitemap
+Allow: /robots.txt
+Allow: /sitemap.xml
+
+# ============================================
+# GOOGLE SPECIFIC RULES
+# ============================================
+
+User-agent: Googlebot
+Allow: /
+
+# Google Image Bot - allow images and assets, no blanket block
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /api/
+
+User-agent: Googlebot-Mobile
+Allow: /
+
+# ============================================
+# BING SPECIFIC RULES
+# ============================================
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 0
+
+User-agent: msnbot
+Allow: /
+Crawl-delay: 0
+
+# ============================================
+# OTHER MAJOR SEARCH ENGINES
+# ============================================
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 1
+
+User-agent: DuckDuckBot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Baiduspider
+Allow: /
+Crawl-delay: 2
+
+User-agent: Yandex
+Allow: /
+Crawl-delay: 1
+
+User-agent: Sogou
+Allow: /
+Crawl-delay: 2
+
+User-agent: Exabot
+Allow: /
+Crawl-delay: 1
+
+User-agent: facebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: ia_archiver
+Allow: /
+Crawl-delay: 1
+
+# ============================================
+# SOCIAL MEDIA CRAWLERS
+# ============================================
+
+# Facebook
+User-agent: facebookexternalhit
+Allow: /
+
+# Twitter
+User-agent: Twitterbot
+Allow: /
+
+# LinkedIn
+User-agent: LinkedInBot
+Allow: /
+
+# Instagram
+User-agent: Instagram
+Allow: /
+
+# Pinterest
+User-agent: Pinterest
+Allow: /
+
+# ============================================
+# BLOCKED BOTS AND SCRAPERS
+# ============================================
+
+# Aggressive scrapers and unwanted bots
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10
+
+User-agent: DotBot
+Crawl-delay: 10
+
+User-agent: MJ12bot
+Crawl-delay: 10
+
+User-agent: BLEXBot
+Crawl-delay: 10
+
+# ============================================
+# SITEMAP
+# ============================================
+
+Sitemap: https://odissea-events.ro/sitemap.xml
+
+# ============================================
+# ADDITIONAL NOTES
+# ============================================
+
+# This robots.txt file is designed to:
+# - Allow all major search engines to crawl the website
+# - Provide clear guidance on what can and cannot be indexed
+# - Optimize crawl efficiency with appropriate delays
+# - Support social media sharing and preview generation
+# - Protect private and administrative areas
+# - Ensure important content is discoverable
+
+# For questions or updates, contact: info@odissea-events.ro

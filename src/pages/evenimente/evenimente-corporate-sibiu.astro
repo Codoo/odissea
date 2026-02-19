@@ -1,0 +1,383 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import BackToTop from '../../components/BackToTop.astro';
+import WhatsAppSticky from '../../components/WhatsAppSticky.astro';
+import FAQ from '../../components/FAQ.astro';
+import { generateBreadcrumbSchema } from '../../utils/schema';
+import { getHeroImageDimensions } from '../../utils/image';
+
+const heroDims = getHeroImageDimensions();
+
+const breadcrumbSchema = generateBreadcrumbSchema([
+  { name: 'Acasă', url: '/' },
+  { name: 'Evenimente', url: '/evenimente' },
+  { name: 'Corporate', url: '/evenimente/evenimente-corporate-sibiu/' }
+]);
+
+const faqs = [
+  {
+    question: 'Ce tipuri de evenimente corporate organizați?',
+    answer: 'Organizăm conferințe, teambuilding-uri, petreceri de Crăciun, lansări de produse, prezentări corporate, training-uri și orice alt tip de eveniment profesional.'
+  },
+  {
+    question: 'Aveți posibilitate de reconfigurare a sălii în timpul pauzei?',
+    answer: 'Da, oferim posibilitate de reconfigurare a sălii în timpul pauzei, permițând trecerea de la configurație de conferință la configurație de networking, petrecere sau bufet.'
+  },
+  {
+    question: 'Ce include un coffee break?',
+    answer: 'Coffee break-ul include un bufet de cafea, ceai, apă, suc natural, patiserii dulci, patiserii sărate și alte gustări, adaptate preferințelor voastre. Toate preparatele sunt realizate în bucătăria noastră și servite profesional.'
+  },
+  {
+    question: 'Aveți sistem audio-video pentru prezentări?',
+    answer: 'Da, vă putem pune la dispoziție sistem audio-video profesional pentru prezentări, cu ecran mare, proiector și sistem de sunet adaptat pentru conferințe.'
+  },
+  {
+    question: 'Ce include un bufet pentru evenimente corporate?',
+    answer: 'Bufetul include o varietate de preparate calde și reci, adaptate nevoilor evenimentului, toate făcute în bucătăria noastră de 220mp.'
+  },
+  {
+    question: 'Pot organiza teambuilding în grădina exterioară?',
+    answer: 'Da, în sezonul cald oferim posibilitatea de a organiza activități de teambuilding în grădina noastră exterioară unică, cu pergole și spații amenajate.'
+  },
+  {
+    question: 'Aveți WiFi pentru evenimente corporate?',
+    answer: 'Da, oferim WiFi de mare viteză pentru toate evenimentele corporate, asigurând conectivitate perfectă pentru prezentări și networking.'
+  },
+  {
+    question: 'Cât timp înainte trebuie să rezervăm pentru un eveniment corporate?',
+    answer: 'Recomandăm rezervarea cu cel puțin 1-2 luni înainte, mai ales pentru evenimente mari sau în perioade aglomerate, pentru a ne asigura disponibilitatea și planificarea perfectă.'
+  },
+  {
+    question: 'Oferiți servicii de catering pentru evenimente corporate?',
+    answer: 'Da, toate preparatele sunt realizate în bucătăria noastră proprie, de 220 mp, fără catering extern. Oferim coffee break-uri, bufete și meniuri complete, adaptate nevoilor evenimentului, iar servirea poate fi realizată atât individual, la farfurie, cât și sub formă de bufet, în funcție de preferințele voastre.'
+  },
+  {
+    question: 'Aveți spațiu pentru standuri sau expoziții?',
+    answer: 'Da, sala noastră de 600 mp oferă flexibilitate maximă pentru configurarea standurilor și expozițiilor, adaptându-se perfect nevoilor evenimentului tău corporate.'
+  }
+];
+---
+
+<BaseLayout
+  title="Locație evenimente corporate Sibiu | Odissea"
+  description="Locație pentru evenimente corporate în Sibiu, spațiu reconfigurabil pentru întâlniri restrânse sau conferințe de amploare. Capacitate până la 330 de participanți și servicii complete."
+  canonical="/evenimente/evenimente-corporate-sibiu/"
+  ogImage="/images/events/corporate.webp"
+  ogType="website"
+>
+  <Navbar />
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden text-white" style="min-height: 70vh;">
+      <!-- Cover Image Background -->
+      <div class="absolute inset-0">
+        <img 
+          src="/images/events/corporate.webp" 
+          alt="Evenimente Corporate Odissea Events Hall"
+          class="w-full h-full object-cover"
+          width={heroDims.width}
+          height={heroDims.height}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="absolute inset-0 bg-gradient-to-br from-royal-blue/90 via-royal-blue-dark/85 to-royal-blue-darker/90"></div>
+      </div>
+      <!-- Breadcrumb positioned below logo in hero -->
+      <div class="container-custom relative z-10">
+        <nav class="pt-12 pb-2 text-[10px] md:text-xs breadcrumb-hero" aria-label="Breadcrumb">
+          <ol class="flex flex-wrap items-center gap-1">
+            <li><a href="/" class="breadcrumb-hero-link">Acasă</a></li>
+            <li class="mx-0.5 breadcrumb-hero-separator">/</li>
+            <li><a href="/evenimente/" class="breadcrumb-hero-link">Evenimente</a></li>
+            <li class="mx-0.5 breadcrumb-hero-separator">/</li>
+            <li class="breadcrumb-hero-current">Corporate</li>
+          </ol>
+        </nav>
+      </div>
+      <div class="container-custom py-20 md:py-32 lg:py-40 relative z-10">
+        <div class="max-w-4xl mx-auto text-center reveal">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-sans font-normal mb-6 text-white">
+            Evenimente Corporate la Odissea Events Hall
+          </h1>
+          <p class="text-xl md:text-2xl text-gray-200 max-w-2xl mx-auto">
+            Spațiu profesional și flexibil pentru conferințe, teambuilding, prezentări produse și evenimente corporate de orice tip. Transformă evenimentul tău profesional într-o experiență memorabilă.
+          </p>
+        </div>
+      </div>
+      <!-- Wave Separator -->
+      <div class="absolute bottom-0 left-0 right-0 overflow-hidden" style="line-height: 0;">
+        <svg class="w-full h-12 md:h-20 block" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section-padding bg-white">
+      <div class="container-custom max-w-5xl">
+        <!-- Intro -->
+        <div class="prose prose-lg max-w-none mb-16">
+          <p class="text-lg md:text-xl text-gray-700 leading-relaxed mb-6">
+            La Odissea Events Hall oferim spațiu profesional și flexibil pentru evenimente corporate de toate tipurile. Fie că organizezi o conferință, un teambuilding, o petrecere de Crăciun pentru echipă, o lansare de produs sau orice alt tip de eveniment profesional, avem spațiul și experiența necesară pentru a transforma evenimentul tău într-un succes.
+          </p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Conferințe și prezentări</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Aranjare specială pentru conferințe cu sistem audio-video profesional, coffee break, servire bufet la pauză și posibilitate de reconfigurare a sălii în timpul pauzei pentru networking. Sala poate fi configurată cu până la 500 de persoane cu scaune tip conferință.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Teambuilding și workshop-uri</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Spațiu ideal pentru activități de team building, cu posibilitate de utilizare a grădinii exterioare în sezonul cald. Configurăm sala pentru activități interactive și colaborative.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Bufet cald și rece</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Toate preparatele sunt făcute în bucătăria noastră de 220 mp. Oferim coffee break-uri profesionale, bufete complete calde și reci, adaptate nevoilor evenimentului.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Reconfigurare flexibilă</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Posibilitate de reconfigurare a sălii în timpul pauzei, permițând trecerea de la configurație de conferință la configurație de networking sau bufet fără probleme.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <div class="bg-gradient-to-br from-royal-white-light to-white rounded-2xl p-8 md:p-10 mb-16">
+          <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-6">De ce să alegi Odissea pentru evenimente corporate?</h2>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            Alegând Odissea Events Hall pentru evenimentul tău corporate, beneficiezi de un spațiu profesional, flexibilitate maximă, bufet cald sau rece pregatit in-house și suport complet pentru desfășurarea cu succes a evenimentului, dar și acces facil din orice zonă a orașului (proximitate autostradă, aeroport, stație apropiată pentru transport în comun). Un alt avantaj major este că nu există restricții pentru orarul de desfășurare al evenimentelor și nu există riscul de poluare fonică a vecinătăților.
+          </p>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="text-center">
+              <div class="text-3xl font-bold text-royal-blue mb-1">600mp</div>
+              <div class="text-sm text-gray-600">Spațiu flexibil</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-gold mb-1">500</div>
+              <div class="text-sm text-gray-600">Persoane conferință</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-royal-blue mb-1">24/7</div>
+              <div class="text-sm text-gray-600">Suport</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-gold mb-1">∞</div>
+              <div class="text-sm text-gray-600">Flexibilitate</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Facilities -->
+        <div class="mb-16">
+          <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-8">Facilități incluse</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Sistem audio-video</h3>
+                <p class="text-sm text-gray-600">Ecran mare, proiector și sistem de sunet pentru prezentări</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Coffee break</h3>
+                <p class="text-sm text-gray-600">Coffee break-uri profesionale cu preparate din bucătăria noastră</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Reconfigurare sală</h3>
+                <p class="text-sm text-gray-600">Posibilitate de reconfigurare în timpul pauzei</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">WiFi de mare viteză</h3>
+                <p class="text-sm text-gray-600">Conectivitate perfectă pentru prezentări și networking</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Grădină exterioară</h3>
+                <p class="text-sm text-gray-600">Spațiu pentru teambuilding-uri în sezonul cald</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Parcare generoasă</h3>
+                <p class="text-sm text-gray-600">Peste 80 de locuri, supravegheată video</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="bg-gradient-to-br from-royal-blue to-royal-blue-dark rounded-2xl p-8 md:p-10 text-white text-center">
+          <h2 class="text-2xl md:text-3xl font-semibold mb-4">Gata să transformăm evenimentul tău corporate într-un succes?</h2>
+          <p class="text-lg text-gray-200 mb-6 max-w-2xl mx-auto">
+            Contactează-ne astăzi pentru o ofertă personalizată și descoperă cum putem face din evenimentul tău corporate ceva de neuitat.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/contact/" class="btn-secondary inline-flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              Solicită Ofertă
+            </a>
+            <a 
+              href="https://wa.me/40748810637?text=Bună!%20Aș%20dori%20să%20organizez%20un%20eveniment%20corporate%20la%20Odissea."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-6 py-4 rounded-lg font-semibold transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-royal-blue relative overflow-hidden inline-flex items-center justify-center gap-2 group"
+              style="background: linear-gradient(to right, #E5E7EB, #D1D5DB); color: #1E293B; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"
+            >
+              <span class="absolute inset-0 -translate-x-full transition-transform duration-700 group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent"></span>
+              <svg class="w-5 h-5 relative z-10" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+              </svg>
+              <span class="relative z-10">WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FAQ faqs={faqs} category="Întrebări frecvente despre evenimente corporate" />
+  </main>
+  <Footer />
+  <BackToTop />
+  <WhatsAppSticky />
+
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+</BaseLayout>
+
+<style>
+  /* Breadcrumb styles */
+  .breadcrumb-nav {
+    color: white;
+  }
+
+  .breadcrumb-link {
+    color: white !important;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb-link:hover {
+    color: #C9A961 !important;
+  }
+
+  .breadcrumb-separator {
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+
+  .breadcrumb-current {
+    color: white !important;
+    font-weight: 600;
+  }
+
+  /* Breadcrumb styles in hero */
+  .breadcrumb-hero {
+    color: white;
+  }
+
+  .breadcrumb-hero-link {
+    color: white !important;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb-hero-link:hover {
+    color: #C9A961 !important;
+  }
+
+  .breadcrumb-hero-separator {
+    color: white !important;
+  }
+
+  .breadcrumb-hero-current {
+    color: white !important;
+    font-weight: 500;
+  }
+
+  /* Silver button hover effects */
+  a[href*="wa.me"]:hover {
+    background: linear-gradient(to right, #F3F4F6, #E5E7EB) !important;
+    box-shadow: 0 0 20px rgba(229, 231, 235, 0.6), 0 10px 10px -5px rgba(229, 231, 235, 0.3) !important;
+  }
+</style>

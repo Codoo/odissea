@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import BackToTop from '../../components/BackToTop.astro';
+import WhatsAppSticky from '../../components/WhatsAppSticky.astro';
+---
+
+<BaseLayout
+  title="Contact Odissea Events Hall | Sală de evenimente Sibiu"
+  description="Contactează Odissea Events Hall pentru rezervări și programarea unei vizionări. Sală de evenimente premium în Sibiu, capacitate flexibilă pentru 100–330 de invitați. Telefon: +40 748 810 637, Email: info@odissea-events.ro"
+  canonical="/contact"
+>
+  <Navbar />
+  <main class="pt-20">
+    <section class="section-padding">
+      <div class="container-custom">
+        <h1 class="text-4xl md:text-5xl font-serif font-bold text-center mb-4 text-royal-blue">
+          Contactează-ne
+        </h1>
+        <p class="text-xl text-center text-gray-700 mb-12 max-w-3xl mx-auto">
+          Suntem aici să te ajutăm să transformi evenimentul tău într-o experiență memorabilă. Contactează-ne pentru mai multe informații sau pentru a programa o vizionare.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <!-- Contact Form -->
+          <div class="card p-8">
+            <h2 class="text-2xl font-serif font-semibold mb-6 text-royal-blue">Trimite un mesaj</h2>
+            <form id="contact-form" class="space-y-4">
+              <div>
+                <label for="name" class="block text-sm font-semibold text-gray-700 mb-2">Nume complet *</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-royal-blue focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Email *</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-royal-blue focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">Telefon *</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-royal-blue focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label for="event-type" class="block text-sm font-semibold text-gray-700 mb-2">Tip eveniment</label>
+                <select
+                  id="event-type"
+                  name="event-type"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-royal-blue focus:border-transparent"
+                >
+                  <option value="">Selectează...</option>
+                  <option value="nunta">Nuntă</option>
+                  <option value="botez">Botez</option>
+                  <option value="petrecere">Petrecere</option>
+                  <option value="revelion">Revelion</option>
+                  <option value="corporate">Corporate</option>
+                  <option value="altul">Altul</option>
+                </select>
+              </div>
+              <div>
+                <label for="message" class="block text-sm font-semibold text-gray-700 mb-2">Mesaj</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-royal-blue focus:border-transparent"
+                ></textarea>
+              </div>
+              <button type="submit" class="btn-primary w-full">
+                Trimite mesaj
+              </button>
+            </form>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="space-y-8">
+            <div class="card p-8">
+              <h2 class="text-2xl font-serif font-semibold mb-6 text-royal-blue">Informații de contact</h2>
+              <div class="space-y-4">
+                <div>
+                  <h3 class="font-semibold text-gray-900 mb-2">Adresă</h3>
+                  <a
+                    href="https://maps.google.com/?q=Strada+L,+Cristian,+Sibiu+557085"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-gray-700 hover:text-royal-blue transition-colors"
+                  >
+                    Strada L, Cristian<br />
+                    Sibiu 557085
+                  </a>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-gray-900 mb-2">Telefon</h3>
+                  <a href="tel:+40748810637" class="text-gray-700 hover:text-royal-blue transition-colors block">
+                    +40 748 810 637
+                  </a>
+                  <a href="tel:+40722375321" class="text-gray-700 hover:text-royal-blue transition-colors block">
+                    +40 722 375 321
+                  </a>
+                  <a href="tel:+40744210769" class="text-gray-700 hover:text-royal-blue transition-colors block">
+                    +40 744 210 769
+                  </a>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-gray-900 mb-2">Email</h3>
+                  <a href="mailto:info@odissea-events.ro" class="text-gray-700 hover:text-royal-blue transition-colors">
+                    info@odissea-events.ro
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card p-8">
+              <h2 class="text-2xl font-serif font-semibold mb-4 text-royal-blue">Program vizionări</h2>
+              <p class="text-gray-700 mb-4">
+                Programează o vizionare pentru a vedea sala și a discuta despre evenimentul tău.
+              </p>
+              <a href="https://wa.me/40748810637?text=Bună!%20Aș%20dori%20să%20programez%20o%20vizionare." target="_blank" rel="noopener noreferrer" class="btn-secondary inline-block">
+                Programează vizionare
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <BackToTop />
+  <WhatsAppSticky />
+</BaseLayout>
+
+<script>
+  // EmailJS integration will be added here
+  document.getElementById('contact-form')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    // Form submission logic with EmailJS
+    alert('Formularul va fi funcțional după configurarea EmailJS.');
+  });
+</script>
+

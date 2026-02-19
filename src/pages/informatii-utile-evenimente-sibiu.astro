@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
+import WhatsAppSticky from '../components/WhatsAppSticky.astro';
+
+const basePath = '/informatii-utile-evenimente-sibiu';
+const resources = [
+  {
+    href: `${basePath}/7-lucruri-cand-alegi-sala-de-nunta/`,
+    title: '7 lucruri de luat în calcul când alegi sala pentru nunta voastră',
+    description: 'Planificarea nunții vine cu foarte multe decizii. În acest ghid vei descoperi ce trebuie să urmărești la exterior, interior, bucătărie, tehnică, echipă, buget și recenzii.',
+    thumbnail: '/images/gallery/sala-01.webp',
+    thumbnailAlt: 'Sală Odissea - ring de dans și decor premium',
+    tags: ['Articol', 'Ghid'],
+  },
+  {
+    href: `${basePath}/10-aspecte-inainte-de-semnarea-contractului-pentru-nunta/`,
+    title: '10 aspecte înainte de semnarea contractului pentru nuntă',
+    description: 'Contract sală de nuntă: ce să verifici înainte de semnare – preț, plăți, program, manager, meniuri speciale, furnizori, anulare. Ghid Sibiu.',
+    thumbnail: '/images/gallery/nunta-13.webp',
+    thumbnailAlt: 'Nuntă la Odissea - sală elegantă și decor deosebit',
+    tags: ['Articol', 'Ghid'],
+  },
+];
+---
+
+<BaseLayout
+  title="Informații utile pentru organizarea evenimentelor | Odissea Sibiu"
+  description="Ghiduri și articole pentru organizarea nunților și evenimentelor în Sibiu. Sfaturi practice pentru planificarea unui eveniment reușit, indiferent de numărul invitaților."
+  canonical={`${basePath}/`}
+  ogImage="/images/opengraph.webp"
+  ogType="website"
+>
+  <Navbar />
+  <main class="pt-20">
+    <section class="section-padding">
+      <div class="container-custom max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <h1 class="text-4xl md:text-5xl font-sans font-bold mb-6 text-royal-blue">
+            Informații utile
+          </h1>
+          <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
+            Articole, ghiduri și checklist-uri pentru planificarea evenimentului tău.
+          </p>
+          <div class="flex flex-wrap justify-center gap-2 mt-4">
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-royal-blue/10 text-royal-blue border border-royal-blue/20">Articole</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-gold/10 text-royal-blue border border-gold/30">Ghiduri</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-600 border border-gray-200">Checklist-uri</span>
+          </div>
+        </div>
+
+        <!-- Lista articole cu thumbnail și taguri -->
+        <div class="max-w-3xl mx-auto space-y-6">
+          {resources.map((item) => (
+            <a href={item.href} class="group block bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 hover:shadow-xl hover:border-royal-blue/20 transition-all duration-300">
+              <div class="aspect-[21/9] md:aspect-[3/1] overflow-hidden bg-gray-100">
+                <img
+                  src={item.thumbnail}
+                  alt={item.thumbnailAlt}
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  width="800"
+                  height="267"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-6 md:p-8">
+                <div class="flex flex-wrap gap-2 mb-3">
+                  {item.tags.map((tag) => (
+                    <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-royal-blue/10 text-royal-blue border border-royal-blue/20">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h2 class="text-xl md:text-2xl font-bold text-royal-blue mb-2 group-hover:text-royal-blue-dark transition-colors">
+                  {item.title}
+                </h2>
+                <p class="text-gray-600 mb-4 line-clamp-2">
+                  {item.description}
+                </p>
+                <span class="inline-flex items-center gap-2 text-royal-blue font-semibold group-hover:gap-3 transition-all">
+                  Citește articolul
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <div class="max-w-3xl mx-auto mt-12 pt-8 border-t border-gray-200 text-center">
+          <p class="text-sm text-gray-600 mb-4">
+            Pentru întrebări sau informații suplimentare, nu ezita să ne contactezi.
+          </p>
+          <a href="/contact/" class="btn-secondary inline-flex items-center gap-2">
+            <span>Contactează-ne</span>
+            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <BackToTop />
+  <WhatsAppSticky />
+</BaseLayout>

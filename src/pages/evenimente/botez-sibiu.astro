@@ -1,0 +1,390 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import BackToTop from '../../components/BackToTop.astro';
+import WhatsAppSticky from '../../components/WhatsAppSticky.astro';
+import FAQ from '../../components/FAQ.astro';
+import { generateBreadcrumbSchema } from '../../utils/schema';
+import { getHeroImageDimensions } from '../../utils/image';
+
+const heroDims = getHeroImageDimensions();
+
+const breadcrumbSchema = generateBreadcrumbSchema([
+  { name: 'Acasă', url: '/' },
+  { name: 'Evenimente', url: '/evenimente' },
+  { name: 'Botez', url: '/evenimente/botez-sibiu/' }
+]);
+
+const faqs = [
+  {
+    question: 'Aveți meniuri speciale pentru copii?',
+    answer: 'Da, oferim meniuri speciale adaptate pentru copii de toate vârstele, create cu atenție pentru a fi atractive și nutritive. Toate preparatele sunt făcute în bucătăria noastră, garantând calitate și siguranță alimentară.'
+  },
+  {
+    question: 'Cât de mare este capacitatea pentru botez?',
+    answer: 'Capacitatea variază în funcție de configurarea aleasă, de la evenimente cu minim 100 persoane până la petreceri mari cu până la 330 persoane. Sala noastră de 600 mp oferă flexibilitate maximă.'
+  },
+  {
+    question: 'Oferiți spațiu pentru copii?',
+    answer: 'Da, în sezonul cald oferim un spațiu de joacă exterior dedicat pentru copii, asigurând confortul și siguranța tuturor invitaților, inclusiv celor mici. Putem pune la dispoziție atât spațiul interior, cât și cel exterior, astfel încât copiii să aibă zone dedicate pentru joacă și activități.'
+  },
+  {
+    question: 'Putem personaliza meniul pentru botez?',
+    answer: 'Absolut! Oferim personalizare completă a meniului în funcție de preferințele tale și nevoile invitaților. Meniuri vegetariene, vegane și pentru copii sunt disponibile.'
+  },
+  {
+    question: 'Ce include un pachet pentru botez?',
+    answer: 'Pachetul include sala, meniu personalizat, servire, lumini RGB, sistem de sunet, spațiu pentru copii (în sezon) și toate facilitățile sălii. Detaliile exacte se stabilesc în funcție de nevoile tale. Pachetul include meniul de mâncare format din aperitiv, ciorbă și fel principal de carne, precum și băuturi non-alcoolice de bază. Suplimentar, pot fi alese diferite pachete de băuturi, de la variante clasice până la cocktail bar cu o gamă largă de opțiuni.'
+  },
+  {
+    question: 'Cât timp înainte trebuie să rezervăm?',
+    answer: 'Recomandăm rezervarea cu cel puțin 2-3 luni înainte, mai ales pentru weekend-uri sau perioade aglomerate, pentru a ne asigura disponibilitatea și a planifica perfect evenimentul. Rezervările depind de disponibilitatea datelor. Recomandăm rezervarea din timp, pentru a vă asigura o organizare completă și fără grabă a evenimentului.'
+  },
+  {
+    question: 'Putem aduce decor propriu pentru botez?',
+    answer: 'Cu siguranță. Puteți personaliza decorul în întregime cu orice firmă specializată sau puteți colabora cu partenerii noștri pentru un decor profesionist. Alegerea vă aparține. Oferim suport complet în planificarea decorului.'
+  },
+  {
+    question: 'Se pot organiza activități speciale pentru copii?',
+    answer: 'Da, putem coordona activități speciale pentru copii, de la animatori la activități tematice, pentru a face din botez o experiență memorabilă pentru toți invitații.'
+  }
+];
+---
+
+<BaseLayout
+  title="Locație pentru botez în Sibiu | Odissea Events Hall"
+  description="Locație pentru botez în Sibiu, ideală pentru evenimente intime sau petreceri extinse. Spațiu adaptabil până la 330 de invitați, meniuri personalizate și organizare fără griji."
+  canonical="/evenimente/botez-sibiu/"
+  ogImage="/images/events/botez.webp"
+  ogType="website"
+>
+  <Navbar />
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden text-white" style="min-height: 70vh;">
+      <!-- Cover Image Background -->
+      <div class="absolute inset-0">
+        <img 
+          src="/images/events/botez.webp" 
+          alt="Botez Odissea Events Hall"
+          class="w-full h-full object-cover"
+          width={heroDims.width}
+          height={heroDims.height}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="absolute inset-0 bg-gradient-to-br from-royal-blue/90 via-royal-blue-dark/85 to-royal-blue-darker/90"></div>
+      </div>
+      <!-- Breadcrumb positioned below logo in hero -->
+      <div class="container-custom relative z-10">
+        <nav class="pt-12 pb-2 text-[10px] md:text-xs breadcrumb-hero" aria-label="Breadcrumb">
+          <ol class="flex flex-wrap items-center gap-1">
+            <li><a href="/" class="breadcrumb-hero-link">Acasă</a></li>
+            <li class="mx-0.5 breadcrumb-hero-separator">/</li>
+            <li><a href="/evenimente/" class="breadcrumb-hero-link">Evenimente</a></li>
+            <li class="mx-0.5 breadcrumb-hero-separator">/</li>
+            <li class="breadcrumb-hero-current">Botez</li>
+          </ol>
+        </nav>
+      </div>
+      <div class="container-custom py-20 md:py-32 lg:py-40 relative z-10">
+        <div class="max-w-4xl mx-auto text-center reveal">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-sans font-normal mb-6 text-white">
+            Botez la Odissea Events Hall
+          </h1>
+          <p class="text-xl md:text-2xl text-gray-200 max-w-2xl mx-auto">
+            Transformă botezul copilului tău într-o petrecere elegantă și memorabilă într-un cadru rafinat și spațios, creat special pentru momentele tale cele mai importante.
+          </p>
+        </div>
+      </div>
+      <!-- Wave Separator -->
+      <div class="absolute bottom-0 left-0 right-0 overflow-hidden" style="line-height: 0;">
+        <svg class="w-full h-12 md:h-20 block" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section-padding bg-white">
+      <div class="container-custom max-w-5xl">
+        <!-- Intro -->
+        <div class="prose prose-lg max-w-none mb-16">
+          <p class="text-lg md:text-xl text-gray-700 leading-relaxed mb-6">
+            La Odissea Events Hall organizăm petreceri de botez elegante și memorabile, create special pentru a celebra această ocazie importantă în viața familiei tale. Înțelegem că botezul este un moment special care merită să fie sărbătorit într-un cadru rafinat și profesional, iar noi ne dedicăm complet pentru a transforma această ocazie într-o experiență de neuitat.
+          </p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Capacitate flexibilă</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  De la evenimente cu minim 100 persoane până la petreceri mari cu până la 330 persoane. Sala noastră de 600 mp oferă flexibilitate maximă pentru a configura spațiul perfect pentru botezul tău.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Meniuri speciale pentru copii</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Oferim meniuri speciale adaptate pentru copii de toate vârstele, atractive și nutritive. Toate preparatele sunt pregătite în bucătăria noastră de 220 mp, garantând calitate și siguranță alimentară.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Spațiu dedicat pentru copii</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Oferim spațiu dedicat pentru copii atât în interior, cât și în exterior (în sezonul cald), asigurând confortul și siguranța tuturor invitaților, inclusiv celor mici.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Personalizare completă</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Meniul, decorul și toate detaliile pot fi personalizate pentru a reflecta stilul familiei tale.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Jocuri interactive pentru copii</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Oferim posibilitatea organizării jocurilor interactive pentru copii cu persoană dedicată prin colaborare externă: pictură pe față, loc de joacă gonflabil indoor/outdoor și ateliere creative.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <div class="bg-gradient-to-br from-royal-white-light to-white rounded-2xl p-8 md:p-10 mb-16">
+          <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-6">De ce să alegi Odissea pentru botez?</h2>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            Alegând Odissea Events Hall pentru botezul copilului tău, beneficiezi de un spațiu premium, meniuri speciale pentru copii, suport complet și flexibilitate maximă în planificare.
+          </p>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="text-center">
+              <div class="text-3xl font-bold text-royal-blue mb-1">100</div>
+              <div class="text-sm text-gray-600">Capacitate minimă</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-gold mb-1">100%</div>
+              <div class="text-sm text-gray-600">Personalizare</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-royal-blue mb-1">24/7</div>
+              <div class="text-sm text-gray-600">Suport</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-gold mb-1">∞</div>
+              <div class="text-sm text-gray-600">Flexibilitate</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Facilities -->
+        <div class="mb-16">
+          <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-8">Facilități incluse</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Lumini ambientale RGB</h3>
+                <p class="text-sm text-gray-600">Lumini ambientale RGB pe tavan care se schimbă în funcție de dorință</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Sistem de sunet</h3>
+                <p class="text-sm text-gray-600">Sistem de sunet profesional pentru petrecere</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Spațiu pentru copii</h3>
+                <p class="text-sm text-gray-600">Spațiu dedicat pentru copii în sezonul cald</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Accesibilitate</h3>
+                <p class="text-sm text-gray-600">Rampă, accesuri și toaletă pentru persoane cu dizabilități</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Parcare generoasă</h3>
+                <p class="text-sm text-gray-600">Peste 80 de locuri, supravegheată video</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Meniuri pentru copii</h3>
+                <p class="text-sm text-gray-600">Meniuri speciale adaptate pentru copii de toate vârstele</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="bg-gradient-to-br from-royal-blue to-royal-blue-dark rounded-2xl p-8 md:p-10 text-white text-center">
+          <h2 class="text-2xl md:text-3xl font-semibold mb-4">Gata să transformăm botezul într-o experiență memorabilă?</h2>
+          <p class="text-lg text-gray-200 mb-6 max-w-2xl mx-auto">
+            Contactează-ne astăzi pentru o consultație personalizată și descoperă cum putem face din botezul copilului tău ceva de neuitat.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/contact/" class="btn-secondary inline-flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              Contactează-ne
+            </a>
+            <a 
+              href="https://wa.me/40748810637?text=Bună!%20Aș%20dori%20să%20organizez%20un%20botez%20la%20Odissea."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-6 py-4 rounded-lg font-semibold transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-royal-blue relative overflow-hidden inline-flex items-center justify-center gap-2 group"
+              style="background: linear-gradient(to right, #E5E7EB, #D1D5DB); color: #1E293B; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"
+            >
+              <span class="absolute inset-0 -translate-x-full transition-transform duration-700 group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent"></span>
+              <svg class="w-5 h-5 relative z-10" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+              </svg>
+              <span class="relative z-10">WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FAQ faqs={faqs} category="Întrebări frecvente despre botez" />
+  </main>
+  <Footer />
+  <BackToTop />
+  <WhatsAppSticky />
+
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+</BaseLayout>
+
+<style>
+  /* Breadcrumb styles */
+  .breadcrumb-nav {
+    color: white;
+  }
+
+  .breadcrumb-link {
+    color: white !important;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb-link:hover {
+    color: #C9A961 !important;
+  }
+
+  .breadcrumb-separator {
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+
+  .breadcrumb-current {
+    color: white !important;
+    font-weight: 600;
+  }
+
+  /* Breadcrumb styles in hero */
+  .breadcrumb-hero {
+    color: white;
+  }
+
+  .breadcrumb-hero-link {
+    color: white !important;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb-hero-link:hover {
+    color: #C9A961 !important;
+  }
+
+  .breadcrumb-hero-separator {
+    color: white !important;
+  }
+
+  .breadcrumb-hero-current {
+    color: white !important;
+    font-weight: 500;
+  }
+
+  /* Silver button hover effects */
+  a[href*="wa.me"]:hover {
+    background: linear-gradient(to right, #F3F4F6, #E5E7EB) !important;
+    box-shadow: 0 0 20px rgba(229, 231, 235, 0.6), 0 10px 10px -5px rgba(229, 231, 235, 0.3) !important;
+  }
+</style>

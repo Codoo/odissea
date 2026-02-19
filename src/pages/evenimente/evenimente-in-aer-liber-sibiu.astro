@@ -1,0 +1,377 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import BackToTop from '../../components/BackToTop.astro';
+import WhatsAppSticky from '../../components/WhatsAppSticky.astro';
+import FAQ from '../../components/FAQ.astro';
+import { generateBreadcrumbSchema } from '../../utils/schema';
+
+const breadcrumbSchema = generateBreadcrumbSchema([
+  { name: 'Acasă', url: '/' },
+  { name: 'Evenimente', url: '/evenimente' },
+  { name: 'Evenimente în aer liber', url: '/evenimente/evenimente-in-aer-liber-sibiu/' }
+]);
+
+const faqs = [
+  {
+    question: 'Ce tipuri de evenimente puteți organiza în aer liber?',
+    answer: 'Organizăm cununii civile, petreceri de aniversare, petreceri tematice și orice alt tip de eveniment care beneficiază de spațiul nostru exterior unic.'
+  },
+  {
+    question: 'Când se pot organiza evenimente în aer liber?',
+    answer: 'Evenimentele în aer liber se pot organiza de la primăvară până la toamnă, în funcție de condițiile meteorologice. Avem pergole și spații acoperite pentru protecție.'
+  },
+  {
+    question: 'Ce include grădina exterioară?',
+    answer: 'Grădina noastră include pergole elegante, locuri de stat confortabile, spațiu pentru cununii civile în aer liber, zone de socializare și acces direct la sală pentru evenimente combinate.'
+  },
+  {
+    question: 'Ce se întâmplă dacă plouă?',
+    answer: 'Avem planuri de rezervă pentru cazul în care vremea nu permite evenimentul în aer liber. Putem muta evenimentul în sală sau folosim spațiile acoperite din grădină.'
+  },
+  {
+    question: 'Putem combina evenimentul în aer liber cu cel din sală?',
+    answer: 'Da, mulți clienți aleg să organizeze cununia în grădină și petrecerea în sală, sau invers. Oferim flexibilitate completă pentru a combina cele două spații.'
+  },
+  {
+    question: 'Aveți sistem de sunet pentru evenimente exterioare?',
+    answer: 'Da, putem oferi sistem de sunet profesional adaptat pentru spații exterioare, cu acoperire completă a zonei de grădină.'
+  },
+  {
+    question: 'Cât de mare este grădina exterioară?',
+    answer: 'Grădina noastră exterioară este generoasă și bine amenajată, oferind spațiu confortabil pentru evenimente de până la 200 persoane în configurație exterioară.'
+  },
+  {
+    question: 'Aveți iluminat pentru evenimente seara?',
+    answer: 'Da, grădina este complet iluminată cu sisteme profesionale care creează atmosferă magică pentru evenimente de seară.'
+  },
+  {
+    question: 'Se pot organiza cununii civile în grădină?',
+    answer: 'Absolut! Grădina noastră este perfectă pentru cununii civile, cu spațiu dedicat, decor natural și atmosferă romantică.'
+  },
+  {
+    question: 'Ce costuri suplimentare sunt pentru evenimente în aer liber?',
+    answer: 'Costurile variază în funcție de tipul evenimentului și serviciile suplimentare. Vă rugăm să ne contactați pentru o ofertă personalizată.'
+  }
+];
+---
+
+<BaseLayout
+  title="Locație outdoor pentru evenimente în Sibiu | Odissea"
+  description="Locație pentru evenimente în aer liber în Sibiu, cu grădină complet amenajată și vedere spre munți. Ideală pentru ceremonii, cununii civile și petreceri elegante, cu posibilitate de organizare flexibilă."
+  canonical="/evenimente/evenimente-in-aer-liber-sibiu/"
+  ogImage="/images/events/aer-liber.webp"
+  ogType="website"
+>
+  <Navbar />
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden text-white" style="min-height: 70vh;">
+      <!-- Cover Image Background -->
+      <div class="absolute inset-0">
+        <img 
+          src="/images/events/aer-liber.webp" 
+          alt="Evenimente in aer liber Sibiu - Sala evenimente cu gradina exterioara"
+          class="w-full h-full object-cover"
+          style="object-position: 50% 30%;"
+          loading="eager"
+        />
+        <div class="absolute inset-0 bg-gradient-to-br from-royal-blue/90 via-royal-blue-dark/85 to-royal-blue-darker/90"></div>
+      </div>
+      <!-- Breadcrumb positioned below logo in hero -->
+      <div class="container-custom relative z-10">
+        <nav class="pt-12 pb-2 text-[10px] md:text-xs breadcrumb-hero" aria-label="Breadcrumb">
+          <ol class="flex flex-wrap items-center gap-1">
+            <li><a href="/" class="breadcrumb-hero-link">Acasă</a></li>
+            <li class="mx-0.5 breadcrumb-hero-separator">/</li>
+            <li><a href="/evenimente/" class="breadcrumb-hero-link">Evenimente</a></li>
+            <li class="mx-0.5 breadcrumb-hero-separator">/</li>
+            <li class="breadcrumb-hero-current">Evenimente în aer liber</li>
+          </ol>
+        </nav>
+      </div>
+      <div class="container-custom py-20 md:py-32 lg:py-40 relative z-10">
+        <div class="max-w-4xl mx-auto text-center reveal">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-sans font-normal mb-6 text-white">
+            Evenimente în aer liber la Odissea Events Hall
+          </h1>
+          <p class="text-xl md:text-2xl text-gray-200 max-w-2xl mx-auto">
+            Singura sală de evenimente din Sibiu cu grădină exterioară complet amenajată. Transformă evenimentul tău într-o experiență unică în natură, cu pergole elegante și atmosferă magică.
+          </p>
+        </div>
+      </div>
+      <!-- Wave Separator -->
+      <div class="absolute bottom-0 left-0 right-0 overflow-hidden" style="line-height: 0;">
+        <svg class="w-full h-12 md:h-20 block" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section-padding bg-white">
+      <div class="container-custom max-w-5xl">
+        <!-- Intro -->
+        <div class="prose prose-lg max-w-none mb-16">
+          <p class="text-lg md:text-xl text-gray-700 leading-relaxed mb-6">
+            La Odissea Events Hall oferim ceva unic în Sibiu: o grădină exterioară complet amenajată, perfectă pentru evenimente în aer liber. Indiferent că vrei să organizezi o cununie civilă romantică, o petrecere de aniversare sub cerul liber sau orice alt tip de eveniment care beneficiază de spațiul natural, cu vedere excelentă către munți, grădina noastră exterioară este soluția perfectă.
+          </p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Grădină exterioară unică</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Singura sală de evenimente din Sibiu cu grădină exterioară complet amenajată. Pergole elegante, locuri de stat confortabile și spațiu generos pentru activități.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Cununii civile romantice</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Spațiu dedicat pentru cununii civile, cu decor natural și atmosferă romantică. Perfect pentru sărbătorirea momentului cel mai important al vieții tale.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Flexibilitate combinată</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Posibilitate de combinare a spațiului exterior cu cel interior. Mulți clienți aleg să organizeze cununia în grădină și petrecerea în sală.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-royal-blue/10 to-gold/10 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Sistem de sunet exterior</h3>
+                <p class="text-gray-600 leading-relaxed">
+                  Sistem de sunet profesional adaptat pentru spații exterioare, cu acoperire completă a zonei de grădină și iluminare pentru evenimente de seară.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Benefits Section -->
+        <div class="bg-gradient-to-br from-royal-white-light to-white rounded-2xl p-8 md:p-10 mb-16">
+          <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-6">De ce să alegi Odissea pentru evenimente în aer liber?</h2>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            Alegând Odissea Events Hall pentru evenimentul tău în aer liber, beneficiezi de singura grădină exterioară complet amenajată din Sibiu, flexibilitate maximă și planuri de rezervă pentru vreme nefavorabilă.
+          </p>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="text-center">
+              <div class="text-3xl font-bold text-royal-blue mb-1">200+</div>
+              <div class="text-sm text-gray-600">Capacitate exterioară</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-gold mb-1">100%</div>
+              <div class="text-sm text-gray-600">Unic în Sibiu</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-royal-blue mb-1">24/7</div>
+              <div class="text-sm text-gray-600">Suport</div>
+            </div>
+            <div class="text-center">
+              <div class="text-3xl font-bold text-gold mb-1">∞</div>
+              <div class="text-sm text-gray-600">Flexibilitate</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Facilities -->
+        <div class="mb-16">
+          <h2 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-8">Facilități incluse</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Pergole elegante</h3>
+                <p class="text-sm text-gray-600">Pergole care oferă protecție și umbră</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Locuri de stat</h3>
+                <p class="text-sm text-gray-600">Locuri confortabile pentru socializare</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Spațiu pentru cununii</h3>
+                <p class="text-sm text-gray-600">Spațiu dedicat pentru cununii civile</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Sistem de sunet</h3>
+                <p class="text-sm text-gray-600">Sistem de sunet profesional pentru exterior</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Iluminare profesională</h3>
+                <p class="text-sm text-gray-600">Iluminare pentru evenimente de seară</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-royal-blue/10 flex items-center justify-center">
+                <svg class="w-5 h-5 text-royal-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">Parcare generoasă</h3>
+                <p class="text-sm text-gray-600">Peste 80 de locuri, supravegheată video</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="bg-gradient-to-br from-royal-blue to-royal-blue-dark rounded-2xl p-8 md:p-10 text-white text-center">
+          <h2 class="text-2xl md:text-3xl font-semibold mb-4">Gata să transformăm evenimentul tău în aer liber într-o experiență memorabilă?</h2>
+          <p class="text-lg text-gray-200 mb-6 max-w-2xl mx-auto">
+            Contactează-ne astăzi pentru o consultație personalizată și descoperă cum putem face din evenimentul tău în aer liber ceva de neuitat.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/contact/" class="btn-secondary inline-flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              Contactează-ne
+            </a>
+            <a 
+              href="https://wa.me/40748810637?text=Bună!%20Aș%20dori%20să%20organizez%20un%20eveniment%20în%20aer%20liber%20la%20Odissea."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-6 py-4 rounded-lg font-semibold transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-royal-blue relative overflow-hidden inline-flex items-center justify-center gap-2 group"
+              style="background: linear-gradient(to right, #E5E7EB, #D1D5DB); color: #1E293B; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);"
+            >
+              <span class="absolute inset-0 -translate-x-full transition-transform duration-700 group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent"></span>
+              <svg class="w-5 h-5 relative z-10" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+              </svg>
+              <span class="relative z-10">WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FAQ faqs={faqs} category="Întrebări frecvente despre evenimente în aer liber" />
+  </main>
+  <Footer />
+  <BackToTop />
+  <WhatsAppSticky />
+
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+</BaseLayout>
+
+<style>
+  /* Breadcrumb styles */
+  .breadcrumb-nav {
+    color: white;
+  }
+
+  .breadcrumb-link {
+    color: white !important;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb-link:hover {
+    color: #C9A961 !important;
+  }
+
+  .breadcrumb-separator {
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+
+  .breadcrumb-current {
+    color: white !important;
+    font-weight: 600;
+  }
+
+  /* Breadcrumb styles in hero */
+  .breadcrumb-hero {
+    color: white;
+  }
+
+  .breadcrumb-hero-link {
+    color: white !important;
+    transition: color 0.2s ease;
+  }
+
+  .breadcrumb-hero-link:hover {
+    color: #C9A961 !important;
+  }
+
+  .breadcrumb-hero-separator {
+    color: white !important;
+  }
+
+  .breadcrumb-hero-current {
+    color: white !important;
+    font-weight: 500;
+  }
+
+  /* Silver button hover effects */
+  a[href*="wa.me"]:hover {
+    background: linear-gradient(to right, #F3F4F6, #E5E7EB) !important;
+    box-shadow: 0 0 20px rgba(229, 231, 235, 0.6), 0 10px 10px -5px rgba(229, 231, 235, 0.3) !important;
+  }
+</style>

@@ -1,0 +1,376 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import BackToTop from '../../components/BackToTop.astro';
+import WhatsAppSticky from '../../components/WhatsAppSticky.astro';
+import EventTypesCarousel from '../../components/EventTypesCarousel.astro';
+import RevelionStickyBar from '../../components/RevelionStickyBar.astro';
+import { getEventImageDimensions } from '../../utils/image';
+
+const eventImageDims = getEventImageDimensions();
+
+interface EventType {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  link: string;
+  icon: string;
+  gradient: string;
+  featured?: boolean;
+}
+
+const eventTypes: EventType[] = [
+  {
+    id: 'nunta',
+    title: 'Nuntă',
+    description: 'Nunți elegante și memorabile într-un cadru rafinat și profesional. Capacitate până la 330 persoane, ring de dans 100mp, personalizare completă.',
+    image: '/images/events/nunta.webp',
+    link: '/evenimente/nunta-sibiu/',
+    icon: '💍',
+    gradient: 'from-pink-500 via-rose-500 to-red-500',
+    featured: true
+  },
+  {
+    id: 'botez',
+    title: 'Botez',
+    description: 'Petrecere elegantă pentru botezul copilului tău. Capacitate flexibilă de la 100 persoane, spațiu dedicat pentru copii, meniuri speciale adaptate.',
+    image: '/images/events/botez.webp',
+    link: '/evenimente/botez-sibiu/',
+    icon: '👶',
+    gradient: 'from-blue-400 via-cyan-400 to-teal-400',
+    featured: true
+  },
+  {
+    id: 'petreceri',
+    title: 'Petreceri',
+    description: 'Petreceri de toate tipurile: aniversări, majorate, nuntă de argint, banchete, baluri, reuniuni de liceu. Personalizare completă a decorului și meniului.',
+    image: '/images/events/petreceri.webp',
+    link: '/evenimente/petreceri-sibiu/',
+    icon: '🎉',
+    gradient: 'from-purple-500 via-pink-500 to-orange-500',
+    featured: true
+  },
+  {
+    id: 'revelion',
+    title: 'Revelion',
+    description: 'Petrecere de Revelion de neuitat într-un cadru premium, cu meniu rafinat, decor tematic și atmosferă festivă.',
+    image: '/images/events/revelion2026-hero.webp',
+    link: '/evenimente/revelion-sibiu/',
+    icon: '🥂',
+    gradient: 'from-yellow-400 via-orange-500 to-red-500',
+    featured: true
+  },
+  {
+    id: 'corporate',
+    title: 'Corporate',
+    description: 'Spațiu profesional pentru conferințe, teambuilding, prezentări produse, Christmas party. Coffee break, bufet cald și rece, reconfigurare sală.',
+    image: '/images/events/corporate.webp',
+    link: '/evenimente/evenimente-corporate-sibiu/',
+    icon: '💼',
+    gradient: 'from-slate-600 via-gray-600 to-slate-700'
+  },
+  {
+    id: 'club-edition',
+    title: 'Odissea Club Edition',
+    description: 'Experiență unică în Sibiu: combină eleganța unei săli premium cu atmosfera unui club modern. Canapele proprii integrate, design special.',
+    image: '/images/events/club-edition.webp',
+    link: '/evenimente/club-edition-sibiu/',
+    icon: '🎶',
+    gradient: 'from-indigo-500 via-purple-500 to-pink-500'
+  },
+  {
+    id: 'evenimente-proprii',
+    title: 'Evenimente proprii',
+    description: 'Concerte cu artiști apreciați, reprezentații cu muzică de operă, petreceri retro-dance, degustări cu meniuri speciale. Evenimente culturale și de divertisment.',
+    image: '/images/events/evenimente-proprii.webp',
+    link: '/evenimente/evenimente-proprii/',
+    icon: '🌟',
+    gradient: 'from-amber-400 via-yellow-400 to-orange-400'
+  },
+  {
+    id: 'aer-liber',
+    title: 'Evenimente în aer liber',
+    description: 'Grădină exterioară complet amenajată, unică în Sibiu. Cununii civile, petreceri de aniversare sub cerul liber, cu vedere excelentă către munți.',
+    image: '/images/events/aer-liber.webp',
+    link: '/evenimente/evenimente-in-aer-liber-sibiu/',
+    icon: '🌳',
+    gradient: 'from-green-400 via-emerald-500 to-teal-500'
+  }
+];
+---
+
+<BaseLayout
+  title="Evenimente organizate la Odissea Events Hall Sibiu"
+  description="Organizăm nunți, botezuri, petreceri, majorate și evenimente corporate în Sibiu, într-un spațiu flexibil pentru 100–330 de invitați. Ring generos, grădină amenajată și servicii complete."
+  canonical="/evenimente/"
+  ogImage="/images/opengraph.webp"
+  ogType="website"
+>
+  <Navbar />
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-royal-blue via-royal-blue-dark to-royal-blue-darker text-white">
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gold rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-gold-light rounded-full blur-3xl"></div>
+      </div>
+      <div class="container-custom section-padding relative z-10">
+        <div class="max-w-4xl mx-auto text-center reveal">
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-sans font-normal mb-6 text-white">
+            Tipuri de evenimente
+          </h1>
+          <p class="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto mb-8">
+            Odissea Events Hall este locația perfectă pentru orice tip de eveniment. Descoperă opțiunile noastre și alege cea mai potrivită pentru tine.
+          </p>
+          <button
+            onclick="window.openEventTypesModal?.()"
+            class="btn-secondary inline-flex items-center gap-2 group"
+          >
+            <span>Vezi toate tipurile de evenimente</span>
+            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <!-- Wave Separator -->
+      <div class="absolute bottom-0 left-0 right-0 overflow-hidden" style="line-height: 0;">
+        <svg class="w-full h-12 md:h-20 block" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Featured Events Section -->
+    <section class="section-padding bg-white">
+      <div class="container-custom">
+        <div class="text-center mb-12 reveal">
+          <h2 class="text-3xl md:text-4xl font-sans font-bold mb-4 text-royal-blue">
+            Evenimente populare
+          </h2>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            Cele mai căutate tipuri de evenimente
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+          {eventTypes.filter(e => e.featured).map((event, index) => (
+            <a
+              href={event.link}
+              class="group relative reveal overflow-hidden rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2"
+              style={`animation-delay: ${index * 100}ms`}
+            >
+              <!-- Image Container -->
+              <div class="relative h-80 overflow-hidden">
+                <!-- Fallback Gradient -->
+                <div class={`absolute inset-0 bg-gradient-to-br ${event.gradient} flex items-center justify-center event-image-fallback-${event.id}`}>
+                  <div class="text-center text-white">
+                    <div class="text-7xl mb-4">{event.icon}</div>
+                    <div class="text-3xl font-sans font-normal">{event.title}</div>
+                  </div>
+                </div>
+                <img
+                  src={event.image}
+                  alt={event.id === 'nunta' ? 'Sala de nunta Sibiu - Sali de nunti Sibiu - Odissea Events Hall' : event.id === 'revelion' ? 'Revelion Sibiu - Events Hall Sibiu' : event.id === 'aer-liber' ? 'Evenimente in aer liber Sibiu - Sala evenimente cu gradina' : `${event.title} la Odissea Events Hall Sibiu - ${event.description}`}
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 event-image-${event.id}"
+                  loading="lazy"
+                  width={eventImageDims.width}
+                  height={eventImageDims.height}
+                  sizes={eventImageDims.sizes}
+                  onload={`this.parentElement.querySelector('.event-image-fallback-${event.id}').style.display='none'`}
+                  onerror={`this.style.display='none'; this.parentElement.querySelector('.event-image-fallback-${event.id}').style.display='flex'`}
+                />
+                <!-- Overlay Gradient -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                
+                <!-- Content Overlay -->
+                <div class="absolute inset-0 flex flex-col justify-end p-8 text-white">
+                  <div class="mb-4">
+                    <h3 class="text-3xl md:text-4xl font-sans font-bold mb-3">{event.title}</h3>
+                    <p class="text-gray-200 text-lg mb-4">{event.description}</p>
+                  </div>
+                  <span class="inline-flex items-center gap-2 text-white font-semibold group-hover:gap-3 transition-all duration-300">
+                    Află mai multe
+                    <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- All Events Grid -->
+    <section class="section-padding bg-gradient-to-br from-royal-white-light via-white to-royal-white-light">
+      <div class="container-custom">
+        <div class="text-center mb-12 reveal">
+          <h2 class="text-3xl md:text-4xl font-sans font-bold mb-4 text-royal-blue">
+            Toate evenimentele
+          </h2>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            Descoperă toate opțiunile disponibile
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {eventTypes.map((event, index) => (
+            <a
+              href={event.link}
+              class="group relative reveal overflow-hidden bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2"
+              style={`animation-delay: ${index * 50}ms`}
+            >
+              <!-- Image Container -->
+              <div class="relative h-64 overflow-hidden">
+                <!-- Fallback Gradient -->
+                <div class={`absolute inset-0 bg-gradient-to-br ${event.gradient} flex items-center justify-center event-image-fallback-${event.id}`}>
+                  <div class="text-center text-white">
+                    <div class="text-5xl mb-3">{event.icon}</div>
+                    <div class="text-xl font-sans">{event.title}</div>
+                  </div>
+                </div>
+                <img
+                  src={event.image}
+                  alt={`${event.title} la Odissea Events Hall Sibiu - ${event.description}`}
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 event-image-${event.id}"
+                  loading="lazy"
+                  width={eventImageDims.width}
+                  height={eventImageDims.height}
+                  sizes={eventImageDims.sizes}
+                  onload={`this.parentElement.querySelector('.event-image-fallback-${event.id}').style.display='none'`}
+                  onerror={`this.style.display='none'; this.parentElement.querySelector('.event-image-fallback-${event.id}').style.display='flex'`}
+                />
+                <!-- Overlay Gradient -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+              
+              <!-- Content -->
+              <div class="p-6">
+                <h3 class="text-2xl font-sans font-bold text-royal-blue mb-3 group-hover:text-gold transition-colors duration-300">
+                  {event.title}
+                </h3>
+                <p class="text-gray-700 text-sm mb-4 line-clamp-2">
+                  {event.description}
+                </p>
+                <span class="text-gold flex items-center gap-2 group-hover:gap-3 transition-all duration-300 text-sm font-semibold">
+                  Află mai multe
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding bg-gradient-to-br from-royal-blue via-royal-blue-dark to-royal-blue-darker text-white">
+      <div class="container-custom text-center">
+        <h2 class="text-3xl md:text-4xl font-sans font-bold mb-4 text-white">
+          Nu găsești ce cauți?
+        </h2>
+        <p class="text-xl mb-8 text-gray-200">
+          Contactează-ne pentru o consultație personalizată
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/contact/" class="btn-secondary">
+            Programează vizionare
+          </a>
+          <a
+            href="https://wa.me/40748810637?text=Bună!%20Aș%20dori%20să%20aflu%20mai%20multe%20despre%20evenimentele%20Odissea."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-white/10 backdrop-blur-sm text-white border-2 border-white/30 hover:bg-white/20 hover:border-white/50 rounded-lg font-semibold transition-all duration-300 inline-flex items-center justify-center gap-2 events-whatsapp-btn"
+            style="color: white !important;"
+          >
+            <span style="color: white !important;">Contactează-ne pe WhatsApp</span>
+            <svg class="w-4 h-4 transition-transform duration-300 group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24" style="color: white !important;">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <BackToTop />
+  <WhatsAppSticky />
+  <EventTypesCarousel />
+</BaseLayout>
+
+<style>
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Button sizing for events page */
+  .events-whatsapp-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    min-width: 180px;
+  }
+
+  @media (max-width: 640px) {
+    .events-whatsapp-btn {
+      padding: 0.5rem 1rem !important;
+      font-size: 0.8125rem !important;
+      font-weight: 500 !important;
+    }
+
+    .events-whatsapp-btn svg {
+      width: 1rem !important;
+      height: 1rem !important;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    if (typeof window === 'undefined') return;
+
+    const reveals = document.querySelectorAll('.reveal');
+    
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    reveals.forEach((reveal) => {
+      revealObserver.observe(reveal);
+    });
+  })();
+</script>

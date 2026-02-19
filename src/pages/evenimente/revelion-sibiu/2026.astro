@@ -1,0 +1,1552 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+import BackToTop from '../../../components/BackToTop.astro';
+import WhatsAppSticky from '../../../components/WhatsAppSticky.astro';
+import FAQ from '../../../components/FAQ.astro';
+import SilkBackground from '../../../components/SilkBackground.astro';
+import { generateBreadcrumbSchema, generateEventSchema } from '../../../utils/schema';
+
+const breadcrumbSchema = generateBreadcrumbSchema([
+  { name: 'Acasă', url: '/' },
+  { name: 'Evenimente', url: '/evenimente' },
+  { name: 'Revelion', url: '/evenimente/revelion-sibiu/' },
+  { name: 'Revelion 2026', url: '/evenimente/revelion-sibiu/2026/' }
+]);
+
+const eventSchema = generateEventSchema({
+  name: 'Revelion Odissea - All Around the World 2026',
+  description: 'Petrecere de Revelion de neuitat la Odissea Events Hall. Meniu premium, cocktailuri internaționale, muzică live și atmosferă magică pentru începutul anului 2026.',
+  startDate: '2025-12-31T20:00:00+02:00',
+  endDate: '2026-01-01T02:00:00+02:00',
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  image: ['https://odissea-events.ro/images/events/revelion.webp'],
+  offers: [
+    {
+      name: 'Preț individual',
+      price: '700',
+      priceCurrency: 'RON',
+      availability: 'https://schema.org/InStock',
+      url: 'https://odissea-events.ro/evenimente/revelion-sibiu/2026/'
+    },
+    {
+      name: 'Preț copii',
+      price: '500',
+      priceCurrency: 'RON',
+      availability: 'https://schema.org/InStock',
+      url: 'https://odissea-events.ro/evenimente/revelion-sibiu/2026/'
+    },
+    {
+      name: 'Preț grupuri (Negociat)',
+      availability: 'https://schema.org/PreOrder',
+      url: 'https://odissea-events.ro/evenimente/revelion-sibiu/2026/'
+    }
+  ]
+});
+
+const eventData = {
+  title: 'Revelion Odissea - All Around the World 2026',
+  date: '31 Decembrie 2025',
+  time: '20:00 - 02:00',
+  location: 'Odissea Events Hall, Sibiu',
+  capacity: '330 persoane',
+  price: {
+    individual: '700 lei',
+    group: 'Contactează-ne pentru reducere'
+  },
+  musicVideos: [
+    {
+      title: 'Refrene de Altădată',
+      youtubeId: '7leyFp0BBTY',
+      countries: ['🇷🇴', '🇺🇸'],
+      startTime: 2
+    },
+    {
+      title: 'Muzică Grecească',
+      youtubeId: '2hC9U1qA5_0',
+      countries: ['🇬🇷']
+    },
+    {
+      title: 'Fiesta Latina',
+      youtubeId: 'nZptT_jLzuw',
+      countries: ['🇪🇸']
+    },
+    {
+      title: 'Folclor',
+      youtubeId: '1o1TS_WZI_c',
+      countries: ['🇷🇴'],
+      startTime: 3
+    },
+    {
+      title: 'Muzică de Petrecere',
+      youtubeId: 'duHDuBvnLew',
+      countries: ['🇷🇴'],
+      startTime: 6
+    },
+    {
+      title: 'Old School Clubbing',
+      youtubeId: 'DHttFTDWOB8',
+      countries: ['🇺🇸', '🇷🇴']
+    }
+  ],
+  foodMenu: {
+    aperitiv: [
+      { name: 'Vol-au-vent cu salată de vinete și plante aromate', icon: '🥂' },
+      { name: 'Ruladă de porc cu spanac și mozzarella în mantiă de bacon', icon: '🥓' },
+      { name: 'File de șalău în crustă de cartofi', icon: '🐟' },
+      { name: 'Trandafir cu salam Milano', icon: '🌹' }
+    ],
+    principal: [
+      { name: 'Mușchiuleț de porc în crustă foi etaj', icon: '🍖' },
+      { name: 'Pui la cuptor cu legume', icon: '🍗' },
+      { name: 'Risotto cu hribi de pădure', icon: '🍄' }
+    ],
+    desert: [
+      { name: 'Tort de Revelion', icon: '🎂' },
+      { name: 'Prăjituri variate', icon: '🍰' },
+      { name: 'Fructe proaspete', icon: '🍇' }
+    ]
+  },
+  drinkMenu: [
+    {
+      title: 'Statele Unite ale Americii',
+      countries: ['🇺🇸'],
+      items: [
+        { name: 'Manhattan', description: 'Whiskey, vermut dulce, bitter' },
+        { name: 'Whiskey Sour', description: 'Whiskey, fresh lămâie, sirop, bitter' },
+        { name: 'Cosmopolitan', description: 'Vodka, Triplu sec, suc cranberry, fresh lămâie' }
+      ]
+    },
+    {
+      title: 'Italia',
+      countries: ['🇮🇹'],
+      items: [
+        { name: 'Negroni', description: 'Gin, Campari, Vermut rosu' },
+        { name: 'Negroni Sbagliato', description: 'Campari, Vermut rosu si Proseco' },
+        { name: 'Aperol Spritz', description: 'Aperol, Prosecco, apă minerală, portocală' },
+        { name: 'Hugo', description: 'Prosecco, sirop de soc, apă minerală, mentă, lime' }
+      ]
+    },
+    {
+      title: 'Marea Britanie',
+      countries: ['🇬🇧'],
+      items: [
+        { name: 'Peach Jadoo', description: 'Gin, lichior de piersică, apă tonică, mentă, lime' }
+      ]
+    },
+    {
+      title: 'Mexic',
+      countries: ['🇲🇽'],
+      items: [
+        { name: 'Paloma', description: 'Tequila, suc grapefruit, lime, sirop' }
+      ]
+    },
+    {
+      title: 'Long Drinks',
+      countries: ['🌍'],
+      isInternational: true,
+      items: [
+        { name: 'Cuba Libre', description: '' },
+        { name: 'Gin & Tonic', description: '' },
+        { name: 'Vodka mix', description: '' },
+        { name: 'Whisky mix', description: '' },
+        { name: 'Campari orange', description: '' }
+      ]
+    },
+    {
+      title: 'Băuturi Single',
+      countries: ['🌍'],
+      isInternational: true,
+      items: [
+        { name: 'Coniac Courvoisier', description: '' },
+        { name: 'Whisky Johnnie Walker Black Label', description: '' },
+        { name: 'Vodka Absolut', description: '' },
+        { name: 'Gin Tanqueray', description: '' },
+        { name: 'Martini Bianco', description: '' }
+      ]
+    },
+    {
+      title: 'Vin Îmbuteliat și Prosecco',
+      countries: ['🌍'],
+      isInternational: true,
+      items: [
+        { name: 'Vin Crama "Sarica Niculitel"', description: 'alb/rose/rosu' },
+        { name: 'Prosecco Miazzi', description: '' }
+      ]
+    },
+    {
+      title: 'Bere',
+      countries: ['🌍'],
+      isInternational: true,
+      items: [
+        { name: 'Birra Moretti', description: '' },
+        { name: 'Ciuc', description: '' }
+      ]
+    }
+  ],
+  foodMenuDetailed: [
+    {
+      title: 'Fine dining Amuse bouche (350g)',
+      countries: [],
+      items: [
+        { name: 'Parfait de rață cu portocală confiată', description: 'și jeleu de Grand Marnier, servit cu crostini aurii și microverdeață', country: '🇫🇷' },
+        { name: 'Pâté en croûte de porc și creier', description: 'cu fistic și trufe negre', country: '🇫🇷' },
+        { name: 'Sfoglia di formaggi maturi', description: '(Brie, Gorgonzola, Grana Padano), cu pere caramelizate în vin alb și miere trufată, finisate cu pudră de alune', country: '🇮🇹' },
+        { name: 'Mosaic de vită', description: 'limbă, măduvioară și legume confiate, în aspic fin de oase, cu note delicate de hrean', country: '🇷🇴' },
+        { name: 'Remoulade de țelină cu rodie', description: 'și dressing de citrice, în coșuleț crocant de parmezan', country: '🇧🇪' },
+        { name: 'Gravlax de somon', description: 'cu mousse de avocado și lime', country: '🇸🇪' }
+      ]
+    },
+    {
+      title: 'Fel principal de peste (320g)',
+      countries: [],
+      items: [
+        { name: 'Butter fish în crustă crocantă de semințe și ierburi', description: 'servit cu risotto cremos cu șofran, sos beurre blanc de citrice și salată fresh de fenicul și portocală', country: '🇯🇵🇮🇹' }
+      ]
+    },
+    {
+      title: 'Fel principal de carne (350g)',
+      countries: [],
+      items: [
+        { name: 'Mușchi de vită Argentina în sos Burgund', description: 'alături de ruladă de rață confiată (cu umplutură de hribi, foie gras și ierburi verzi), servită cu tartă fină de cartofi cu smântână și cașcaval, piure de țelină și morcovi baby caramelizați', country: '🇦🇷🇫🇷' }
+      ]
+    },
+    {
+      title: 'Goodbye 2025 (150g)',
+      countries: ['🇷🇴'],
+      items: [
+        { name: 'Desert surpriză Odissea', description: '', country: '' }
+      ]
+    }
+  ]
+};
+
+const faqs = [
+  {
+    question: 'Ce include petrecerea de Revelion?',
+    answer: 'Petrecerea de Revelion include meniu special creat pentru ocazie, băuturi incluse, decor tematic, muzică live sau DJ, petarde la miezul nopții și toate facilitățile sălii. Pachetul pentru Petrecerea de Revelion include un meniu de mâncare rafinat, cocktailuri și alte băuturi de excepție, no limit, trupă live și DJ, show de artificii și moment special în aer liber la miezul nopții, decoruri tematice și distracție garantată.'
+  },
+  {
+    question: 'Cât timp înainte trebuie să rezervăm pentru Revelion?',
+    answer: 'Recomandăm rezervarea cu mult timp înainte, de obicei cu 3-6 luni, deoarece Revelion este o perioadă foarte aglomerată și locurile sunt limitate. Rezervarea locurilor depinde de disponibilitate. Ultimele locuri, dacă vor mai fi disponibile, se vor putea rezerva până în data de 30.12.2025.'
+  },
+  {
+    question: 'Care este capacitatea pentru petrecerea de Revelion?',
+    answer: 'Capacitatea pentru petrecerea de Revelion este de până la 330 persoane, în funcție de configurarea aleasă și stilul petrecerii. Numărul maxim de persoane permis pentru evenimentul de Revelion este de 300 persoane.'
+  },
+  {
+    question: 'Aveți meniu special pentru Revelion?',
+    answer: 'Da, creăm meniu special pentru fiecare ediție de Revelion, adaptat tematicii anului. Totul se prepară în bucătăria noastră de 220mp. Conceptul din acest an este „All Around the World", iar bucătarii noștri vă vor încânta cu preparate inspirate din diferite colțuri ale lumii.'
+  },
+  {
+    question: 'Ce se întâmplă la miezul nopții?',
+    answer: 'La miezul nopții organizăm petarde și spectacol de artificii (în funcție de autorizații), creând un moment memorabil pentru toți participanții. Miezul nopții nu va fi unul obișnuit anul acesta. Pe lângă artificiile de pe cer, momentul va fi completat de un show de muzică live și un spectacol de lasere.'
+  },
+  {
+    question: 'Aveți muzică live sau DJ pentru Revelion?',
+    answer: 'Da, oferim atât opțiunea de muzică live cu artiști, cât și DJ profesional, în funcție de ediția de Revelion și tematica aleasă. În noaptea de Revelion 2025-2026, trupa „Andrada & City Dust" se va asigura că distracția este la cote maxime și că ringul de dans rămâne plin pe tot parcursul serii!'
+  },
+  {
+    question: 'Pot rezerva masă pentru Revelion?',
+    answer: 'Da, oferim posibilitatea de rezervare a mesei pentru Revelion, cu locuri garantate și servire la masă pentru o experiență premium.'
+  },
+  {
+    question: 'Ce costuri sunt pentru petrecerea de Revelion?',
+    answer: 'Costul este de 700 RON pentru adulți și 500 RON pentru copii. Prețul include un meniu rafinat, cocktailuri și alte băuturi de excepție, no limit, trupă live și DJ, show de artificii și moment special în aer liber la miezul nopții, precum și decoruri tematice. Pentru grupuri mai mari de 20 de persoane, oferim discounturi suplimentare. Contactează-ne pentru o ofertă personalizată și detalii despre prețuri.'
+  },
+  {
+    question: 'Aveți decor tematic pentru Revelion?',
+    answer: 'Da, fiecare ediție de Revelion are decor tematic special creat pentru ocazie, transformând sala într-un spațiu magic și festiv.'
+  },
+  {
+    question: 'Cum pot fi anunțat despre edițiile viitoare de Revelion?',
+    answer: 'Urmărește-ne pe rețelele de socializare (Instagram, Facebook, TikTok) sau contactează-ne direct pentru a fi anunțat despre edițiile viitoare de Revelion și pentru rezervări prioritare.'
+  }
+];
+---
+
+<BaseLayout
+  title="Revelion Odissea All Around the World 2026 | Petrecere Revelion Premium Sibiu"
+  description="Revelion 2026 la Odissea Events Hall Sibiu. Tematică internațională, meniu fine dining și muzică live într-un cadru elegant pentru 100–330 de invitați. Rezervă din timp."
+  canonical="/evenimente/revelion-sibiu/2026/"
+  ogImage="/images/events/revelion.webp"
+  ogType="event"
+>
+  <Fragment slot="head">
+    <!-- Additional Meta Tags for Event SEO -->
+    <meta name="keywords" content="revelion 2026, petrecere revelion sibiu, odissea events hall, revelion all around the world, evenimente sibiu, sală evenimente cristian, muzică live revelion, meniu revelion premium, andrada city dust, cocktailuri premium sibiu" />
+    <meta name="author" content="Odissea Events Hall" />
+    <meta name="geo.region" content="RO-SB" />
+    <meta name="geo.placename" content="Cristian, Sibiu" />
+    <meta name="geo.position" content="45.7889667;24.0751205" />
+    <meta name="ICBM" content="45.7889667, 24.0751205" />
+    
+    <!-- Event-specific Open Graph -->
+    <meta property="og:event:start_time" content="2025-12-31T20:00:00+02:00" />
+    <meta property="og:event:end_time" content="2026-01-01T02:00:00+02:00" />
+    
+    <!-- Preconnect for YouTube (nocookie domain to prevent third-party cookies) -->
+    <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin />
+    <link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />
+  </Fragment>
+  <Navbar />
+  <main class="pt-20 relative overflow-hidden">
+    <!-- Animated Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+      <SilkBackground color1="#000000" color2="#C9A961" speed={3} scale={1.5} />
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="relative z-10 min-h-screen flex items-center justify-center text-white py-20 overflow-hidden">
+      <!-- Hero Background Image -->
+      <div class="absolute inset-0 z-0">
+        <img 
+          src="/images/events/revelion2026-hero.webp" 
+          alt="Revelion Odissea All Around the World 2026"
+          class="w-full h-full object-cover"
+          loading="eager"
+          sizes="100vw"
+          width="2048"
+          height="1374"
+        />
+        <!-- Fade Overlay for text readability -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black/80"></div>
+      </div>
+      <!-- Particles Canvas for Hero -->
+      <!-- <canvas id="hero-particles-canvas" class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 11; background: transparent;"></canvas> -->
+      <div class="container-custom relative z-20">
+        <!-- Breadcrumb - Hidden visually, only for schema markup -->
+        <nav class="sr-only" aria-label="Breadcrumb">
+          <ol class="breadcrumb-nav">
+            <li><a href="/" class="breadcrumb-link">Acasă</a></li>
+            <li class="breadcrumb-separator">/</li>
+            <li><a href="/evenimente/" class="breadcrumb-link">Evenimente</a></li>
+            <li class="breadcrumb-separator">/</li>
+            <li><a href="/evenimente/revelion-sibiu/" class="breadcrumb-link">Revelion</a></li>
+            <li class="breadcrumb-separator">/</li>
+            <li class="breadcrumb-current">Revelion 2026</li>
+          </ol>
+        </nav>
+        
+        <div class="max-w-5xl mx-auto text-center">
+          <!-- Date Badge -->
+          <div class="inline-block bg-gradient-to-r from-gold/20 to-gold/10 backdrop-blur-sm rounded-2xl px-6 py-3 mb-8 border border-gold/30">
+            <span class="text-lg font-semibold text-gold">31 DECEMBRIE 2025 • 20:00</span>
+          </div>
+
+          <!-- Title -->
+          <h1 class="text-5xl md:text-6xl lg:text-7xl font-sans font-normal mb-6 text-white drop-shadow-2xl">
+            <span class="block">Revelion Odissea</span>
+            <span class="block">
+              All around the world <span class="text-gold font-bold">2026</span>
+            </span>
+          </h1>
+          
+          <p class="text-2xl md:text-3xl text-gray-200 mb-12 max-w-3xl mx-auto leading-relaxed">
+            O călătorie culinară și culturală în jurul lumii într-o singură seară
+          </p>
+
+          <!-- Countdown -->
+          <!-- <div id="countdown" class="mb-12">
+            <div class="grid grid-cols-4 gap-4 md:gap-6 max-w-3xl mx-auto">
+              <div class="bg-black/40 backdrop-blur-md rounded-2xl p-6 border border-gold/30">
+                <div class="text-4xl md:text-5xl font-bold text-gold mb-2" id="days">00</div>
+                <div class="text-sm text-gray-300">Zile</div>
+              </div>
+              <div class="bg-black/40 backdrop-blur-md rounded-2xl p-6 border border-gold/30">
+                <div class="text-4xl md:text-5xl font-bold text-gold mb-2" id="hours">00</div>
+                <div class="text-sm text-gray-300">Ore</div>
+              </div>
+              <div class="bg-black/40 backdrop-blur-md rounded-2xl p-6 border border-gold/30">
+                <div class="text-4xl md:text-5xl font-bold text-gold mb-2" id="minutes">00</div>
+                <div class="text-sm text-gray-300">Minute</div>
+              </div>
+              <div class="bg-black/40 backdrop-blur-md rounded-2xl p-6 border border-gold/30">
+                <div class="text-4xl md:text-5xl font-bold text-gold mb-2" id="seconds">00</div>
+                <div class="text-sm text-gray-300">Secunde</div>
+              </div>
+            </div>
+          </div> -->
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <a 
+              href="/contact/" 
+              class="btn-secondary inline-flex items-center justify-center gap-2 group text-sm px-4 py-2.5"
+            >
+              <span>Rezervă locul</span>
+              <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+            <a 
+              href="https://wa.me/40748810637?text=Bună!%20Aș%20dori%20informații%20pentru%20Revelion%202027."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-4 py-2 rounded-lg font-semibold transition-all duration-300 transform hover:-translate-y-0.5 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black relative overflow-hidden inline-flex items-center justify-center gap-2 group text-xs"
+              style="background: linear-gradient(to right, #E5E7EB, #D1D5DB); color: #1E293B; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); min-width: 160px;"
+            >
+              <span class="absolute inset-0 -translate-x-full transition-transform duration-700 group-hover:translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent"></span>
+              <svg class="w-3.5 h-3.5 relative z-10" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+              </svg>
+              <span class="relative z-10">WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="relative z-10 section-padding bg-gradient-to-b from-black via-gray-900 to-black text-white">
+      <div class="container-custom">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl md:text-5xl font-sans font-normal mb-4 bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent">
+              Prețuri & rezervări
+            </h2>
+            <p class="text-xl text-gray-300">
+              Alege pachetul perfect pentru tine și grupul tău
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            <!-- Individual Price -->
+            <div class="bg-gradient-to-br from-gray-800 to-black rounded-3xl p-8 border-2 border-gold/30 relative overflow-hidden group">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-gold/10 rounded-full blur-3xl"></div>
+              <div class="relative z-10">
+                <div class="text-5xl mb-4">👤</div>
+                <h3 class="text-2xl font-semibold text-white mb-2">Preț individual</h3>
+                <div class="text-4xl font-bold text-gold mb-4">{eventData.price.individual}</div>
+                <p class="text-gray-300 mb-6">Per persoană</p>
+                <ul class="space-y-3 text-gray-300 mb-6">
+                  <li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Meniu complet premium (Fine dining Amuse bouche, fel principal de peste, fel principal de carne, desert surpriză)</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Băuturi nelimitate (alcoolice și nealcoolice din toată lumea)</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Muzică live cu Andrada & City Dust</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>New Year Outdoor Show: lasere, lumini, program live și artificii</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Decor tematic "All Around the World"</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Cocktailuri premium și mixologie de specialitate</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Toate facilitățile sălii premium</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Children Price -->
+            <div class="bg-gradient-to-br from-gray-800 to-black rounded-3xl p-8 border-2 border-gold/30 relative overflow-hidden group">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-gold/10 rounded-full blur-3xl"></div>
+              <div class="relative z-10">
+                <div class="text-5xl mb-4">👤</div>
+                <h3 class="text-2xl font-semibold text-white mb-2">Preț copii</h3>
+                <div class="text-4xl font-bold text-gold mb-4">500 lei</div>
+                <p class="text-gray-300 mb-6">Per copil</p>
+                <ul class="space-y-3 text-gray-300 mb-6">
+                  <li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Meniu complet premium (Fine dining Amuse bouche, fel principal de peste, fel principal de carne, desert surpriză)</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Băuturi nelimitate (nealcoolice din toată lumea)</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Muzică live cu Andrada & City Dust</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>New Year Outdoor Show: lasere, lumini, program live și artificii</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Decor tematic "All Around the World"</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Toate facilitățile sălii premium</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Group Price -->
+            <div class="bg-gradient-to-br from-gold/20 to-gold/10 rounded-3xl p-8 border-2 border-gold relative overflow-hidden group">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-gold/20 rounded-full blur-3xl"></div>
+              <div class="relative z-10">
+                <div class="flex items-center gap-2 mb-4">
+                  <div class="text-5xl">👥</div>
+                  <span class="bg-gold text-black px-3 py-1 rounded-full text-sm font-semibold">REDUCERE</span>
+                </div>
+                <h3 class="text-2xl font-semibold text-white mb-2">Preț grup</h3>
+                <p class="text-gray-300 mb-6 text-lg">Contactează-ne pentru reducere pentru grupuri</p>
+                <ul class="space-y-3 text-gray-300 mb-6">
+                  <li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Toate beneficiile pachetului individual</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Prețuri speciale pentru grupuri</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>Masa rezervată pentru grup</span>
+                  </li>
+                </ul>
+                <a 
+                  href="/contact/" 
+                  class="btn-secondary w-full inline-flex items-center justify-center gap-2 mt-4 group"
+                >
+                  <span>Contactează-ne</span>
+                  <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div class="text-center">
+            <a 
+              href="/contact/" 
+              class="btn-secondary inline-flex items-center justify-center gap-2 group"
+            >
+              <span>Rezervă acum</span>
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Music Videos Section -->
+    <section class="relative z-10 section-padding bg-gradient-to-b from-black via-gray-900 to-black text-white">
+      <div class="container-custom">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl md:text-5xl font-sans font-normal mb-4 bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent">
+              Live Music - All Around the World
+            </h2>
+            <p class="text-xl text-gray-300">
+              Descoperă muzica care va crea atmosferă de neuitat
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            {eventData.musicVideos.map((video) => (
+              <div class="bg-gradient-to-br from-gray-800 to-black rounded-2xl overflow-hidden border-2 border-gold/30 relative group hover:border-gold transition-all duration-300">
+                <!-- Video Embed with Lazy Loading -->
+                <div class="relative aspect-video bg-black video-container-lazy" data-video-id={video.youtubeId} data-start-time={video.startTime || ''}>
+                  <!-- Thumbnail placeholder -->
+                  <div class="absolute inset-0 flex items-center justify-center cursor-pointer video-thumbnail" data-video-id={video.youtubeId}>
+                    <img
+                      src={`https://img.youtube.com/vi/${video.youtubeId}/maxresdefault.jpg`}
+                      alt={`${video.title} - Thumbnail`}
+                      class="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <!-- Play button overlay -->
+                    <div class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/20 transition-colors">
+                      <svg class="w-16 h-16 text-white opacity-90 hover:opacity-100 transition-opacity" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <!-- YouTube iframe (loaded on demand) -->
+                  <iframe
+                    class="w-full h-full absolute inset-0 hidden"
+                    data-src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}${video.startTime ? `?start=${video.startTime}` : ''}`}
+                    title={video.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                    loading="lazy"
+                  ></iframe>
+                </div>
+                
+                <!-- Title and Flags -->
+                <div class="p-4 md:p-6">
+                  <h3 class="text-xl md:text-2xl font-semibold text-white mb-4">{video.title}</h3>
+                  
+                  <!-- Animated Flags -->
+                  <div class="flex items-center gap-3 flex-wrap">
+                    {video.countries.map((flag, index) => (
+                      <div 
+                        class="flag-animation text-4xl md:text-5xl cursor-pointer transform transition-all duration-300 hover:scale-125 hover:rotate-12"
+                        style={`animation-delay: ${index * 0.2}s;`}
+                      >
+                        {flag}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                
+                <!-- Decorative gradient overlay on hover -->
+                <div class="absolute inset-0 bg-gradient-to-br from-gold/0 to-gold/0 group-hover:from-gold/10 group-hover:to-transparent transition-all duration-300 pointer-events-none"></div>
+              </div>
+            ))}
+          </div>
+
+          <!-- CTA -->
+          <div class="text-center">
+            <a 
+              href="/contact/" 
+              class="btn-secondary inline-flex items-center justify-center gap-2 group"
+            >
+              <span>Rezervă locul</span>
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Food Menu Section -->
+    <section class="relative z-10 section-padding bg-gradient-to-b from-black via-gray-900 to-black text-white">
+      <div class="container-custom">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl md:text-5xl font-sans font-normal mb-4 bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent">
+              Meniu culinar - All Around the World
+            </h2>
+            <p class="text-xl text-gray-300">
+              Arome din toate colțurile lumii
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            {eventData.foodMenuDetailed.map((category) => (
+              <div class="bg-gradient-to-br from-gray-800 to-black rounded-2xl overflow-hidden border-2 border-gold/30 relative group hover:border-gold transition-all duration-300">
+                <div class="p-6">
+                  <h3 class="text-xl md:text-2xl font-semibold text-white mb-4">{category.title}</h3>
+                  
+                  <ul class="space-y-4">
+                    {category.items.map((item) => (
+                      <li class="text-gray-300">
+                        <div class="flex items-start gap-3">
+                          {item.country && (
+                            <div class="flex items-center gap-1 flex-shrink-0">
+                              {item.country.match(/[\u{1F1E6}-\u{1F1FF}]{2}/gu)?.map((flag, index) => (
+                                <span 
+                                  class="text-xl md:text-2xl flag-animation"
+                                  style={`animation-delay: ${index * 0.1}s;`}
+                                >
+                                  {flag}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                          <div class="flex-1">
+                            <div class="font-semibold text-white mb-1">{item.name}</div>
+                            {item.description && (
+                              <div class="text-sm text-gray-400">{item.description}</div>
+                            )}
+                          </div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                
+                <!-- Decorative gradient overlay on hover -->
+                <div class="absolute inset-0 bg-gradient-to-br from-gold/0 to-gold/0 group-hover:from-gold/10 group-hover:to-transparent transition-all duration-300 pointer-events-none"></div>
+              </div>
+            ))}
+          </div>
+
+          <!-- CTA -->
+          <div class="text-center">
+            <a 
+              href="/contact/" 
+              class="btn-secondary inline-flex items-center justify-center gap-2 group"
+            >
+              <span>Rezervă acum</span>
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Drink Menu Section -->
+    <section class="relative z-10 section-padding bg-gradient-to-b from-black via-gray-900 to-black text-white">
+      <div class="container-custom">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl md:text-5xl font-sans font-normal mb-4 bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent">
+              Meniu Băuturi - All Around the World
+            </h2>
+            <p class="text-xl text-gray-300">
+              Băuturi nelimitate incluse în preț
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            {eventData.drinkMenu.map((category) => (
+              <div class="bg-gradient-to-br from-gray-800 to-black rounded-2xl overflow-hidden border-2 border-gold/30 relative group hover:border-gold transition-all duration-300">
+                <div class="p-6">
+                  <div class="flex items-center gap-3 mb-4">
+                    <h3 class="text-xl md:text-2xl font-semibold text-white">{category.title}</h3>
+                    {category.isInternational && category.countries.length > 0 && (
+                      <div class="flex items-center gap-2">
+                        {category.countries.map((flag, index) => (
+                          <div 
+                            class="globe-animation text-3xl md:text-4xl"
+                            style={`animation-delay: ${index * 0.2}s;`}
+                          >
+                            {flag}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    {!category.isInternational && category.countries.length > 0 && (
+                      <div class="flex items-center gap-2">
+                        {category.countries.map((flag, index) => (
+                          <div 
+                            class="flag-animation text-2xl md:text-3xl"
+                            style={`animation-delay: ${index * 0.2}s;`}
+                          >
+                            {flag}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  
+                  <ul class="space-y-3">
+                    {category.items.map((item) => (
+                      <li class="text-gray-300">
+                        <div class="font-semibold text-white mb-1">{item.name}</div>
+                        {item.description && (
+                          <div class="text-sm text-gray-400">{item.description}</div>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                
+                <!-- Decorative gradient overlay on hover -->
+                <div class="absolute inset-0 bg-gradient-to-br from-gold/0 to-gold/0 group-hover:from-gold/10 group-hover:to-transparent transition-all duration-300 pointer-events-none"></div>
+              </div>
+            ))}
+          </div>
+
+          <!-- CTA -->
+          <div class="text-center">
+            <a 
+              href="/contact/" 
+              class="btn-secondary inline-flex items-center justify-center gap-2 group"
+            >
+              <span>Rezervă locul</span>
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Premium Letter Section -->
+    <section class="relative z-10 section-padding bg-gradient-to-b from-black via-gray-900 to-black text-white">
+      <div class="container-custom">
+        <div class="max-w-4xl mx-auto">
+          <div class="bg-gradient-to-br from-gray-800/50 to-black/50 backdrop-blur-sm rounded-3xl p-8 md:p-12 border border-gold/20 relative overflow-hidden">
+            <!-- Decorative elements -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-gold/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-48 h-48 bg-gold/5 rounded-full blur-3xl"></div>
+            
+            <div class="relative z-10">
+              <!-- Letter Header -->
+              <div class="mb-8 text-center">
+                <div class="inline-block w-16 h-0.5 bg-gold mb-4"></div>
+                <p class="text-gold text-sm font-semibold tracking-widest uppercase">O Invitație Specială</p>
+              </div>
+
+              <!-- Letter Content -->
+              <div class="space-y-6">
+                <p class="text-gray-200 leading-relaxed text-lg">
+                  În fiecare an, există o singură noapte în care timpul pare să se oprească. O noapte în care alegi nu doar unde vei fi, ci cum vrei să-ți amintești începutul unui nou capitol. La Odissea, credem că această noapte trebuie să fie trăită cu eleganță, emoție și un strop de magie. Motiv pentru care te invităm într-o călătorie „All Around the World", gândită în cel mai mic detaliu pentru un revelion cu adevărat memorabil.
+                </p>
+
+                <p class="text-gray-200 leading-relaxed text-lg">
+                  De la primul pas făcut în sală, simți că intri într-un alt univers. Luminile, muzica, aromele și energia se aliniază într-o armonie rară, ca și cum totul ar fi fost pregătit special pentru tine. În aer plutește acea senzație fină de nerăbdare și promisiune, specifică doar serilor care rămân cu tine mult timp după ce s-au încheiat. Meniul de fine dining, inspirat din Franța, Italia, România, Belgia, Suedia, Japonia și Argentina garantează o experiență culinară multisenzorială, iar fiecare preparat este creat cu rafinament, texturi atent alese și tehnici care transformă o cină într-o amintire.
+                </p>
+
+                <p class="text-gray-200 leading-relaxed text-lg">
+                  La bar, mixologia devine o artă. Cocktailuri iconice precum Manhattan, Negroni, Paloma sau Hugo, reinterpretate cu atenție, te invită într-o explorare a marilor capitale ale lumii, direct din pahar.
+                </p>
+
+                <p class="text-gray-200 leading-relaxed text-lg">
+                  Apoi, muzica, sufletul oricărei seri care contează. Andrada & City Dust dau viață scenei într-un spectacol complet, de la ritmuri grecești și fiesta latină, până la folclor autentic, refrene de altădată și energie old school. Totul live, totul vibrant, totul pentru tine.
+                </p>
+
+                <p class="text-gray-200 leading-relaxed text-lg">
+                  La miezul nopții, te invităm în aer liber, acolo unde începe momentul nostru de semnătură: New Year Outdoor Show: lasere, lumini, program live și artificii. Un spectacol care îți cuprinde privirea, îți accelerează pulsul și îți dă acea senzație profundă că noul an vine cu promisiuni bune.
+                </p>
+
+                <p class="text-gray-200 leading-relaxed text-lg">
+                  Tot ceea ce vei trăi la Odissea este mult peste o petrecere obișnuită. Este despre bucuria de a începe anul între oameni frumoși și încrederea că îți oferi ție și celor dragi o experiență premium, completă și memorabilă.
+                </p>
+
+                <p class="text-gray-200 leading-relaxed text-lg">
+                  Știm cât de prețios este timpul tău și de aceea ne ocupăm noi de tot ce contează: atmosfera, eleganța, gastronomia, muzica, spectacolul, energia. Ție îți rămâne doar să te bucuri.
+                </p>
+
+                <p class="text-gold leading-relaxed text-lg font-semibold italic">
+                  Fără griji. Fără compromisuri. Fără așteptări neîmplinite.
+                </p>
+
+                <p class="text-gray-200 leading-relaxed text-lg">
+                  Pentru că știm că ți-ar plăcea să fii alături de familie sau prieteni avem reduceri speciale pentru grupuri, fiindcă momentele trăite împreună sunt întotdeauna mai puternice.
+                </p>
+
+                <p class="text-gray-200 leading-relaxed text-lg">
+                  Alege să începi anul într-un loc în care rafinamentul întâlnește emoția, unde clasa și ospitalitatea devin naturale, iar fiecare secundă are valoare.
+                </p>
+
+                <!-- Signature -->
+                <div class="mt-12 pt-8 border-t border-gold/20">
+                  <p class="text-gold text-lg font-semibold mb-2">Cu prietenie,</p>
+                  <p class="text-white text-xl font-semibold">Echipa Odissea</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Address Section -->
+    <section class="relative z-10 section-padding bg-gradient-to-b from-black via-gray-900 to-black text-white">
+      <div class="container-custom">
+        <div class="max-w-5xl mx-auto">
+          <div class="text-center mb-12">
+            <h2 class="text-4xl md:text-5xl font-sans font-normal mb-4 bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent">
+              Locația Evenimentului
+            </h2>
+            <p class="text-xl text-gray-300 mb-6">
+              Odissea Events Hall, Strada L, Cristian, Sibiu 557085
+            </p>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden shadow-2xl border-2 border-gold/30 mb-8">
+            <div class="aspect-video w-full">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2783.5!2d24.0718109!3d45.791234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x474c67f7379e20b1%3A0x885fe6312c4ee38e!2sOdissea%20Events%20Hall!5e0!3m2!1sro!2sro!4v1234567890123!5m2!1sro!2sro"
+                width="100%"
+                height="100%"
+                style="border:0;"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="w-full h-full"
+                title="Locația Odissea Events Hall"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section - Custom Dark Theme -->
+    <section class="relative z-10 section-padding bg-gradient-to-b from-black via-gray-900 to-black">
+      <div class="container-custom">
+        <div class="text-center mb-8 md:mb-10">
+          <h2 class="text-3xl md:text-4xl font-sans font-normal mb-2 text-gold" style="text-shadow: 0 2px 8px rgba(201, 169, 97, 0.3);">
+            Întrebări frecvente despre Revelion 2026
+          </h2>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto" id="faq-container-revelion">
+          {faqs.map((faq, index) => (
+            <div
+              class="faq-item-wrapper-revelion"
+              data-index={index}
+            >
+              <div
+                class="faq-item-revelion rounded-xl border border-gold/20 transition-all duration-300"
+                data-expanded="false"
+                style="background: linear-gradient(to bottom right, rgba(31, 41, 55, 0.5), rgba(0, 0, 0, 0.5)); backdrop-filter: blur(10px);"
+              >
+                <button
+                  class="faq-button-revelion w-full text-left focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 transition-all duration-300 group py-3 md:py-4 px-4 md:px-5 rounded-xl"
+                  aria-expanded="false"
+                  aria-controls={`faq-answer-revelion-${index}`}
+                >
+                  <div class="flex items-start justify-between gap-4">
+                    <h3 class="faq-question-revelion text-sm md:text-base font-semibold text-white transition-colors duration-200 leading-snug flex-1 pr-2">
+                      {faq.question}
+                    </h3>
+                    
+                    <div class="faq-icon-container-revelion flex-shrink-0 mt-0.5">
+                      <svg
+                        class="faq-icon-revelion w-4 h-4 md:w-5 md:h-5 text-white/60 transition-all duration-300"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        stroke-width="2.5"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M19 9l-7 7-7-7"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                  
+                  <div
+                    id={`faq-answer-revelion-${index}`}
+                    class="faq-answer-revelion overflow-hidden transition-all duration-400 ease-in-out"
+                    style="max-height: 0; opacity: 0;"
+                  >
+                    <div class="pt-2 pb-1">
+                      <p class="text-xs md:text-sm text-white/80 leading-relaxed">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <BackToTop />
+  <WhatsAppSticky />
+  
+  <!-- Breadcrumb Schema -->
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  
+  <!-- Event Schema -->
+  <script type="application/ld+json" set:html={JSON.stringify(eventSchema)} />
+  
+  <!-- Note: LocalBusiness schema is included in BaseLayout, so we don't duplicate it here -->
+  
+  <!-- FAQ Schema -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(faq => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer
+      }
+    }))
+  })} />
+</BaseLayout>
+
+
+<script>
+  // Countdown Timer
+  // (function() {
+  //   if (typeof window === 'undefined') return;
+  //   
+  //   const targetDate = new Date('2025-12-31T20:00:00').getTime();
+  //   
+  //   function updateCountdown() {
+  //     const now = new Date().getTime();
+  //     const distance = targetDate - now;
+  //     
+  //     if (distance < 0) {
+  //       document.getElementById('days').textContent = '00';
+  //       document.getElementById('hours').textContent = '00';
+  //       document.getElementById('minutes').textContent = '00';
+  //       document.getElementById('seconds').textContent = '00';
+  //       return;
+  //     }
+  //     
+  //     const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  //     const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  //     const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  //     const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  //     
+  //     const daysEl = document.getElementById('days');
+  //     const hoursEl = document.getElementById('hours');
+  //     const minutesEl = document.getElementById('minutes');
+  //     const secondsEl = document.getElementById('seconds');
+  //     
+  //     if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+  //     if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+  //     if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+  //     if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+  //   }
+  //   
+  //   updateCountdown();
+  //   setInterval(updateCountdown, 1000);
+  // })();
+
+  // Particles Animation for Hero
+  // (function() {
+  //   if (typeof window === 'undefined') return;
+  //   
+  //   function initParticles() {
+  //     const canvas = document.getElementById('hero-particles-canvas');
+  //     if (!canvas) {
+  //       setTimeout(initParticles, 100);
+  //       return;
+  //     }
+  //     
+  //     const ctx = canvas.getContext('2d');
+  //     if (!ctx) return;
+  //     
+  //     function resizeCanvas() {
+  //       const rect = canvas.getBoundingClientRect();
+  //       canvas.width = rect.width || window.innerWidth;
+  //       canvas.height = rect.height || window.innerHeight;
+  //     }
+  //     
+  //     resizeCanvas();
+  //     window.addEventListener('resize', resizeCanvas);
+  //     
+  //     const particles = [];
+  //     const colors = ['#C9A961', '#D4AF37', '#E5C158'];
+  //     const particleCount = 25;
+  //     
+  //     // Create particles with realistic physics
+  //     for (let i = 0; i < particleCount; i++) {
+  //       particles.push({
+  //         x: Math.random() * canvas.width,
+  //         y: -Math.random() * canvas.height, // Start above screen
+  //         radius: Math.random() * 1.2 + 0.8,
+  //         color: colors[Math.floor(Math.random() * colors.length)],
+  //         vx: (Math.random() - 0.5) * 0.3, // Horizontal drift (wind effect)
+  //         vy: Math.random() * 0.5 + 0.3, // Fall speed
+  //         rotation: Math.random() * Math.PI * 2,
+  //         rotationSpeed: (Math.random() - 0.5) * 0.02,
+  //         opacity: Math.random() * 0.12 + 0.08,
+  //         gravity: 0.01 + Math.random() * 0.01 // Realistic gravity
+  //       });
+  //     }
+  //     
+  //     const animate = () => {
+  //       // Clear with very subtle fade
+  //       ctx.fillStyle = 'rgba(0, 0, 0, 0.03)';
+  //       ctx.fillRect(0, 0, canvas.width, canvas.height);
+  //       
+  //       // Update and draw particles
+  //       for (let i = 0; i < particles.length; i++) {
+  //         const p = particles[i];
+  //         
+  //         // Apply gravity (realistic physics)
+  //         p.vy += p.gravity;
+  //         
+  //         // Update position with realistic movement
+  //         p.x += p.vx;
+  //         p.y += p.vy;
+  //         p.rotation += p.rotationSpeed;
+  //         
+  //         // Add slight horizontal drift variation (wind effect)
+  //         p.vx += (Math.random() - 0.5) * 0.01;
+  //         p.vx = Math.max(-0.5, Math.min(0.5, p.vx)); // Limit drift
+  //         
+  //         // Reset particle when it falls off screen
+  //         if (p.y > canvas.height + 10) {
+  //           p.y = -10;
+  //           p.x = Math.random() * canvas.width;
+  //           p.vy = Math.random() * 0.5 + 0.3;
+  //           p.vx = (Math.random() - 0.5) * 0.3;
+  //           p.opacity = Math.random() * 0.12 + 0.08;
+  //         }
+  //         
+  //         // Draw particle with realistic appearance
+  //         ctx.save();
+  //         ctx.globalAlpha = p.opacity;
+  //         ctx.translate(p.x, p.y);
+  //         ctx.rotate(p.rotation);
+  //         
+  //         // Draw as a small diamond/star shape for more realistic look
+  //         ctx.fillStyle = p.color;
+  //         ctx.beginPath();
+  //         ctx.moveTo(0, -p.radius);
+  //         ctx.lineTo(p.radius * 0.7, 0);
+  //         ctx.lineTo(0, p.radius);
+  //         ctx.lineTo(-p.radius * 0.7, 0);
+  //         ctx.closePath();
+  //         ctx.fill();
+  //         
+  //         ctx.restore();
+  //       }
+  //       
+  //       requestAnimationFrame(animate);
+  //     };
+  //     
+  //     animate();
+  //   }
+  //   
+  //   // Initialize when DOM is ready
+  //   if (document.readyState === 'loading') {
+  //     document.addEventListener('DOMContentLoaded', initParticles);
+  //   } else {
+  //     initParticles();
+  //   }
+  // })();
+
+  // FAQ Custom Functionality for Revelion 2026
+  (function() {
+    if (typeof window === 'undefined') return;
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      const items = document.querySelectorAll('.faq-item-wrapper-revelion');
+      const buttons = document.querySelectorAll('.faq-button-revelion');
+      
+      // Intersection Observer for animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -20px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const wrapper = entry.target;
+            const index = parseInt(wrapper.getAttribute('data-index') || '0');
+            setTimeout(() => {
+              wrapper.style.opacity = '1';
+              wrapper.style.transform = 'translateY(0)';
+            }, index * 30);
+            observer.unobserve(wrapper);
+          }
+        });
+      }, observerOptions);
+
+      items.forEach(item => {
+        observer.observe(item);
+      });
+      
+      buttons.forEach(button => {
+        button.addEventListener('click', function() {
+          const item = this.closest('.faq-item-revelion');
+          const answer = this.querySelector('.faq-answer-revelion');
+          const icon = this.querySelector('.faq-icon-revelion');
+          const isExpanded = this.getAttribute('aria-expanded') === 'true';
+          
+          // Close other items
+          buttons.forEach(btn => {
+            if (btn !== button) {
+              const otherItem = btn.closest('.faq-item-revelion');
+              const otherAnswer = btn.querySelector('.faq-answer-revelion');
+              const otherIcon = btn.querySelector('.faq-icon-revelion');
+              
+              btn.setAttribute('aria-expanded', 'false');
+              if (otherItem) otherItem.setAttribute('data-expanded', 'false');
+              if (otherAnswer) {
+                otherAnswer.style.maxHeight = '0';
+                otherAnswer.style.opacity = '0';
+              }
+              if (otherIcon) {
+                otherIcon.style.transform = 'rotate(0deg)';
+                otherIcon.style.color = 'rgba(255, 255, 255, 0.6)';
+              }
+            }
+          });
+          
+          if (isExpanded) {
+            // Close
+            this.setAttribute('aria-expanded', 'false');
+            if (item) item.setAttribute('data-expanded', 'false');
+            answer.style.maxHeight = '0';
+            answer.style.opacity = '0';
+            icon.style.transform = 'rotate(0deg)';
+            icon.style.color = 'rgba(255, 255, 255, 0.6)';
+          } else {
+            // Open
+            this.setAttribute('aria-expanded', 'true');
+            if (item) item.setAttribute('data-expanded', 'true');
+            
+            // Batch reads: calculate height without forcing reflow
+            requestAnimationFrame(() => {
+              // Read phase: get dimensions
+              answer.style.maxHeight = 'none';
+              const height = answer.scrollHeight;
+              
+              // Batch writes: set initial state and animate
+              requestAnimationFrame(() => {
+                answer.style.maxHeight = '0';
+                answer.style.opacity = '0';
+                
+                // Animate after next frame
+                requestAnimationFrame(() => {
+                  answer.style.maxHeight = height + 'px';
+                  answer.style.opacity = '1';
+                });
+              });
+            });
+            
+            icon.style.transform = 'rotate(180deg)';
+            icon.style.color = '#C9A961';
+
+            // Smooth scroll on mobile
+            if (window.innerWidth < 768) {
+              setTimeout(() => {
+                item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }, 100);
+            }
+          }
+        });
+      });
+
+      // Handle resize - batch reads and writes
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          // Batch all reads first
+          const heights: Array<{ answer: HTMLElement; height: number }> = [];
+          buttons.forEach(button => {
+            if (button.getAttribute('aria-expanded') === 'true') {
+              const answer = button.querySelector('.faq-answer-revelion') as HTMLElement;
+              if (answer) {
+                answer.style.maxHeight = 'none';
+                heights.push({ answer, height: answer.scrollHeight });
+              }
+            }
+          });
+          
+          // Then batch all writes
+          requestAnimationFrame(() => {
+            heights.forEach(({ answer, height }) => {
+              answer.style.maxHeight = height + 'px';
+            });
+          });
+        }, 250);
+      });
+    });
+  })();
+
+  // Lazy load YouTube videos pentru optimizare performanță
+  (function() {
+    if (typeof window === 'undefined') return;
+    
+    function loadVideo(container) {
+      const iframe = container.querySelector('iframe');
+      const thumbnail = container.querySelector('.video-thumbnail');
+      
+      if (!iframe || !iframe.dataset.src || iframe.src) return; // Already loaded
+      
+      // Load iframe
+      iframe.src = iframe.dataset.src;
+      iframe.classList.remove('hidden');
+      
+      // Hide thumbnail
+      if (thumbnail) {
+        thumbnail.style.opacity = '0';
+        setTimeout(() => {
+          thumbnail.style.display = 'none';
+        }, 300);
+      }
+    }
+    
+    // Click handler pentru thumbnail-uri
+    document.addEventListener('click', function(e) {
+      const thumbnail = e.target.closest('.video-thumbnail');
+      if (thumbnail) {
+        const container = thumbnail.closest('.video-container-lazy');
+        if (container) {
+          loadVideo(container);
+        }
+      }
+    });
+    
+    // IntersectionObserver pentru lazy loading când video-urile sunt aproape de viewport
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && entry.intersectionRatio > 0.1) {
+            // Video-ul este aproape de viewport, încarcă după un mic delay
+            setTimeout(() => {
+              loadVideo(entry.target);
+            }, 500);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        rootMargin: '100px', // Start loading 100px before entering viewport
+        threshold: 0.1
+      });
+      
+      // Observe all video containers
+      document.querySelectorAll('.video-container-lazy').forEach(container => {
+        observer.observe(container);
+      });
+    }
+  })();
+
+</script>
+
+<style>
+  main {
+    background: linear-gradient(to bottom, #000000, #111827, #000000);
+  }
+
+  /* FAQ Custom Dark Theme for Revelion 2026 */
+  .faq-item-wrapper-revelion {
+    opacity: 0;
+    transform: translateY(15px);
+    animation: fadeInUpFAQ 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes fadeInUpFAQ {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .faq-item-revelion {
+    transition: all 0.3s ease;
+    background: linear-gradient(to bottom right, rgba(31, 41, 55, 0.5), rgba(0, 0, 0, 0.5));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .faq-item-revelion:hover {
+    background: linear-gradient(to bottom right, rgba(31, 41, 55, 0.7), rgba(0, 0, 0, 0.7));
+    border-color: rgba(201, 169, 97, 0.4);
+    box-shadow: 0 4px 12px rgba(201, 169, 97, 0.15);
+  }
+
+  .faq-item-revelion[data-expanded="true"] {
+    background: linear-gradient(to bottom right, rgba(201, 169, 97, 0.15), rgba(201, 169, 97, 0.05));
+    border-color: rgba(201, 169, 97, 0.5);
+    box-shadow: 0 4px 16px rgba(201, 169, 97, 0.25);
+  }
+
+  .faq-button-revelion {
+    width: 100%;
+    background: transparent;
+  }
+
+  .faq-question-revelion {
+    color: #ffffff;
+  }
+
+  .faq-item-revelion:hover .faq-question-revelion {
+    color: #C9A961;
+  }
+
+  .faq-item-revelion[data-expanded="true"] .faq-question-revelion {
+    color: #C9A961;
+    font-weight: 600;
+  }
+
+  .faq-icon-revelion {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .faq-item-revelion:hover .faq-icon-revelion {
+    color: #C9A961;
+  }
+
+  .faq-item-revelion[data-expanded="true"] .faq-icon-revelion {
+    transform: rotate(180deg);
+    color: #C9A961;
+  }
+
+  .faq-answer-revelion {
+    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (min-width: 768px) {
+    .faq-item-wrapper-revelion:nth-child(odd) {
+      padding-right: 0.5rem;
+    }
+    
+    .faq-item-wrapper-revelion:nth-child(even) {
+      padding-left: 0.5rem;
+    }
+  }
+
+  /* Pricing cards - wider on desktop */
+  @media (min-width: 1024px) {
+    .grid.grid-cols-1.lg\\:grid-cols-3 {
+      gap: 1.5rem;
+    }
+    
+    .grid.grid-cols-1.lg\\:grid-cols-3 > div {
+      min-width: 0;
+    }
+  }
+
+  /* Mobile button styling - smaller buttons like homepage */
+  @media (max-width: 640px) {
+    .btn-secondary {
+      font-size: 0.8125rem !important;
+      padding: 0.5rem 1rem !important;
+      border-radius: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .btn-secondary svg {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    /* WhatsApp button - smaller on mobile */
+    a[href*="wa.me"] {
+      font-size: 0.8125rem !important;
+      padding: 0.5rem 1rem !important;
+      border-radius: 0.5rem;
+      font-weight: 500;
+    }
+
+    a[href*="wa.me"] svg {
+      width: 1rem !important;
+      height: 1rem !important;
+    }
+  }
+
+  /* Flag Animation */
+  @keyframes flagWave {
+    0%, 100% {
+      transform: rotate(0deg) scale(1);
+    }
+    25% {
+      transform: rotate(-8deg) scale(1.15);
+    }
+    50% {
+      transform: rotate(0deg) scale(1);
+    }
+    75% {
+      transform: rotate(8deg) scale(1.15);
+    }
+  }
+
+  .flag-animation {
+    animation: flagWave 2s ease-in-out infinite;
+    display: inline-block;
+    filter: drop-shadow(0 2px 4px rgba(201, 169, 97, 0.3));
+  }
+
+  .flag-animation:hover {
+    animation-duration: 0.5s;
+    filter: drop-shadow(0 4px 8px rgba(201, 169, 97, 0.6));
+  }
+
+  /* Globe Animation for International Categories */
+  @keyframes globeRotate {
+    0%, 100% {
+      transform: rotate(0deg) scale(1);
+    }
+    25% {
+      transform: rotate(90deg) scale(1.1);
+    }
+    50% {
+      transform: rotate(180deg) scale(1);
+    }
+    75% {
+      transform: rotate(270deg) scale(1.1);
+    }
+  }
+
+  .globe-animation {
+    animation: globeRotate 3s ease-in-out infinite;
+    display: inline-block;
+    filter: drop-shadow(0 2px 4px rgba(201, 169, 97, 0.4));
+  }
+
+  .globe-animation:hover {
+    animation-duration: 1s;
+    filter: drop-shadow(0 4px 8px rgba(201, 169, 97, 0.8));
+  }
+
+  /* Countdown Number Animation */
+  /* @keyframes countdownPulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.08);
+    }
+  }
+
+  .countdown-number {
+    transition: transform 0.2s ease;
+  } */
+
+  /* Lazy loading video styles */
+  .video-container-lazy {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .video-thumbnail {
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+  }
+
+  .video-container-lazy iframe {
+    z-index: 2;
+  }
+
+</style>

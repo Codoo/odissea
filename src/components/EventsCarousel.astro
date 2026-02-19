@@ -1,0 +1,585 @@
+---
+import { getEventImageDimensions } from '../utils/image';
+
+interface EventCard {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  link: string;
+  icon: string;
+}
+
+const eventImageDims = getEventImageDimensions();
+
+const events: EventCard[] = [
+  {
+    id: 'nunta',
+    title: 'Nuntă',
+    description: 'Nunți elegante și memorabile într-un cadru rafinat și profesional. Capacitate până la 330 persoane, ring de dans 100mp, personalizare completă.',
+    image: '/images/events/nunta.webp',
+    link: '/evenimente/nunta-sibiu/',
+    icon: '💍'
+  },
+  {
+    id: 'botez',
+    title: 'Botez',
+    description: 'Petrecere elegantă pentru botezul copilului tău. Capacitate flexibilă de la 100 persoane, spațiu dedicat pentru copii, meniuri speciale adaptate.',
+    image: '/images/events/botez.webp',
+    link: '/evenimente/botez-sibiu/',
+    icon: '👶'
+  },
+  {
+    id: 'petreceri',
+    title: 'Petreceri',
+    description: 'Petreceri de toate tipurile: aniversări, majorate, nuntă de argint, banchete, baluri, reuniuni de liceu. Personalizare completă a decorului și meniului.',
+    image: '/images/events/petreceri.webp',
+    link: '/evenimente/petreceri-sibiu/',
+    icon: '🎉'
+  },
+  {
+    id: 'revelion',
+    title: 'Revelion',
+    description: 'Petrecere de Revelion de neuitat într-un cadru premium, cu meniu rafinat, decor tematic și atmosferă festivă.',
+    image: '/images/events/revelion2026-hero.webp',
+    link: '/evenimente/revelion-sibiu/',
+    icon: '🥂'
+  },
+  {
+    id: 'corporate',
+    title: 'Corporate',
+    description: 'Spațiu profesional pentru conferințe, teambuilding, prezentări produse, Christmas party. Coffee break, bufet cald și rece, reconfigurare sală.',
+    image: '/images/events/corporate.webp',
+    link: '/evenimente/evenimente-corporate-sibiu/',
+    icon: '💼'
+  },
+  {
+    id: 'club-edition',
+    title: 'Odissea Club Edition',
+    description: 'Experiență unică în Sibiu: combină eleganța unei săli premium cu atmosfera unui club modern. Canapele proprii integrate, design special.',
+    image: '/images/events/club-edition.webp',
+    link: '/evenimente/club-edition-sibiu/',
+    icon: '🎶'
+  },
+  {
+    id: 'evenimente-proprii',
+    title: 'Evenimente proprii',
+    description: 'Concerte cu artiști apreciați, reprezentații cu muzică de operă, petreceri retro-dance, degustări cu meniuri speciale. Evenimente culturale și de divertisment.',
+    image: '/images/events/evenimente-proprii.webp',
+    link: '/evenimente/evenimente-proprii/',
+    icon: '🌟'
+  },
+  {
+    id: 'aer-liber',
+    title: 'Evenimente în aer liber',
+    description: 'Grădină exterioară complet amenajată, unică în Sibiu. Cununii civile, petreceri de aniversare sub cerul liber, cu vedere excelentă către munți.',
+    image: '/images/events/aer-liber.webp',
+    link: '/evenimente/evenimente-in-aer-liber-sibiu/',
+    icon: '🌳'
+  }
+];
+---
+
+<section class="section-padding bg-white">
+  <div class="container-custom">
+    <div class="text-center mb-12 reveal">
+      <h2 class="text-3xl md:text-4xl font-sans font-bold mb-4 gradient-text">
+        Evenimentele noastre
+      </h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        Descoperă toate tipurile de evenimente pe care le organizăm
+      </p>
+    </div>
+
+    <div class="relative overflow-x-hidden overflow-y-visible pb-4">
+      <!-- Carousel Container -->
+      <div 
+        id="events-carousel"
+        class="flex gap-6"
+        style="will-change: transform;"
+      >
+        {/* Original cards */}
+        {events.map((event, index) => (
+          <a
+            href={event.link}
+            class="event-card flex-shrink-0 w-full md:w-1/2 lg:w-1/3 group"
+            data-index={index}
+          >
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 h-full">
+              <!-- Image Container -->
+              <div class="relative h-64 overflow-hidden bg-gradient-to-br from-royal-blue via-royal-blue-dark to-royal-blue-darker">
+                <!-- Fallback Gradient -->
+                <div class="absolute inset-0 bg-gradient-to-br from-royal-blue via-royal-blue-dark to-gold/30 flex items-center justify-center event-image-fallback">
+                  <div class="text-center text-white">
+                    <div class="text-6xl mb-4">{event.icon}</div>
+                    <div class="text-2xl font-sans">{event.title}</div>
+                  </div>
+                </div>
+                <img
+                  src={event.image}
+                  alt={event.id === 'nunta' ? 'Sala de nunta Sibiu - Sali de nunti Sibiu' : event.id === 'revelion' ? 'Revelion Sibiu - Events Hall Sibiu' : event.id === 'aer-liber' ? 'Evenimente in aer liber Sibiu' : `${event.title} la Odissea Events Hall Sibiu`}
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 event-image"
+                  loading="lazy"
+                  width={eventImageDims.width}
+                  height={eventImageDims.height}
+                  sizes={eventImageDims.sizes}
+                  onload="this.parentElement.querySelector('.event-image-fallback').style.display='none'"
+                  onerror="this.style.display='none'; this.parentElement.querySelector('.event-image-fallback').style.display='flex'"
+                />
+                <!-- Overlay Gradient -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+              
+              <!-- Content -->
+              <div class="p-6">
+                <h3 class="text-2xl font-sans font-bold text-royal-blue mb-3 group-hover:text-gold transition-colors duration-300">
+                  {event.title}
+                </h3>
+                <p class="text-gray-700 text-sm mb-4">
+                  {event.description}
+                </p>
+                <span class="text-gold flex items-center gap-2 group-hover:gap-3 transition-all duration-300 text-sm font-semibold">
+                  Află mai multe
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+        
+        {/* Duplicate cards for infinite loop */}
+        {events.map((event, index) => (
+          <a
+            href={event.link}
+            class="event-card flex-shrink-0 w-full md:w-1/2 lg:w-1/3 group"
+            data-index={index + events.length}
+          >
+            <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 h-full">
+              <div class="relative h-64 overflow-hidden bg-gradient-to-br from-royal-blue via-royal-blue-dark to-royal-blue-darker">
+                <div class="absolute inset-0 bg-gradient-to-br from-royal-blue via-royal-blue-dark to-gold/30 flex items-center justify-center event-image-fallback">
+                  <div class="text-center text-white">
+                    <div class="text-6xl mb-4">{event.icon}</div>
+                    <div class="text-2xl font-sans">{event.title}</div>
+                  </div>
+                </div>
+                <img
+                  src={event.image}
+                  alt={event.id === 'nunta' ? 'Sala de nunta Sibiu - Sali de nunti Sibiu' : event.id === 'revelion' ? 'Revelion Sibiu - Events Hall Sibiu' : event.id === 'aer-liber' ? 'Evenimente in aer liber Sibiu' : `${event.title} la Odissea Events Hall Sibiu`}
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 event-image"
+                  loading="lazy"
+                  width={eventImageDims.width}
+                  height={eventImageDims.height}
+                  sizes={eventImageDims.sizes}
+                  onload="this.parentElement.querySelector('.event-image-fallback').style.display='none'"
+                  onerror="this.style.display='none'; this.parentElement.querySelector('.event-image-fallback').style.display='flex'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-2xl font-sans font-bold text-royal-blue mb-3 group-hover:text-gold transition-colors duration-300">
+                  {event.title}
+                </h3>
+                <p class="text-gray-700 text-sm mb-4">
+                  {event.description}
+                </p>
+                <span class="text-gold flex items-center gap-2 group-hover:gap-3 transition-all duration-300 text-sm font-semibold">
+                  Află mai multe
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button
+        id="events-prev"
+        type="button"
+        class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:left-4 md:-translate-x-0 bg-white/90 backdrop-blur-sm p-3 rounded-full shadow-lg hover:bg-white hover:shadow-xl transition-all duration-200 z-30 flex items-center justify-center w-11 h-11 md:w-12 md:h-12 pointer-events-auto"
+        aria-label="Previous event"
+      >
+        <svg class="w-6 h-6 text-royal-blue pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <button
+        id="events-next"
+        type="button"
+        class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:right-4 md:translate-x-0 bg-white/90 backdrop-blur-sm p-3 rounded-full shadow-lg hover:bg-white hover:shadow-xl transition-all duration-200 z-30 flex items-center justify-center w-11 h-11 md:w-12 md:h-12 pointer-events-auto"
+        aria-label="Next event"
+      >
+        <svg class="w-6 h-6 text-royal-blue pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    if (typeof window === 'undefined') return;
+
+    const carousel = document.getElementById('events-carousel');
+    const prevBtn = document.getElementById('events-prev');
+    const nextBtn = document.getElementById('events-next');
+    
+    if (!carousel) return;
+
+    const cards = carousel.querySelectorAll('.event-card');
+    if (cards.length === 0) return;
+
+    const totalEvents = Math.floor(cards.length / 2); // We duplicate cards
+    let currentIndex = 0;
+    let cardWidth = 0;
+    let visibleCards = 1;
+    let isPaused = false;
+    let animationId: number | null = null;
+    let translateX = 0;
+    let isNavigating = false; // Prevent multiple rapid clicks
+    
+    // Touch/swipe variables
+    let touchStartX = 0;
+    let touchEndX = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+
+    // Cache dimensions to avoid forced reflow
+    let cachedCardWidth = 0;
+    let lastResizeWidth = 0;
+    
+    const calculateDimensions = () => {
+      // Only recalculate if window width changed significantly (avoid forced reflow on every call)
+      const currentWidth = window.innerWidth;
+      if (Math.abs(currentWidth - lastResizeWidth) < 10 && cachedCardWidth > 0) {
+        cardWidth = cachedCardWidth;
+        visibleCards = currentWidth >= 1024 ? 3 : currentWidth >= 768 ? 2 : 1;
+        return;
+      }
+      
+      // Batch read: get dimensions in requestAnimationFrame
+      requestAnimationFrame(() => {
+        if (cards[0]) {
+          cachedCardWidth = cards[0].offsetWidth + 24;
+          cardWidth = cachedCardWidth;
+          lastResizeWidth = currentWidth;
+          visibleCards = currentWidth >= 1024 ? 3 : currentWidth >= 768 ? 2 : 1;
+        }
+      });
+    };
+    
+    // Initialize dimensions
+    calculateDimensions();
+
+    const updateCarousel = () => {
+      if (isPaused) return;
+      
+      translateX -= 0.5; // Smooth scroll speed
+      
+      // Reset to beginning when we've scrolled through all original cards
+      if (Math.abs(translateX) >= cardWidth * totalEvents) {
+        translateX = 0;
+      }
+      
+      carousel.style.transform = `translateX(${translateX}px)`;
+      animationId = requestAnimationFrame(updateCarousel);
+    };
+
+    const jumpToIndex = (index: number, smooth = true) => {
+      // Ensure cardWidth is calculated before jumping
+      if (cardWidth === 0 || cachedCardWidth === 0) {
+        calculateDimensions();
+        // Wait for next frame to ensure dimensions are calculated
+        requestAnimationFrame(() => {
+          if (cardWidth === 0 && cards[0]) {
+            cardWidth = cards[0].offsetWidth + 24;
+            cachedCardWidth = cardWidth;
+          }
+          jumpToIndex(index, smooth);
+        });
+        return;
+      }
+      
+      if (!smooth) {
+        carousel.style.transition = 'none';
+      } else {
+        carousel.style.transition = 'transform 0.5s ease-in-out';
+      }
+      
+      // Ensure index is within bounds
+      const safeIndex = Math.max(0, Math.min(index, totalEvents - 1));
+      translateX = -safeIndex * cardWidth;
+      carousel.style.transform = `translateX(${translateX}px)`;
+      currentIndex = safeIndex;
+    };
+
+    // Manual navigation
+    if (prevBtn) {
+      prevBtn.addEventListener('click', (e: Event) => {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        // Prevent rapid multiple clicks
+        if (isNavigating) return;
+        isNavigating = true;
+        
+        // Ensure dimensions are calculated
+        if (cardWidth === 0 || cachedCardWidth === 0) {
+          calculateDimensions();
+        }
+        
+        // Cancel any ongoing animation
+        isPaused = true;
+        if (animationId) {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+        
+        // Calculate new index
+        currentIndex = currentIndex <= 0 ? totalEvents - 1 : currentIndex - 1;
+        
+        // Use requestAnimationFrame to ensure cardWidth is ready
+        requestAnimationFrame(() => {
+          if (cardWidth === 0 && cards[0]) {
+            cardWidth = cards[0].offsetWidth + 24;
+            cachedCardWidth = cardWidth;
+          }
+          jumpToIndex(currentIndex);
+          
+          // Resume animation after transition completes
+          setTimeout(() => {
+            isPaused = false;
+            isNavigating = false;
+            animationId = requestAnimationFrame(updateCarousel);
+          }, 600);
+        });
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', (e: Event) => {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        // Prevent rapid multiple clicks
+        if (isNavigating) return;
+        isNavigating = true;
+        
+        // Ensure dimensions are calculated
+        if (cardWidth === 0 || cachedCardWidth === 0) {
+          calculateDimensions();
+        }
+        
+        // Cancel any ongoing animation
+        isPaused = true;
+        if (animationId) {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+        
+        // Calculate new index
+        currentIndex = currentIndex >= totalEvents - 1 ? 0 : currentIndex + 1;
+        
+        // Use requestAnimationFrame to ensure cardWidth is ready
+        requestAnimationFrame(() => {
+          if (cardWidth === 0 && cards[0]) {
+            cardWidth = cards[0].offsetWidth + 24;
+            cachedCardWidth = cardWidth;
+          }
+          jumpToIndex(currentIndex);
+          
+          // Resume animation after transition completes
+          setTimeout(() => {
+            isPaused = false;
+            isNavigating = false;
+            animationId = requestAnimationFrame(updateCarousel);
+          }, 600);
+        });
+      });
+    }
+
+    // Touch/swipe handlers
+    carousel.addEventListener('touchstart', (e: TouchEvent) => {
+      touchStartX = e.touches[0].clientX;
+      isDragging = true;
+      isPaused = true;
+      if (animationId) {
+        cancelAnimationFrame(animationId);
+      }
+      carousel.style.transition = 'none';
+    }, { passive: true });
+
+    carousel.addEventListener('touchmove', (e: TouchEvent) => {
+      if (!isDragging) return;
+      const currentX = e.touches[0].clientX;
+      const diff = currentX - touchStartX;
+      carousel.style.transform = `translateX(${translateX + diff}px)`;
+    }, { passive: true });
+
+    carousel.addEventListener('touchend', (e: TouchEvent) => {
+      if (!isDragging) return;
+      touchEndX = e.changedTouches[0].clientX;
+      const swipeDistance = touchStartX - touchEndX;
+      const swipeThreshold = 50;
+      
+      isDragging = false;
+      carousel.style.transition = 'transform 0.5s ease-in-out';
+      
+      if (Math.abs(swipeDistance) > swipeThreshold) {
+        if (swipeDistance > 0) {
+          // Swipe left - next
+          currentIndex = currentIndex >= totalEvents - 1 ? 0 : currentIndex + 1;
+        } else {
+          // Swipe right - previous
+          currentIndex = currentIndex <= 0 ? totalEvents - 1 : currentIndex - 1;
+        }
+        jumpToIndex(currentIndex);
+      } else {
+        // Return to current position
+        jumpToIndex(currentIndex);
+      }
+      
+      setTimeout(() => {
+        isPaused = false;
+        animationId = requestAnimationFrame(updateCarousel);
+      }, 500);
+    }, { passive: true });
+
+    // Mouse drag handlers for desktop
+    carousel.addEventListener('mousedown', (e: MouseEvent) => {
+      isDragging = true;
+      dragStartX = e.clientX;
+      isPaused = true;
+      if (animationId) {
+        cancelAnimationFrame(animationId);
+      }
+      carousel.style.transition = 'none';
+      carousel.style.cursor = 'grabbing';
+    });
+
+    carousel.addEventListener('mousemove', (e: MouseEvent) => {
+      if (!isDragging) return;
+      const diff = e.clientX - dragStartX;
+      carousel.style.transform = `translateX(${translateX + diff}px)`;
+    });
+
+    carousel.addEventListener('mouseup', (e: MouseEvent) => {
+      if (!isDragging) return;
+      const dragDistance = dragStartX - e.clientX;
+      const dragThreshold = 50;
+      
+      isDragging = false;
+      carousel.style.cursor = 'grab';
+      carousel.style.transition = 'transform 0.5s ease-in-out';
+      
+      if (Math.abs(dragDistance) > dragThreshold) {
+        if (dragDistance > 0) {
+          // Drag left - next
+          currentIndex = currentIndex >= totalEvents - 1 ? 0 : currentIndex + 1;
+        } else {
+          // Drag right - previous
+          currentIndex = currentIndex <= 0 ? totalEvents - 1 : currentIndex - 1;
+        }
+        jumpToIndex(currentIndex);
+      } else {
+        // Return to current position
+        jumpToIndex(currentIndex);
+      }
+      
+      setTimeout(() => {
+        isPaused = false;
+        animationId = requestAnimationFrame(updateCarousel);
+      }, 500);
+    });
+
+    // Pause on hover (only if not dragging)
+    carousel.addEventListener('mouseenter', () => {
+      if (!isDragging) {
+        isPaused = true;
+        if (animationId) {
+          cancelAnimationFrame(animationId);
+        }
+      }
+    });
+
+    carousel.addEventListener('mouseleave', () => {
+      if (isDragging) {
+        isDragging = false;
+        carousel.style.cursor = 'grab';
+        carousel.style.transition = 'transform 0.5s ease-in-out';
+        jumpToIndex(currentIndex);
+        setTimeout(() => {
+          isPaused = false;
+          animationId = requestAnimationFrame(updateCarousel);
+        }, 500);
+      } else {
+        isPaused = false;
+        animationId = requestAnimationFrame(updateCarousel);
+      }
+    });
+
+    // Initialize - wait for dimensions to be calculated
+    calculateDimensions();
+    requestAnimationFrame(() => {
+      if (cardWidth === 0 && cards[0]) {
+        cardWidth = cards[0].offsetWidth + 24;
+        cachedCardWidth = cardWidth;
+      }
+      jumpToIndex(0, false);
+      animationId = requestAnimationFrame(updateCarousel);
+    });
+
+    // Handle resize
+    let resizeTimeout: NodeJS.Timeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        const oldCardWidth = cardWidth;
+        calculateDimensions();
+        if (cardWidth && cardWidth !== oldCardWidth) {
+          // Recalculate translateX based on new card width
+          translateX = (translateX / oldCardWidth) * cardWidth;
+          jumpToIndex(Math.floor(Math.abs(translateX) / cardWidth), false);
+        }
+      }, 250);
+    });
+  })();
+</script>
+
+<style>
+  #events-carousel {
+    display: flex;
+    overflow: visible;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+  }
+
+  #events-carousel:active {
+    cursor: grabbing;
+  }
+
+  .event-card {
+    flex-shrink: 0;
+  }
+
+  .event-image-fallback {
+    display: flex;
+  }
+
+  .event-image {
+    display: none;
+  }
+
+  .event-image[src] {
+    display: block;
+  }
+</style>
+
