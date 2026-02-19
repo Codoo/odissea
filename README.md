@@ -45,35 +45,6 @@ npm run format
 
 ## Status Implementare
 
-### ✅ Completat
-- Setup proiect Astro cu Tailwind CSS
-- Structură foldere și organizare assets
-- Configurare fonturi locale
-- Tailwind config cu culori brand
-- BaseLayout cu meta tags și schema markup
-- Navbar responsive cu dropdown
-- Footer complet cu linkuri legale
-- Back to Top button
-- Homepage cu hero section
-- Pagini evenimente (nuntă, botez, revelion)
-- Pagini secundare (contact, despre noi, galerie, pachete-meniuri)
-- Pagini legale (6 pagini)
-- Pagină 404
-- Cookie consent banner
-- robots.txt, ai.txt, humans.txt
-
-### 🚧 În Progres / De Făcut
-- Pagini evenimente rămase (petreceri, corporate detaliat, club-edition, evenimente proprii, aer liber)
-- Componente reutilizabile suplimentare (TestimonialCarousel, TrustBadges, EventConfigurator)
-- Componente animații (FadeIn, SlideIn, ScrollReveal)
-- Schema markup complet pentru toate paginile
-- Sitemap.xml generat automat
-- Scripturi conversie imagini
-- Procesare PDF-uri
-- Integrare EmailJS
-- Optimizări performanță finale
-- Testing complet
-
 ## Note
 
 - Fonturile locale trebuie descărcate și adăugate în `/public/fonts/`
