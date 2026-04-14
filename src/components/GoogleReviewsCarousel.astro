@@ -11,60 +11,28 @@ interface GoogleReview {
   time: number;
 }
 
-// Configurare pentru API client-side
-const GOOGLE_PLACE_ID = 'ChIJsSCeN_dnTEcRjuNOLDHmX4g';
-const GOOGLE_API_KEY = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY || '';
-
-// Folosim recenziile din fișierul JSON ca fallback (actualizat automat de script)
+// Folosim recenziile din fișierul JSON (actualizat automat de script)
 const fallbackReviews: GoogleReview[] = (googleReviewsData?.five_star_reviews || []).length > 0 
   ? googleReviewsData.five_star_reviews 
   : [];
 
-// Recenziile vor fi încărcate din API client-side
 const googleReviews: GoogleReview[] = fallbackReviews;
 
-// Separă recenziile în două rânduri distincte - FĂRĂ DUPLICATE
-const getTopRowReviews = () => {
-  // Primele 25 recenzii pentru rândul de sus
-  const reviews = googleReviews.slice(0, 25);
+const repeatToMinLength = (reviews: GoogleReview[], minLength = 8) => {
   if (reviews.length === 0) return [];
-  if (reviews.length < 25) {
-    // Duplică doar pentru rândul de sus dacă nu avem suficiente
-    const duplicated = [];
-    while (duplicated.length < 25) {
-      duplicated.push(...reviews);
-    }
-    return duplicated.slice(0, 25);
+  if (reviews.length >= minLength) return reviews;
+  const extended: GoogleReview[] = [];
+  while (extended.length < minLength) {
+    extended.push(...reviews);
   }
-  return reviews;
+  return extended.slice(0, minLength);
 };
 
-const getBottomRowReviews = () => {
-  // LOGICĂ COMPLET NOUĂ: Rândul de jos începe de la recenzia 49 sau 50 (ultimele recenzii)
-  // Returnăm doar un set - duplicatele se fac în template pentru loop infinit
-  
-  if (googleReviews.length === 0) return [];
-  
-  // Dacă avem >= 50 recenzii, folosim ultimele 25 (index 49-73)
-  if (googleReviews.length >= 50) {
-    return googleReviews.slice(49, 74);
-  }
-  
-  // Dacă avem între 25 și 49 recenzii, folosim ultimele recenzii disponibile
-  // Pentru 49 recenzii, folosim ultimele 25 (index 24-48, adică recenziile 25-49)
-  if (googleReviews.length > 25) {
-    return googleReviews.slice(-25);
-  }
-  
-  // Dacă avem <= 25 recenzii, folosim ultimele recenzii disponibile (diferite de cele de sus)
-  // Evităm suprapunerea cu top row
-  const topCount = Math.min(25, googleReviews.length);
-  const bottomStart = Math.floor(topCount / 2);
-  return googleReviews.slice(bottomStart);
-};
+const topRowSeed = googleReviews.filter((_, index) => index % 2 === 0);
+const bottomRowSeed = googleReviews.filter((_, index) => index % 2 !== 0);
 
-const topRowReviews = getTopRowReviews();
-const bottomRowReviews = getBottomRowReviews();
+const topRowReviews = repeatToMinLength(topRowSeed.length > 0 ? topRowSeed : googleReviews);
+const bottomRowReviews = repeatToMinLength(bottomRowSeed.length > 0 ? bottomRowSeed : googleReviews);
 ---
 
 {googleReviews.length > 0 && (
@@ -98,7 +66,7 @@ const bottomRowReviews = getBottomRowReviews();
     </div>
 
     <div class="relative px-4 md:px-0 pb-6 overflow-x-hidden overflow-y-visible space-y-6">
-      <!-- Top Row Carousel - Left to Right -->
+      <!-- Top Row Carousel -->
       {topRowReviews && topRowReviews.length > 0 && (
       <div 
         id="google-reviews-carousel-top"
@@ -157,7 +125,6 @@ const bottomRowReviews = getBottomRowReviews();
             </div>
           </div>
         ))}
-        
         {/* Duplicate for infinite loop */}
         {topRowReviews.map((review, index) => (
           <div 
@@ -214,7 +181,7 @@ const bottomRowReviews = getBottomRowReviews();
       </div>
       )}
 
-      <!-- Bottom Row Carousel - Right to Left (Reverse) -->
+      <!-- Bottom Row Carousel (Reverse Direction) -->
       {bottomRowReviews.length > 0 && (
       <div 
         id="google-reviews-carousel-bottom"
@@ -273,8 +240,7 @@ const bottomRowReviews = getBottomRowReviews();
             </div>
           </div>
         ))}
-        
-        {/* Duplicate for infinite loop - Bottom Row */}
+        {/* Duplicate for infinite loop */}
         {bottomRowReviews.map((review, index) => (
           <div 
             class="review-card flex-shrink-0"
@@ -353,22 +319,13 @@ const bottomRowReviews = getBottomRowReviews();
 </section>
 )}
 
-<!-- 
-  Client-side Google Places API fetch removed due to CORS restrictions.
-  Reviews are loaded from static JSON file (src/data/google-reviews.json).
-  To update reviews, use the server-side script: scripts/fetch-google-reviews.js
--->
-
 <script defer>
   (function() {
     if (typeof window === 'undefined') return;
     
-    // Wait for DOM to be ready before initializing carousels
     function initCarousels() {
-      // Helper functions pentru calcul corect al gap-ului și stride-ului
       const getGapPx = (el) => {
         const cs = getComputedStyle(el);
-        // gap poate fi "16px" sau "1rem" deja calculat ca px în computed style
         const gap = parseFloat(cs.columnGap || cs.gap || "0");
         return Number.isFinite(gap) ? gap : 0;
       };
@@ -378,167 +335,72 @@ const bottomRowReviews = getBottomRowReviews();
         return w + getGapPx(carouselEl);
       };
 
-      // Top Carousel - Left to Right
-      const carouselTop = document.getElementById('google-reviews-carousel-top');
-      if (carouselTop) {
-        const cardsTop = carouselTop.querySelectorAll('.review-card');
-        if (cardsTop.length > 0) {
-          let isPausedTop = false;
-          let animationIdTop: number | null = null;
-          let translateXTop = 0;
-          let lastTimeTop = performance.now();
-          const speed = 0.8;
+      const mountRow = (id, direction) => {
+        const carousel = document.getElementById(id);
+        if (!carousel) return;
 
-          const getTotalCardsTop = () => {
-            return Math.floor(cardsTop.length / 2);
-          };
+        const cards = carousel.querySelectorAll('.review-card');
+        if (cards.length === 0) return;
 
-          const updateCarouselTop = (currentTime) => {
-            if (isPausedTop) {
-              lastTimeTop = currentTime;
-              animationIdTop = requestAnimationFrame(updateCarouselTop);
-              return;
-            }
+        let isPaused = false;
+        let lastTime = performance.now();
+        const speed = 0.8;
+        const trackCardsCount = Math.floor(cards.length / 2);
 
-            const deltaTime = currentTime - lastTimeTop;
-            lastTimeTop = currentTime;
+        const firstCard = cards[0];
+        if (!firstCard) return;
 
-            const firstCard = cardsTop[0];
-            if (!firstCard) {
-              animationIdTop = requestAnimationFrame(updateCarouselTop);
-              return;
-            }
+        const itemStride = getItemStride(carousel, firstCard);
+        const trackWidth = itemStride * trackCardsCount;
+        if (!trackWidth) return;
 
-            const cardWidth = getItemStride(carouselTop as HTMLElement, firstCard);
-            const totalCards = getTotalCardsTop();
-            const totalWidth = cardWidth * totalCards;
+        let translateX = direction > 0 ? -trackWidth : 0;
 
-            if (totalWidth === 0 || totalCards === 0) {
-              animationIdTop = requestAnimationFrame(updateCarouselTop);
-              return;
-            }
-
-            translateXTop -= speed * (deltaTime / 16);
-
-            // Wrap seamless în loc de reset la 0
-            if (translateXTop <= -totalWidth) {
-              translateXTop += totalWidth; // păstrează continuitatea
-            }
-
-            carouselTop.style.transform = `translateX(${translateXTop}px)`;
-            animationIdTop = requestAnimationFrame(updateCarouselTop);
-          };
-
-          carouselTop.addEventListener('mouseenter', () => {
-            isPausedTop = true;
-          });
-
-          carouselTop.addEventListener('mouseleave', () => {
-            isPausedTop = false;
-            lastTimeTop = performance.now();
-          });
-
-          // Start animation after page load
-          if (document.readyState === 'loading') {
-            window.addEventListener('load', () => {
-              requestAnimationFrame(() => {
-                lastTimeTop = performance.now();
-                animationIdTop = requestAnimationFrame(updateCarouselTop);
-              });
-            });
-          } else {
-            requestAnimationFrame(() => {
-              lastTimeTop = performance.now();
-              animationIdTop = requestAnimationFrame(updateCarouselTop);
-            });
+        const update = (currentTime) => {
+          if (isPaused) {
+            lastTime = currentTime;
+            requestAnimationFrame(update);
+            return;
           }
-        }
-      }
 
-      // Bottom Carousel - Right to Left (Reverse)
-      const carouselBottom = document.getElementById('google-reviews-carousel-bottom');
-      if (carouselBottom) {
-        const cardsBottom = carouselBottom.querySelectorAll('.review-card');
-        if (cardsBottom.length > 0) {
-          let isPausedBottom = false;
-          let animationIdBottom = null;
-          let translateXBottom = 0;
-          let lastTimeBottom = performance.now();
-          const speed = 0.8;
+          const deltaTime = currentTime - lastTime;
+          lastTime = currentTime;
+          translateX += direction * speed * (deltaTime / 16);
 
-          const getTotalCardsBottom = () => {
-            return Math.floor(cardsBottom.length / 2);
-          };
-
-          const updateCarouselBottom = (currentTime) => {
-            if (isPausedBottom) {
-              lastTimeBottom = currentTime;
-              animationIdBottom = requestAnimationFrame(updateCarouselBottom);
-              return;
-            }
-
-            const deltaTime = currentTime - lastTimeBottom;
-            lastTimeBottom = currentTime;
-
-            const firstCard = cardsBottom[0] as HTMLElement;
-            if (!firstCard) {
-              animationIdBottom = requestAnimationFrame(updateCarouselBottom);
-              return;
-            }
-
-            const cardWidth = getItemStride(carouselBottom, firstCard);
-            const totalCards = getTotalCardsBottom();
-            const totalWidth = cardWidth * totalCards;
-
-            if (totalWidth === 0 || totalCards === 0) {
-              animationIdBottom = requestAnimationFrame(updateCarouselBottom);
-              return;
-            }
-
-            // Direcția right-to-left: scade (sau crește negativ) pentru a mișca către stânga
-            translateXBottom -= speed * (deltaTime / 16);
-
-            // Wrap seamless pentru right-to-left: când devine prea negativ, wrappăm înapoi
-            if (translateXBottom <= -totalWidth) {
-              translateXBottom += totalWidth; // păstrează continuitatea pentru right-to-left
-            }
-
-            carouselBottom.style.transform = `translateX(${translateXBottom}px)`;
-            animationIdBottom = requestAnimationFrame(updateCarouselBottom);
-          };
-
-          carouselBottom.addEventListener('mouseenter', () => {
-            isPausedBottom = true;
-          });
-
-          carouselBottom.addEventListener('mouseleave', () => {
-            isPausedBottom = false;
-            lastTimeBottom = performance.now();
-          });
-
-          // Start animation after page load
-          if (document.readyState === 'loading') {
-            window.addEventListener('load', () => {
-              requestAnimationFrame(() => {
-                lastTimeBottom = performance.now();
-                animationIdBottom = requestAnimationFrame(updateCarouselBottom);
-              });
-            });
-          } else {
-            requestAnimationFrame(() => {
-              lastTimeBottom = performance.now();
-              animationIdBottom = requestAnimationFrame(updateCarouselBottom);
-            });
+          if (direction < 0 && translateX <= -trackWidth) {
+            translateX += trackWidth;
           }
-        }
-      }
+
+          if (direction > 0 && translateX >= 0) {
+            translateX -= trackWidth;
+          }
+
+          carousel.style.transform = `translateX(${translateX}px)`;
+          requestAnimationFrame(update);
+        };
+
+        carousel.addEventListener('mouseenter', () => {
+          isPaused = true;
+        });
+
+        carousel.addEventListener('mouseleave', () => {
+          isPaused = false;
+          lastTime = performance.now();
+        });
+
+        requestAnimationFrame(() => {
+          lastTime = performance.now();
+          requestAnimationFrame(update);
+        });
+      };
+
+      mountRow('google-reviews-carousel-top', -1);
+      mountRow('google-reviews-carousel-bottom', 1);
     }
     
-    // Initialize carousels when DOM is ready
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initCarousels);
     } else {
-      // Use requestAnimationFrame to defer initialization to next frame
       requestAnimationFrame(initCarousels);
     }
   })();
